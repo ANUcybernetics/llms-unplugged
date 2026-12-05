@@ -3,7 +3,8 @@ id: TASK-128
 title: Move file-driven lib.rs tests into tests/ and dedupe coverage
 status: To Do
 assignee: []
-created_date: '2026-06-10 00:00'
+created_date: '2026-06-10T00:00:00Z'
+updated_date: '2026-12-05T12:16:59Z'
 labels:
   - cli
 dependencies: []
@@ -20,3 +21,9 @@ From the June 2026 audit: cli/src/lib.rs is ~60% embedded test code, mostly inte
 - [ ] #1 lib.rs unit tests cover only pure in-memory logic
 - [ ] #2 no duplicated test scenarios between lib.rs and tests/
 <!-- AC:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Archived by audit 2026-12-05: the Aug 2026 CLI refactor (a3999868, 1ac8adc9) split lib.rs into corpus, model, text, cutouts, ledger and output modules; lib.rs is now a 41-line re-export file with no tests, so the premise is gone.
+<!-- SECTION:NOTES:END -->

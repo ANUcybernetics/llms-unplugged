@@ -3,7 +3,8 @@ id: TASK-103
 title: 'File bug: Svelte :global() CSS breaks esbuild/lightningcss in Astro islands'
 status: To Do
 assignee: []
-created_date: '2026-03-11 00:36'
+created_date: '2026-03-11T00:36:00Z'
+updated_date: '2026-12-05T12:16:56Z'
 labels:
   - bug
   - upstream
@@ -48,3 +49,9 @@ Likely withastro/astro or sveltejs/vite-plugin-svelte---needs triage to determin
 
 Move styles that would use `:global()` to a global stylesheet (e.g. widgets.css). This is arguably better practice anyway since these styles target standard HTML elements and don't benefit from Svelte's scoping.
 <!-- SECTION:DESCRIPTION:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Archived by audit 2026-12-05: never filed, and the report is against astro 6 / vite-plugin-svelte 6; the site is now on astro 7.4 and vite-plugin-svelte 7.3, and the widgets.css workaround is in place. Reopen if :global() in a hydrated Svelte island still breaks the build on current versions.
+<!-- SECTION:NOTES:END -->

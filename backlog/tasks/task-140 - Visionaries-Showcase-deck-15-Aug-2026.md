@@ -1,10 +1,10 @@
 ---
 id: TASK-140
 title: Visionaries Showcase deck (15 Aug 2026)
-status: In Progress
+status: Done
 assignee: []
-created_date: '2026-08-07 04:07'
-updated_date: '2026-08-12 08:19'
+created_date: '2026-08-07T04:07:00Z'
+updated_date: '2026-12-05T12:16:45Z'
 labels:
   - decks
 dependencies: []
@@ -222,6 +222,8 @@ gold corner-motif backgrounds (bg-first-tool, bg-anu-1946) --- corner motifs
 because centred impact text is illegible over a full-frame illustration, which
 decks:check does not catch. Running order retargeted to 12:00, the freed time
 going to the run.
+
+Closed by audit 2026-12-05: the talk was delivered on 15 Aug 2026 to ~360 people (news post 2026-10-06-visionaries-showcase-talk-video.md); the deck was later removed when the talk decks were cut to three (422ea238).
 <!-- SECTION:NOTES:END -->
 
 ## Comments

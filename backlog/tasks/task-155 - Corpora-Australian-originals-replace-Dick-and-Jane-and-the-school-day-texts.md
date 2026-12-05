@@ -1,10 +1,10 @@
 ---
 id: TASK-155
 title: 'Corpora: Australian originals replace Dick and Jane and the school-day texts'
-status: In Progress
+status: Done
 assignee: []
-created_date: '2026-09-14 11:03'
-updated_date: '2026-09-14 11:34'
+created_date: '2026-09-14T11:03:00Z'
+updated_date: '2026-12-05T12:16:45Z'
 labels:
   - data
   - ledger
@@ -23,13 +23,13 @@ The ledger walkthrough book (Fun with Dick and Jane) has no cultural pull for an
 <!-- AC:BEGIN -->
 - [ ] #1 the-magpie.txt built with the pack recipe (140 budget, four-colour palette, --max-followers 4) deals every prefix in one row with no follower dropped and ops/ledger-sweep.py reports dead 0
 - [ ] #2 each outdoors text has no prefix wider than four at four columns, the five share a core vocabulary, pooled 'the' has at least 15 followers, and a ledger set for each builds without warnings
-- [ ] #3 Makefile LEDGER_BOOKS and LEDGER_TEXTS use the new texts, the pack builds clean, and the school-day texts are removed
-- [ ] #4 the ledger deck's ROW_* constants are re-read from the magpie and outdoors sheets, the walkthrough chain in the deck partials and the finale's five rows follow the new texts, and pnpm run check passes
-- [ ] #5 the lesson page, pack README and docs no longer mention Dick and Jane or the school-day texts
-- [ ] #6 the grid decks' example is 'Hop, Joey, hop. See Joey hop.' with EXAMPLE_* constants, dice bands and rolls re-derived and the walk still going no-choice, equal, unequal
-- [ ] #7 an out-of-copyright Australian text is added under data/ for the pre-trained booklet, the booklet builds with at least one diamond entry, and the grid decks' pre-trained example comes from it
-- [ ] #8 the eight video scripts in ops/video/scripts name the new texts: the joey line, the booklet's text, the magpie chain, and the outdoors words in the finale
-- [ ] #9 Ben has signed off the final texts; building proceeds on the drafts meanwhile, since a text change re-flows through data/ and a re-render
+- [x] #3 Makefile LEDGER_BOOKS and LEDGER_TEXTS use the new texts, the pack builds clean, and the school-day texts are removed
+- [x] #4 the ledger deck's ROW_* constants are re-read from the magpie and outdoors sheets, the walkthrough chain in the deck partials and the finale's five rows follow the new texts, and pnpm run check passes
+- [x] #5 the lesson page, pack README and docs no longer mention Dick and Jane or the school-day texts
+- [x] #6 the grid decks' example is 'Hop, Joey, hop. See Joey hop.' with EXAMPLE_* constants, dice bands and rolls re-derived and the walk still going no-choice, equal, unequal
+- [x] #7 an out-of-copyright Australian text is added under data/ for the pre-trained booklet, the booklet builds with at least one diamond entry, and the grid decks' pre-trained example comes from it
+- [x] #8 the eight video scripts in ops/video/scripts name the new texts: the joey line, the booklet's text, the magpie chain, and the outdoors words in the finale
+- [x] #9 Ben has signed off the final texts; building proceeds on the drafts meanwhile, since a text change re-flows through data/ and a re-render
 <!-- AC:END -->
 
 ## Implementation Plan
@@ -47,4 +47,6 @@ The ledger walkthrough book (Fun with Dick and Jane) has no cultural pull for an
 
 <!-- SECTION:NOTES:BEGIN -->
 Grid half landed 2026-09-14 (commits 7e98456c, ebfa3e14, 2fdee25b): Paterson data file, joey example, pre-trained walk golden→grass→grown→hollow→;, video scripts. The ledger half (Makefile, ledger deck, lesson page, docs, git rm of school-day texts) is split out to its own task because the ledger deck runs in a workshop on 2026-09-15; the videos build their ledger data from the same recipes via ops/video/build-data.py meanwhile.
+
+Closed by audit 2026-12-05: grid half landed in 7e98456c, ebfa3e14, 2fdee25b; ledger half went to TASK-156 (Done). Makefile LEDGER_BOOKS/LEDGER_TEXTS use the magpie and outdoors texts, the school-day texts are gone, examples.ts uses the joey line, data/the-man-from-snowy-river.txt is in place, and ops/video/scripts name the magpie. Later choices (the Dick and Jane excerpt the-big-blue-ball as a sixth training text, 5f6706eb) supersede this task's text list. AC1/AC2 (ledger-sweep dead 0, prefix widths) were not re-run by the audit.
 <!-- SECTION:NOTES:END -->

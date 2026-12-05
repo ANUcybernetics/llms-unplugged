@@ -3,7 +3,8 @@ id: TASK-129
 title: 'Extension lesson: ''Pass the Conversation'' (stateless chat)'
 status: To Do
 assignee: []
-created_date: '2026-06-11 12:06'
+created_date: '2026-06-11T12:06:00Z'
+updated_date: '2026-12-05T12:16:57Z'
 labels:
   - website
   - lessons
@@ -55,3 +56,9 @@ Candidate titles: "Pass the Conversation" (preferred), "Stateless Chat". File: s
 - [ ] #3 truncation and edited-history variations are included
 - [ ] #4 instructor notes connect to real LLMs: stateless APIs, context windows, caching, memory features
 <!-- AC:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Archived by audit 2026-12-05: unstarted since June, and it presumes the old topic structure (in-context-memory lesson under how-models-understand) that TASK-132's lessons-and-modules restructure replaced. Reopen as a module proposal if the stateless-chat idea is still wanted.
+<!-- SECTION:NOTES:END -->

@@ -1,9 +1,10 @@
 ---
 id: TASK-127
 title: Add model stats to the JSON output and surface them in the booklet
-status: To Do
+status: Done
 assignee: []
-created_date: '2026-06-09 23:34'
+created_date: '2026-06-09T23:34:00Z'
+updated_date: '2026-12-05T12:16:44Z'
 labels: []
 dependencies: []
 ---
@@ -16,6 +17,12 @@ Migrated from the old root TODO.md. The stats currently printed to the terminal 
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 model JSON includes a stats object
+- [x] #1 model JSON includes a stats object
 - [ ] #2 stats include dice-count breakdown
 <!-- AC:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Closed by audit 2026-12-05: the model JSON carries metadata.stats (ProcessingStats/ModelSummary in cli/src/model.rs, unified in 1ac8adc9) and cli/book.typ prints it on the booklet title page. Not done: the dice-count breakdown (AC2); its 'non-d120' framing predates the d10 dice scheme.
+<!-- SECTION:NOTES:END -->

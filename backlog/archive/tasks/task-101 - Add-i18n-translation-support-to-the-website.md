@@ -3,8 +3,8 @@ id: TASK-101
 title: Add i18n to astro-theme-university and translate the website
 status: To Do
 assignee: []
-created_date: '2026-02-06 04:11'
-updated_date: '2026-09-22 22:39'
+created_date: '2026-02-06T04:11:00Z'
+updated_date: '2026-12-05T12:16:56Z'
 labels:
   - website
   - i18n
@@ -33,3 +33,9 @@ Site: locale folders in content collections, Astro `fallback` for untranslated p
 - [ ] #6 astro-theme-university release supports optional i18n: English-only sites build unchanged, and a two-locale example site gets correct lang, per-key English fallback, hreflang alternates, a language picker and a per-locale Pagefind index
 - [ ] #7 astro-theme-anu's own interface strings go through the theme's string table
 <!-- AC:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Archived by audit 2026-12-05: the theme half landed differently in astro-theme-university 0.21.0 (76f7059: lang, labels and homeHref props on BaseLayout, no astro:i18n virtual module); its dependant TASK-166 moved to the llmsunplugged/cs-unplugged backlog; the site translation was never started and was labelled on-ice. Reopen if a French translation of this site is wanted.
+<!-- SECTION:NOTES:END -->
