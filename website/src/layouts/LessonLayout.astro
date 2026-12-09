@@ -2,6 +2,7 @@
 import type { ImageMetadata } from "astro";
 import BaseLayout from "./BaseLayout.astro";
 import Callout from "../components/Callout.astro";
+import { hasPdf, pdfUrl } from "../lib/pdfs";
 
 interface Props {
   title: string;
@@ -43,7 +44,21 @@ const deckLinks = decks
   .join(" · ");
 const slidesHtml =
   decks.length > 0 &&
-  `${decks.length === 1 ? "Open the slides" : "Slides"}: ${deckLinks}, with full presenter notes (more under <a href="#using-the-slides">using the slides</a>).`;
+  `${decks.length === 1 ? "Open the slides" : "Slides"}: ${deckLinks}. They open in your browser, with full presenter notes (more under <a href="#using-the-slides">using the slides</a>).`;
+
+// The same decks as PDFs, for anyone who can't or would rather not present
+// from the browser. A deck is listed once its guide is in the PDF manifest.
+const pdfLinks = decks
+  .map((deck) => ({ deck, key: `decks/${deck.slug}/presenter-guide.pdf` }))
+  .filter(({ key }) => hasPdf(key))
+  .map(
+    ({ deck, key }) =>
+      `<a href="${pdfUrl(key)}">${decks.length === 1 ? "download" : shortLabel(deck.label)}</a>`,
+  )
+  .join(" · ");
+const pdfHtml =
+  pdfLinks &&
+  `${decks.length === 1 ? "The slides as a PDF" : "Slides as PDFs"}: ${pdfLinks}. Each slide is followed by a page of its speaker notes.`;
 ---
 
 <BaseLayout
@@ -75,6 +90,7 @@ const slidesHtml =
         }
       >
         {slidesHtml && <p set:html={slidesHtml} />}
+        {pdfHtml && <p set:html={pdfHtml} />}
         {pack && <p>
           <a href={pack}>Download the printouts (zip)</a> for every length of this lesson. The
           README inside says which length needs what.
