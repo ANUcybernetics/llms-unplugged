@@ -36,14 +36,14 @@ const popoverId = `glossary-${id}`;
 // the description out of the page's search index.
 ---
 
-<span class="glossary-term-wrapper">
-  <button class="glossary-term" popovertarget={popoverId} popovertargetaction="toggle">
+<span class="glossary-term-wrapper"
+  ><button class="glossary-term" popovertarget={popoverId} popovertargetaction="toggle">
     <slot>{entry.term}</slot
     ><span class="visually-hidden" data-pagefind-ignore> (glossary term)</span>
-  </button>
-  {renderPopover && <span popover id={popoverId} class="glossary-popover" data-pagefind-ignore>
+  </button
+  >{renderPopover && <span popover id={popoverId} class="glossary-popover" data-pagefind-ignore>
     <strong class="glossary-popover-term">{entry.term}</strong>
     <span class="glossary-popover-desc">{entry.description}</span>
     <a href={`/glossary/#${id}`} class="glossary-popover-link"> View in glossary </a>
-  </span>}
-</span>
+  </span>}</span
+>
