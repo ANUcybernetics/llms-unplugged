@@ -1,4 +1,4 @@
-# Glossary entries, grouped by the module topics in src/lib/topics.ts plus a
+# Glossary entries, grouped by the activity topics in src/lib/topics.ts plus a
 # "materials" group for the apparatus. Fields: id (anchor and GlossaryTerm
 # id), term, category, description (plain language, one paragraph), optional
 # synonyms, note (a style-guide note for lesson authors), related (other ids),
@@ -204,7 +204,7 @@
   category: fundamentals
   description: >-
     A model that predicts the next word from one previous word. It's what you
-    build in the fundamental modules: each row of your grid says what can
+    build in the fundamental activities: each row of your grid says what can
     follow a single word.
   synonyms:
     - 2-gram model
@@ -468,7 +468,7 @@
   category: shaping-behaviour
   description: >-
     A rule that limits which tokens are eligible before you sample. Top-k and
-    top-p are the standard ones in LLM tooling; the Sampling module adds
+    top-p are the standard ones in LLM tooling; the Sampling activity adds
     playful versions (haiku, alliteration, no-repeat) that work the same way,
     by changing what you're allowed to roll for.
   activity: crossing out options before you roll
@@ -516,8 +516,8 @@
   description: >-
     A generation setting that lowers the odds of words that have already
     appeared, to stop a model going round in circles. It's the opposite of the
-    memory boost in the In-context Learning module, and the mechanised version
-    of the Sampling module's no-repeat rule.
+    memory boost in the In-context Learning activity, and the mechanised version
+    of the Sampling activity's no-repeat rule.
   synonyms:
     - frequency penalty
     - presence penalty
@@ -535,7 +535,7 @@
   description: >-
     Further training of an existing model on a chosen text, to adapt it to a
     domain, a task or a style. Adding tallies to your finished grid from a
-    second text is fine-tuning, and it's how the Sycophancy module skews a
+    second text is fine-tuning, and it's how the Sycophancy activity skews a
     model's personality.
   activity: adding tallies from a second text to a finished grid
   related:

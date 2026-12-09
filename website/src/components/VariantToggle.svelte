@@ -33,7 +33,7 @@
 
 <div class="lm-widget">
   <p class="variant-description">
-    <strong>Choose your method:</strong> this module works with
+    <strong>Choose your method:</strong> this activity works with
     {#each options as v, i (v)}{separator(i)}{LABELS[v].article}<em
         >{LABELS[v].name.toLowerCase()}</em
       >

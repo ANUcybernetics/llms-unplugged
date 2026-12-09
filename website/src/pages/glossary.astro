@@ -8,15 +8,15 @@ const activities = loadGlossary().filter((e) => e.activity);
 
 <PageLayout
   title="Glossary"
-  description="Key terms and concepts used in LLMs Unplugged, with plain-language explanations and links to the relevant modules."
+  description="Key terms and concepts used in LLMs Unplugged, with plain-language explanations and links to the relevant activities."
 >
   <h1>Glossary</h1>
 
   <p>
     This glossary connects the hands-on activities in LLMs Unplugged with the technical terms used
     for modern language models. Each entry gives a plain language explanation and links to the
-    modules where the idea is used. The groups follow the module topics, with the apparatus at the
-    end.
+    activities where the idea is used. The groups follow the activity topics, with the apparatus at
+    the end.
   </p>
 
   {categories.map(({ label, entries }) => (

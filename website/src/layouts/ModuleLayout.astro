@@ -50,7 +50,7 @@ const usedInHtml = new Intl.ListFormat("en-AU", { type: "conjunction" }).format(
   description={description}
   sidebar={sidebar}
   currentPath={currentPath}
-  sidebarLabel="Modules"
+  sidebarLabel="Activities"
   favicon={faviconAsset}
   logo={themeLogo}
   logoDark={themeLogo}
@@ -66,7 +66,7 @@ const usedInHtml = new Intl.ListFormat("en-AU", { type: "conjunction" }).format(
 
   <div class="print-wordmark" data-pagefind-ignore>LLMs Unplugged (c) Ben Swift - CC BY-SA 4.0</div>
   {/* See BaseLayout: data-pagefind-body opts this page's content into the
-       search index; unlisted modules omit it and drop out of search. */}
+       search index; unlisted activities omit it and drop out of search. */}
   <div class="prose" data-pagefind-body={noindex ? undefined : ""}>
     <ul class="page-meta">
       <li><strong>Audience</strong> {audience}</li>

@@ -33,12 +33,12 @@ This project offers several entry points depending on your goals:
 
 **Want to understand the fundamentals in 20 minutes?** Work through the
 [Training](https://www.llmsunplugged.org/modules/training/) and
-[Generation](https://www.llmsunplugged.org/modules/generation/) modules---the
+[Generation](https://www.llmsunplugged.org/modules/generation/) activities---the
 pen-and-paper grid approach needs nothing more than a pencil and a d10 die.
 
 **Teaching a class or workshop?** The
 [lessons](https://www.llmsunplugged.org/lessons/) are ready-to-run sessions
-built from the [modules](https://www.llmsunplugged.org/modules/), with slides,
+built from the [activities](https://www.llmsunplugged.org/modules/), with slides,
 presenter notes, timings and materials lists.
 
 **Want to create your own materials?** You can
@@ -113,14 +113,14 @@ are dropped; apostrophes inside contractions are preserved.
   - `--pdf-only` / `--json-only` for incremental builds
 - `tsv` - Export a bigram TSV matrix for spreadsheets (n=2 only).
 - `cutouts` - Generate printable token cutouts for the cutouts flavour of the
-  Training and Generation modules.
+  Training and Generation activities.
   - `--n <N>`: prefix length (cutouts show `n - 1` prefix words + token)
   - `--paper-size`: paper size (default `a4`)
   - `--duplex`: emit a double-sided PDF where each cutout page is paired with a
     mirrored back, so the same cutouts appear on both faces of each sheet. Print
     with "flip on short edge" binding (currently hard-coded to a4 landscape).
   - `--tool NAME[:COUNT]`: inject a tool-trigger cutout for the Agentic AI
-    module (e.g. `--tool VOTE` or `--tool ACTION:5`). `COUNT` defaults to 3 and
+    activity (e.g. `--tool VOTE` or `--tool ACTION:5`). `COUNT` defaults to 3 and
     seeds that many trigger copies at the top `COUNT` most common previous-word
     contexts in the corpus, so triggers fire from positions where the corpus is
     already variable. Repeat the flag to add multiple tools. Triggers render in

@@ -8,7 +8,7 @@ export const siteConfig = defineSiteConfig({
   colorScheme: "dark",
   links: [
     { text: "Lessons", href: "/lessons/" },
-    { text: "Modules", href: "/modules/" },
+    { text: "Activities", href: "/modules/" },
     // The route is still /tools/ (it's linked from everywhere); the label is
     // the word teachers search for.
     { text: "Materials", href: "/tools/" },

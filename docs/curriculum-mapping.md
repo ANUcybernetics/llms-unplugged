@@ -4,10 +4,10 @@ subtitle: Curriculum mapping (draft)
 author: Ben Swift
 ---
 
-This document maps the LLMs Unplugged modules to the
+This document maps the LLMs Unplugged activities to the
 [Australian Curriculum v9.0](https://www.australiancurriculum.edu.au/) so that
 teachers can drop them into existing programs and administrators can see what
-coverage a unit of LLMs Unplugged modules delivers. It also notes where the same
+coverage a unit of LLMs Unplugged activities delivers. It also notes where the same
 content sits in New Zealand's proposed Technology curriculum.
 
 Status: **draft**, updated November 2026. Every code and its wording was checked
@@ -26,10 +26,10 @@ Thinking, Digital Literacy, Ethical Understanding).
 
 The mapping below is meant to help two audiences:
 
-- **classroom teachers**, who need to know which module aligns with a specific
+- **classroom teachers**, who need to know which activity aligns with a specific
   content description they are already required to teach
 - **curriculum coordinators and administrators**, who need to see the cumulative
-  coverage a sequence of LLMs Unplugged modules gives them across learning areas
+  coverage a sequence of LLMs Unplugged activities gives them across learning areas
 
 The codes are the national curriculum's. Queensland, Tasmania, the ACT and the
 Northern Territory teach v9.0 directly, and South Australia is phasing it in
@@ -45,23 +45,23 @@ local code. Senior secondary (Years 11--12) is out of scope.
    intelligence, which v9.0 names only in elaborations, so the AI section below
    cites elaboration codes (such as `AC9TDI8P11_E5`).
 2. **Distinguish primary from secondary alignment.** A _primary_ mapping means
-   the module directly addresses the content description and could be used as a
-   teaching/assessment vehicle for it. A _secondary_ mapping means the module
+   the activity directly addresses the content description and could be used as a
+   teaching/assessment vehicle for it. A _secondary_ mapping means the activity
    touches on the content but should not be relied on as the main learning
    experience.
 3. **Year band, not exact year.** The materials work best in 5--6, 7--8, and
    9--10 bands.
-4. **Cross-curricular by design.** Almost every module maps to more than one
+4. **Cross-curricular by design.** Almost every activity maps to more than one
    learning area. We list each alignment under its strongest learning area
    first.
 5. **State what's out of scope.** LLMs Unplugged does not teach programming
    syntax, formal computational complexity, or the full mathematical apparatus
-   of probability theory. Where a module stops short of a content description,
+   of probability theory. Where an activity stops short of a content description,
    we say so.
 
 ## At-a-glance
 
-| Module                       | Topic               | Best fit    | Strongest learning areas                           |
+| Activity                       | Topic               | Best fit    | Strongest learning areas                           |
 | ---------------------------- | ------------------- | ----------- | -------------------------------------------------- |
 | Training                     | fundamentals        | 5--6, 7--8  | Digital Technologies, Mathematics                  |
 | Generation                   | fundamentals        | 5--6, 7--8  | Mathematics, Digital Technologies                  |
@@ -76,8 +76,8 @@ local code. Senior secondary (Years 11--12) is out of scope.
 | Agentic AI                   | extending the model | 9--10       | Digital Technologies                               |
 | Rewards                      | shaping behaviour   | 9--10       | Digital Technologies, Ethical Understanding        |
 
-The two lessons with slides are built from these modules, so a lesson's mapping
-is the sum of its modules' cards below.
+The two lessons with slides are built from these activities, so a lesson's mapping
+is the sum of its activities' cards below.
 [How AI writes stories](https://www.llmsunplugged.org/lessons/how-ai-writes-stories/)
 (Years 5--10) runs Training and Generation on ledger sheets and counters.
 [My First Language Model](https://www.llmsunplugged.org/lessons/my-first-language-model/)
@@ -96,13 +96,13 @@ curriculum without them. They are still the clearest statement of what ACARA
 expects students to understand about AI.
 
 Seven of the 23 are about AI tools in use (generating a database query,
-summarising a meeting, moderating a site), and the modules don't address them.
+summarising a meeting, moderating a site), and the activities don't address them.
 The other sixteen ask students to understand how AI systems are trained, how
 they produce output, how they fail and how they can be misused. They fall into
 six themes. Codes in the table omit the `AC9TDI` prefix, and the full text of
 each is in the [competency reference](#ai-elaborations).
 
-| Theme                                  | Australian Curriculum: first band, and elaborations | New Zealand: first year | Modules                                                                                |
+| Theme                                  | Australian Curriculum: first band, and elaborations | New Zealand: first year | Activities                                                                                |
 | -------------------------------------- | --------------------------------------------------- | ----------------------- | -------------------------------------------------------------------------------------- |
 | How models learn from data             | 5--6: `6P10_E3`, `8K01_E4`, `8P01_E5`, `10P02_E4`   | Year 8 (near match)     | Training, Fine-tuning and LoRA, Synthetic Data                                         |
 | Generating output and prompting        | 7--8: `8P11_E5`, `8P11_E6`                          | Year 8 (near match)     | Generation, Search Sheets, Pre-trained Model Generation, Sampling, In-context Learning |
@@ -111,15 +111,15 @@ each is in the [competency reference](#ai-elaborations).
 | Predictive models and machine learning | 7--8: `8P02_E4`, `10P02_E4`, `10P02_E5`             | not named               | in part: Training, Fine-tuning and LoRA                                                |
 | Misuse, privacy and security           | 5--6: `6P10_E3`, `8P10_E4`, `8P14_E5`, `10P13_E3`   | Year 10                 | none yet                                                                               |
 
-The first, second and fourth themes are what the modules are for. Students train
+The first, second and fourth themes are what the activities are for. Students train
 a model from data by hand, generate from it one word at a time, and watch it
 fail in ways they can trace back to the tallies. Two themes are covered in part.
-The modules have students rank a model's outputs and check them against a rule,
+The activities have students rank a model's outputs and check them against a rule,
 but never against an authoritative source. And the model students build
 generates text, where the curriculum's examples of machine learning are
-classifiers. Nothing in the modules yet addresses misuse, privacy and security.
+classifiers. Nothing in the activities yet addresses misuse, privacy and security.
 
-On prompting, the modules explain why the text already on the page steers what a
+On prompting, the activities explain why the text already on the page steers what a
 model writes next. They don't practise writing prompts for a commercial tool.
 
 Two earlier elaborations describe predictive text without calling it AI: using
@@ -127,7 +127,7 @@ autocomplete features such as predictive text in messaging apps
 (`AC9TDI4P06_E4`, Years 3--4), and judging the tone of text generated using
 autocomplete (`AC9TDI6P07_E5`, Years 5--6). Predicting the next word from the
 words before it is what the model in Training and Generation does, so these are
-the earliest curriculum hooks for those two modules. Both sit under content
+the earliest curriculum hooks for those two activities. Both sit under content
 descriptions about using digital tools, not about how the tools work.
 
 ### New Zealand
@@ -150,19 +150,19 @@ levels against the final document.
 Year numbers differ between the two countries. Australia's Foundation year lines
 up with New Zealand's Year 1, so an Australian Year 7 is roughly a New Zealand
 Year 8, and the two columns of the table can't be compared at face value. We
-have not mapped the modules to New Zealand's statements one by one.
+have not mapped the activities to New Zealand's statements one by one.
 
-## Per-module mappings
+## Per-activity mappings
 
-Each module gets a card with: year band, primary codes, secondary codes, general
+Each activity gets a card with: year band, primary codes, secondary codes, general
 capabilities, and a one-line justification per code.
 
 The cards shorten each content description; the
 [competency reference](#competency-reference) has ACARA's full wording. Several
-Digital Technologies descriptions name a tool the modules don't use: visual
+Digital Technologies descriptions name a tool the activities don't use: visual
 programs (`AC9TDI6P05`), a general-purpose programming language (`AC9TDI8P09`),
 and software such as spreadsheets and databases (`AC9TDI8P01`, `AC9TDI8P02` and
-their Years 9--10 counterparts). In the modules students run the algorithm or
+their Years 9--10 counterparts). In the activities students run the algorithm or
 handle the data by hand, which covers the idea and leaves the tool for another
 task.
 
@@ -390,7 +390,7 @@ votes teach a model to flatter.
 
 ### Digital Technologies
 
-Digital Technologies has the most concentrated coverage. Across the module set,
+Digital Technologies has the most concentrated coverage. Across the activity set,
 students engage substantively with these strands:
 
 - **Knowledge and understanding > Representation of data**: covered by Training,
@@ -441,11 +441,11 @@ general capabilities as well as the content.
   and operating > Manage content, data and information_.
 - **Critical and Creative Thinking** --- _Inquiring_, _Generating ideas,
   possibilities and actions_, _Analysing, synthesising and evaluating reasoning
-  and procedures_, and _Reflecting_ are all exercised across the module
+  and procedures_, and _Reflecting_ are all exercised across the activity
   sequence.
 - **Numeracy** --- _Recognising and using patterns and relationships_,
   _Interpreting and representing data_, and _Using probabilistic thinking_
-  underpin the fundamentals modules.
+  underpin the fundamentals activities.
 - **Literacy** --- _Composing texts_ (generated output) and _Comprehending
   texts_ (source corpus selection and analysis) are present throughout.
 - **Ethical Understanding** --- Rewards, Fine-tuning and LoRA's flattering
@@ -457,7 +457,7 @@ general capabilities as well as the content.
 Three concrete sequences that an administrator could slot into a year-long
 program.
 
-### Year 5--6: "How computers make text" (3 modules, ~4.5 hours)
+### Year 5--6: "How computers make text" (3 activities, ~4.5 hours)
 
 1. Training --- `AC9TDI6P05`
 2. Generation --- `AC9M6P02`, `AC9TDI6P05`
@@ -466,7 +466,7 @@ program.
 Sits cleanly in a Digital Technologies unit on data representation and
 algorithms; Mathematics teacher can co-teach the probability components.
 
-### Year 7--8 Digital Technologies: "Data and AI" (5 modules, ~7.5 hours)
+### Year 7--8 Digital Technologies: "Data and AI" (5 activities, ~7.5 hours)
 
 1. Training --- `AC9TDI8P01`, `AC9TDI8P02`
 2. Generation --- `AC9TDI8P06`
@@ -477,7 +477,7 @@ algorithms; Mathematics teacher can co-teach the probability components.
 Delivers most of the "Data and information" knowledge band plus the
 algorithm-design content descriptions for Years 7--8.
 
-### Year 9--10 cross-curricular: "Understanding AI" (5 modules, ~7 hours)
+### Year 9--10 cross-curricular: "Understanding AI" (5 activities, ~7 hours)
 
 1. More Context (recap, if not previously seen)
 2. Word Embeddings --- `AC9TDI10K02`, `AC9TDI10P03`
@@ -642,7 +642,7 @@ its "for example".
 - `AC9TDI10P13_E3` (Years 9--10) --- explaining how techniques like prompt
   injection can change the intended behaviour of generative AI models.
 
-The seven about AI tools in use, which the modules don't address, are
+The seven about AI tools in use, which the activities don't address, are
 `AC9TDI8P02_E3`, `AC9TDI8P12_E5`, `AC9TDI10P08_E3`, `AC9TDI10P10_E1`,
 `AC9TDI10P11_E1`, `AC9TDI10P11_E5` and `AC9TDI10P12_E6`.
 
@@ -679,7 +679,7 @@ Literacy:
   F--4 use as enrichment rather than as primary curriculum coverage. The one
   direct hook is the Years 3--4 elaboration on predictive text
   (`AC9TDI4P06_E4`).
-- **Senior secondary (11--12)**: out of scope. Some modules (especially
+- **Senior secondary (11--12)**: out of scope. Some activities (especially
   Synthetic Data, Rewards, Word Embeddings) would extend naturally into the
   Digital Solutions / Software Engineering / Specialist Mathematics syllabi, but
   those syllabi are state-specific and not mapped here.
