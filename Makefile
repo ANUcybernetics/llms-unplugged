@@ -46,6 +46,13 @@ clean-packs:
 $(CLI):
 	cd cli && cargo build --release
 
+# A pack's README is docs/packs/<slug>.md, shipped as README.txt: a school
+# laptop opens .txt on a double-click and has nothing for .md. The source's
+# markdown em dashes become real ones on the way.
+define pack_readme
+	@sed 's/ --- / — /g' docs/packs/$(1).md > $(PACKS)/$(1)/README.txt
+endef
+
 # Zip the staged directory from inside $(PACKS), so the archive holds
 # <slug>/... rather than the path from the repo root.
 define zip_pack
@@ -179,16 +186,18 @@ define build_text
 		--max-followers 4 --paper-size a5 -o $(3)/a5 >/dev/null
 endef
 
-# Append "- pages A-B --- name" for each file, so the README's page map is read
-# off the PDFs that went into the concatenation rather than assumed.
-# $(1) README, $(2) heading, $(3) space-separated name:file pairs
+# Append "- pages A-B: title" for each file, so the README's page map is read
+# off the PDFs that went into the concatenation rather than assumed. The title
+# is the corpus file's own frontmatter title.
+# $(1) README, $(2) heading, $(3) space-separated corpus-file:pdf-file pairs
 define page_map
 	@printf '\n## %s\n\n' "$(2)" >> $(1)
 	@first=1; for pair in $(3); do \
-		name=$${pair%%:*}; file=$${pair#*:}; \
+		src=$${pair%%:*}; file=$${pair#*:}; \
+		name=$$(sed -n 's/^title: *//p' "$$src" | head -1); \
 		n=$$(qpdf --show-npages "$$file"); last=$$((first + n - 1)); \
-		if [ "$$n" -eq 1 ]; then printf -- '- page %s --- %s\n' "$$first" "$$name" >> $(1); \
-		else printf -- '- pages %s-%s --- %s\n' "$$first" "$$last" "$$name" >> $(1); fi; \
+		if [ "$$n" -eq 1 ]; then printf -- '- page %s: %s\n' "$$first" "$$name" >> $(1); \
+		else printf -- '- pages %s-%s: %s\n' "$$first" "$$last" "$$name" >> $(1); fi; \
 		first=$$((last + 1)); \
 	done
 endef
@@ -227,11 +236,11 @@ pack-$(LEDGER_SLUG): $(CLI)
 	@cp $(LEDGER_STAGE)/blank/brief.pdf $(LEDGER_DIR)/instructions.pdf
 	@# Every set writes the same counters page; it depends only on the palette.
 	@cp $(LEDGER_STAGE)/blank/counters.pdf $(LEDGER_DIR)/counters.pdf
-	@cp docs/packs/$(LEDGER_SLUG).md $(LEDGER_DIR)/README.md
-	$(call page_map,$(LEDGER_DIR)/README.md,Page map --- generation-ledgers.pdf,\
-		$(foreach book,$(LEDGER_BOOKS),$(book):$(LEDGER_STAGE)/$(book)/ledger.pdf))
-	$(call page_map,$(LEDGER_DIR)/README.md,Page map --- training-texts.pdf,\
-		$(foreach text,$(LEDGER_TEXTS),$(text):$(LEDGER_STAGE)/$(text)/text.pdf))
+	$(call pack_readme,$(LEDGER_SLUG))
+	$(call page_map,$(LEDGER_DIR)/README.txt,Which pages are which book in generation-ledgers.pdf,\
+		$(foreach book,$(LEDGER_BOOKS),$(call book_src,$(book)):$(LEDGER_STAGE)/$(book)/ledger.pdf))
+	$(call page_map,$(LEDGER_DIR)/README.txt,Which page is which text in training-texts.pdf,\
+		$(foreach text,$(LEDGER_TEXTS),$(call book_src,$(text)):$(LEDGER_STAGE)/$(text)/text.pdf))
 	@rm -rf $(LEDGER_STAGE)
 	$(call zip_pack,$(LEDGER_SLUG))
 
@@ -246,7 +255,7 @@ pack-$(LEDGER_SLUG): $(CLI)
 #
 # The booklets are the bigram ones that print at a workshop-friendly length.
 # The trigram booklets belong to the More context module, Collected Hemingway
-# runs to 397 pages, and Jiangnan is for a Chinese-speaking room; all of them
+# runs to 395 pages, and Jiangnan is for a Chinese-speaking room; all of them
 # stay on the Materials page.
 
 MFLM_SLUG := my-first-language-model
@@ -269,7 +278,7 @@ pack-$(MFLM_SLUG):
 	$(call fetch_pdf,worksheets/grid.pdf,$(MFLM_DIR)/grid.pdf)
 	$(call fetch_pdf,worksheets/green-eggs-and-ham-text.pdf,$(MFLM_DIR)/training-text.pdf)
 	$(foreach b,$(MFLM_BOOKLETS),$(call fetch_pdf,booklets/$(b).pdf,$(MFLM_DIR)/booklets/$(b).pdf))
-	@cp docs/packs/$(MFLM_SLUG).md $(MFLM_DIR)/README.md
+	$(call pack_readme,$(MFLM_SLUG))
 	$(call zip_pack,$(MFLM_SLUG))
 
 # ---------------------------------------------------------------------------

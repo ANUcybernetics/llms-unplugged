@@ -14,8 +14,8 @@ generation round. Print one for yourself; the groups don't need it.
 
 The five pre-tallied picture-book models, one after another, five sheets each.
 Give each group one book and hand out one sheet per person, so the group holds
-the whole model between them. The page map at the bottom of this file says which
-pages are which book.
+the whole model between them. The list at the bottom of this file says which pages are
+which book.
 
 Print double-sided (either binding works): each book is padded to an even page
 count, so no leaf holds two groups' books, and the last page of a book may be
@@ -32,13 +32,13 @@ round, where the words and the marks are both theirs to write.
 
 ## training-texts.pdf
 
-Six short texts as the tokeniser read them, one page each: five outdoors texts
+Six short texts, one page each, printed one word at a time: five outdoors texts
 (beach, storm, kookaburra, creek and bush) and an excerpt from _Fun with Dick
 and Jane_ (the big blue ball). A solid box marks where a word starts a new
 row, a dashed box one whose row is already on the sheet. Print one page per
 group and give every group a different text: the finale pools them, and it only
-works if no two groups hold the same model. The page map below says which page
-is which text.
+works if no two groups hold the same model. The second list at the bottom of this file
+says which page is which text.
 
 ## training-texts-2up.pdf
 
@@ -60,8 +60,5 @@ binding works) --- one copy gives 24 of each colour.
 
 ## More
 
-The lesson entry, with timings and the rest of the materials list:
+The lesson page, with timings and the rest of the materials list:
 <https://www.llmsunplugged.org/lessons/how-ai-writes-stories/>
-
-Rebuild this pack with `make pack-how-ai-writes-stories` in the llms-unplugged
-repo.

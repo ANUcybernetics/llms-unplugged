@@ -32,30 +32,28 @@ for the pre-trained generation round. They're A4 with recto and verso margins,
 so print double-sided and staple down the left edge. Mix the texts around the
 room: the share-back is better when neighbours are reading different models.
 
-- `green-eggs-and-ham.pdf` and `the-cat-in-the-hat.pdf` (Dr Seuss, 5 and 7
+- `green-eggs-and-ham.pdf` and `the-cat-in-the-hat.pdf` (Dr Seuss, 4 and 6
   pages): short, quick to search, good for younger groups
 - `the-man-from-snowy-river.pdf` (Paterson, 48 pages): the one the slides walk
   through
-- `beatles.pdf` (36 pages)
-- `a-christmas-carol.pdf` (Dickens, 55 pages)
-- `frankenstein.pdf` (Shelley, 107 pages): the biggest; one or two copies for a
+- `beatles.pdf` (35 pages)
+- `a-christmas-carol.pdf` (Dickens, 54 pages)
+- `frankenstein.pdf` (Shelley, 106 pages): the biggest; one or two copies for a
   keen pair
 
 The Materials page has more, including trigram booklets and a Chinese one.
 
 ## Also needed, not in this pack
 
-- a d10 per pair or group (any die works with a little improvisation)
+- a d10 per pair or group (a d6 or a d20 works too: share its faces among the
+  next words the same way)
 - pens or pencils
 - a projector for the slides
 
 ## More
 
-The lesson entry, with timings and the rest of the materials list:
+The lesson page, with timings and the rest of the materials list:
 <https://www.llmsunplugged.org/lessons/my-first-language-model/>
 
 The booklets and worksheets are also on the Materials page, one PDF at a time:
 <https://www.llmsunplugged.org/tools/>
-
-Rebuild this pack with `make pack-my-first-language-model` in the llms-unplugged
-repo.
