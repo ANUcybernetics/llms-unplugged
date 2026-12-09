@@ -8,7 +8,9 @@ const DIST_DIR = "dist";
 const SITE_ORIGIN = "https://www.llmsunplugged.org";
 
 function findBrokenInternalLinks(htmlFiles: string[], distDir: string): string[] {
-  const linkRegex = /href="(\/[^"#]*)(?:#[^"]*)?"/g;
+  // The path only: a query string (a deck's ?teachers) or fragment doesn't
+  // change which file is served.
+  const linkRegex = /href="(\/[^"#?]*)(?:[?#][^"]*)?"/g;
   const broken: string[] = [];
 
   for (const htmlFile of htmlFiles) {

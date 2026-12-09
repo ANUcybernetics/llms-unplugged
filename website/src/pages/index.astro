@@ -42,17 +42,18 @@ import doorAttend from "../assets/images/hero-intro.avif";
     </div>
   </section>
 
-  <UpcomingSessions />
+  <UpcomingSessions titled />
 
   {/* a div, not <main>: the page already renders inside the theme's <main id="main"> */}
   <div class="home-content">
     <p class="intro-text">
       <em>LLMs Unplugged</em> teaches how{" "}
-      <GlossaryTerm id="llm">large language models</GlossaryTerm> work without computers or code.
-      You count word patterns in a text, record them as tally marks on
-      <GlossaryTerm id="grid">grid paper</GlossaryTerm>{" "} or piles of paper{" "}
-      <GlossaryTerm id="cutouts">cutouts</GlossaryTerm>, then roll dice to generate new text from
-      those patterns. Once you've built a{" "}
+      <GlossaryTerm id="llm">large language models</GlossaryTerm> (LLMs), the AI behind chatbots
+      such as ChatGPT, Claude and Gemini, work. It uses no computers and no code. You count word
+      patterns in a text, record them as tally marks on
+      <GlossaryTerm id="grid">grid paper</GlossaryTerm>{" "} or{" "}
+      <GlossaryTerm id="ledger">ledger sheets</GlossaryTerm>, then roll dice or draw counters from a
+      cup to generate new text from those patterns. Once you've built a{" "}
       <GlossaryTerm id="language-model">language model</GlossaryTerm> by hand, you can see that
       tools like <GlossaryTerm id="chatbot">Claude and ChatGPT</GlossaryTerm> run on the same loop
       at a much larger scale.
@@ -63,8 +64,8 @@ import doorAttend from "../assets/images/hero-intro.avif";
       <div class="at-card-grid doors-grid">
         <Card href="/educators/" title="I'm teaching a class" image={doorTeach} imageAlt="">
           <p class="card-description">
-            Which lesson fits your year level and period length, what to print, where it sits in the
-            curriculum, and accredited professional learning.
+            Background on AI and LLMs for teachers, which lesson fits your year level, where it sits
+            in the curriculum, and accredited professional learning.
           </p>
         </Card>
         <Card href="/lessons/" title="I'm running a workshop" image={doorWorkshop} imageAlt="">
@@ -122,7 +123,8 @@ import doorAttend from "../assets/images/hero-intro.avif";
           model of what happens under the hood. Building and running a model yourself gives you and
           your students solid ground for discussing the role of AI in society. It needs no coding
           and no maths beyond counting and percentages, and works from primary school to the
-          boardroom. More in the <a href="/faq/">FAQ</a>.
+          boardroom. More in the <a href="/faq/">FAQ</a>, and background for teachers in{" "}
+          <a href="/paper-to-chatgpt/">From paper model to ChatGPT</a>.
         </p>
       </div>
     </div>

@@ -3,6 +3,7 @@ import { getCollection } from "astro:content";
 import Card from "astro-theme-university/components/Card.astro";
 import PageLayout from "../../layouts/PageLayout.astro";
 import { findHeroImage } from "../../lib/hero-images";
+import GlossaryTerm from "../../components/GlossaryTerm.astro";
 
 const lessons = (await getCollection("lessons"))
   .filter((l) => l.data.listed !== false)
@@ -22,8 +23,84 @@ const fromModules = lessons.filter((l) => l.data.decks.length === 0);
 
   <p>
     A lesson is a complete session, built from <a href="/modules/">modules</a>, with timings, prep
-    notes and a materials list. Pick the one that fits your group's age and the time you have.
+    notes and a materials list. Pick the one that fits your year level and the time you have.
   </p>
+
+  <h2 id="which-lesson">Which lesson?</h2>
+
+  <div class="at-table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Year level</th>
+          <th>Time</th>
+          <th>Lesson</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Years 5&ndash;10</td>
+          <td>60 or 90 minutes</td>
+          <td>
+            <a href="/lessons/how-ai-writes-stories/">How AI writes stories</a>
+            &mdash; a picture book's model on ledger sheets and a cup of coloured counters, no dice;
+            an AI writes the class a story first, then they find out how
+          </td>
+        </tr>
+        <tr>
+          <td>Years 9 and up</td>
+          <td>60 minutes</td>
+          <td>
+            <a href="/lessons/my-first-language-model/"> My First Language Model </a>{" "}
+            (60-minute version) &mdash; grid paper and a d10; maps straight onto probability
+          </td>
+        </tr>
+        <tr>
+          <td>Years 9 and up, or staff PD</td>
+          <td>90 minutes to 2 hours</td>
+          <td>
+            <a href="/lessons/my-first-language-model/"> My First Language Model </a>{" "}
+            (90-minute or 2-hour version) &mdash; adds a printed pre-trained model, then
+            <GlossaryTerm id="agent">agents</GlossaryTerm>
+          </td>
+        </tr>
+        <tr>
+          <td>Years 5 and up, any class size</td>
+          <td>10&ndash;30 minutes</td>
+          <td>
+            <a href="/modules/search-sheets/">Search Sheets</a> &mdash; the whole class runs one
+            model by show of hands; nothing to cut
+          </td>
+        </tr>
+        <tr>
+          <td>Years 10 and up</td>
+          <td>2 hours</td>
+          <td>
+            <a href="/lessons/under-the-hood/">Under the hood</a>
+            &mdash; for groups who&rsquo;ve built the paper model: complete a pattern it never
+            trained on, and measure how close two words are by hand
+          </td>
+        </tr>
+        <tr>
+          <td>Years 9 and up</td>
+          <td>a half day (about 4 hours)</td>
+          <td>
+            <a href="/lessons/shaping-a-model/">Shaping a model</a>
+            &mdash; grid paper and dice; a flattering adapter, judges against a rule card, and
+            models trained on each other&rsquo;s output, with plenty of discussion
+          </td>
+        </tr>
+        <tr>
+          <td>Any, one period at a time</td>
+          <td>20&ndash;30 minutes each</td>
+          <td>
+            The <a href="/modules/">modules</a>: Training, then Generation, then extensions by year
+            band. Each card shows who it suits, how long it takes and what it runs on
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
 
   <h2 id="with-slides">Lessons with slides</h2>
 
@@ -71,3 +148,45 @@ const fromModules = lessons.filter((l) => l.data.decks.length === 0);
 
   <p>To put together a session of your own, browse the <a href="/modules/">modules</a>.</p>
 </PageLayout>
+
+<style>
+  @media (width >= 640px) {
+    td:first-child {
+      white-space: nowrap;
+    }
+  }
+
+  /* On a phone the three columns crush the descriptions into slivers, so each
+     row becomes a block: the year level, then the time, then the lesson. */
+  @media (width < 640px) {
+    table,
+    tbody,
+    tr,
+    td {
+      display: block;
+    }
+
+    thead {
+      display: none;
+    }
+
+    tr {
+      padding-block: 0.75rem;
+      border-block-end: 1px solid var(--at-divider);
+    }
+
+    td {
+      padding: 0;
+      border: 0;
+    }
+
+    td:first-child {
+      font-weight: 600;
+    }
+
+    td:nth-child(2) {
+      margin-block-end: 0.25rem;
+      color: var(--at-text-muted);
+    }
+  }
+</style>

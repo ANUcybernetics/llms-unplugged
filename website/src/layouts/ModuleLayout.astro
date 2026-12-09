@@ -38,6 +38,11 @@ const {
 } = Astro.props;
 const currentPath = Astro.url.pathname.replace(/\/$/, "") + "/";
 const sidebar = await getModuleSidebar();
+
+// One string, so no formatter-inserted whitespace lands before the commas.
+const usedInHtml = new Intl.ListFormat("en-AU", { type: "conjunction" }).format(
+  usedIn.map((lesson) => `<a href="${lesson.href}">${lesson.title}</a>`),
+);
 ---
 
 <SidebarLayout
@@ -73,16 +78,7 @@ const sidebar = await getModuleSidebar();
       version is <a href={replacedBy.href}>{replacedBy.title}</a>.
     </p>}
     {keyIdea && <p class="module-key-idea"><strong>Key idea:</strong> {keyIdea}</p>}
-    {usedIn.length > 0 && <p class="module-used-in">
-      Used in{" "}
-      {usedIn.map((lesson, i) => (
-        <>
-          {i > 0 && " and "}
-          <a href={lesson.href}>{lesson.title}</a>
-        </>
-      ))}
-      {" — the lessons that include this module."}
-    </p>}
+    {usedIn.length > 0 && <p class="module-used-in" set:html={`Used in ${usedInHtml}.`} />}
     <slot />
   </div>
 </SidebarLayout>

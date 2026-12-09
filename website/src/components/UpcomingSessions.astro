@@ -5,9 +5,12 @@ interface Props {
   /** "card" = prominent website box; each session links to its booking page.
       "plain" = deck slide: a static list, no links (booking is via the QR slide). */
   variant?: "card" | "plain";
+  /** Card variant only: head the box with a title and a line saying what the
+      sessions are, for pages where nothing around it does. */
+  titled?: boolean;
 }
 
-const { variant = "card" } = Astro.props;
+const { variant = "card", titled = false } = Astro.props;
 const isCard = variant === "card";
 
 // Canberra/ACT shares the Australia/Sydney zone, so formatting the stored
@@ -48,8 +51,17 @@ const isEmpty = sessions.length === 0;
   class:list={["upcoming-sessions", `upcoming-sessions--${variant}`]}
 >
   <div class="us-inner">
+    {isCard && titled && (
+      <>
+        <h2 class="us-heading">Public sessions</h2>
+        <p class="us-intro">
+          Open workshops at ANU in Canberra, accredited by the ACT Teacher Quality Institute as two
+          hours of professional learning.
+        </p>
+      </>
+    )}
     <div class:list={["us-body", { "us-hidden": isEmpty }]}>
-      <h2 class="us-heading">Next sessions</h2>
+      {!(isCard && titled) && <h2 class="us-heading">Next sessions</h2>}
       <ul class="us-list" role="list">
         {sessions.map((s) => {
           const day = <span class="us-day">
@@ -123,6 +135,10 @@ const isEmpty = sessions.length === 0;
     text-transform: uppercase;
     letter-spacing: 0.08em;
     color: var(--anu-gold);
+  }
+
+  .upcoming-sessions--card .us-intro {
+    margin: 0 0 0.75rem;
   }
 
   .upcoming-sessions--card .us-list {

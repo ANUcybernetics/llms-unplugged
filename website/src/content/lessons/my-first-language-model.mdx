@@ -2,7 +2,7 @@
 title: My First Language Model
 description:
   Train a language model on grid paper, roll dice to generate new text, and see
-  why ChatGPT works the same way. Runs in 60, 90 or 120 minutes.
+  how ChatGPT runs the same loop. Runs in 60, 90 or 120 minutes.
 audience: years 9 and up, and adults
 duration: 60 minutes to 2 hours
 flavour: grid
@@ -24,15 +24,61 @@ order: 1
 
 import UsingTheSlides from "../../components/UsingTheSlides.astro";
 import GlossaryTerm from "../../components/GlossaryTerm.astro";
+import LmGrid from "../../components/LmGrid.astro";
 
 Participants count word patterns in a real text, record them as tally
 marks on <GlossaryTerm id="grid">grid paper</GlossaryTerm>, and roll a d10 to generate new text from those
 patterns. By the time they read their generated sentences out loud, the
-connection is clear: <GlossaryTerm id="chatbot">ChatGPT</GlossaryTerm> works the same way at a much larger scale.
+connection is clear: <GlossaryTerm id="chatbot">ChatGPT</GlossaryTerm> writes with the same loop at a much larger scale.
 
 We've delivered it to school students, undergraduates, teachers, and senior
 executives in industry and government. It needs no coding and no maths beyond
 counting and percentages.
+
+A finished model looks like this one, trained on "See Spot run. See Spot jump.
+Run, Spot, run. Jump, Spot, jump.": each tally mark records one time the word
+at the top followed the word on the left.
+
+<LmGrid tokens="see spot run . see spot jump . run , spot , run . jump , spot , jump ." />
+
+## Curriculum links
+
+Australian Curriculum v9.0, Digital Technologies. Each code is an elaboration,
+and opens ACARA's page for the content description it sits under.
+
+- [`AC9TDI10P02_E4`](https://www.australiancurriculum.edu.au/f-10-curriculum/learning-areas/digital-technologies/year-9/content-description?subject-identifier=TECTDIY910&content-description-code=AC9TDI10P02) (Years 9--10): machine learning, an algorithm
+  trained on a data set. The grid is the trained model
+- [`AC9TDI10P01_E6`](https://www.australiancurriculum.edu.au/f-10-curriculum/learning-areas/digital-technologies/year-9/content-description?subject-identifier=TECTDIY910&content-description-code=AC9TDI10P01) (Years 9--10): problems in the training data.
+  An empty cell is a word pair the model can never write
+- [`AC9TDI10P10_E5`](https://www.australiancurriculum.edu.au/f-10-curriculum/learning-areas/digital-technologies/year-9/content-description?subject-identifier=TECTDIY910&content-description-code=AC9TDI10P10) (Years 9--10): rare events are hard to capture.
+  One tally against twenty
+- [`AC9TDI8P11_E5`](https://www.australiancurriculum.edu.au/f-10-curriculum/learning-areas/digital-technologies/year-7/content-description?subject-identifier=TECTDIY78&content-description-code=AC9TDI8P11) (Years 7--8): prompts shape the output. The
+  starting word is the prompt
+
+The [curriculum mapping](/educators/curriculum/) has the detail, module by
+module, with the Mathematics codes for probability. Victoria, New South Wales
+and Western Australia use their own codes, and senior secondary syllabuses are
+set state by state.
+
+## Learning intentions and success criteria
+
+We are learning:
+
+- that a language model is built by counting which words follow which in a
+  text, which is called training
+- that it writes by choosing each next word at random, in proportion to those
+  counts, which is called generation
+- that ChatGPT runs the same loop at a much larger scale
+
+I can:
+
+- train a model by tallying a text's word pairs into a grid
+- share the faces of a d10 across a row of tallies, and generate a sentence
+  from my grid
+- explain why the same starting word gives different sentences
+- at 90 minutes and up: generate from a pre-trained booklet, and say what more
+  training text changes
+- at 2 hours: describe how a model uses a tool
 
 ## Choose your length
 
@@ -73,7 +119,8 @@ For each pair (or small group) of participants:
 - pen or pencil
 - a printed [grid template](https://pdf.llmsunplugged.org/worksheets/grid.pdf) (or any grid
   paper)
-- a d10 die (any die works with a little improvisation)
+- a d10 (a d6 or a d20 works too: share its faces among the next words the
+  same way)
 - some training text: the
   [opening of _Green Eggs and Ham_](https://pdf.llmsunplugged.org/worksheets/green-eggs-and-ham-text.pdf)
   is ready to print, or bring your own kids' books and give each pair a page or
@@ -95,15 +142,8 @@ Plus a projector for the slides.
 - if you have extra time, add the [Sampling](/modules/sampling/) module after
   generation to show how <GlossaryTerm id="temperature">temperature</GlossaryTerm> changes the output without
   changing the model
-
-## Running it for teachers
-
-To train teachers to run it themselves (senior secondary teachers, say), add
-`?teachers` to the deck's URL. The workshop stays pitched at their students, so
-the teachers do it the way their class will. It adds one slide after the
-introductions saying so, and a short block before the Q&A for stepping out of
-the student role: what running it in class takes, and where it fits in the
-Australian Curriculum. Allow an extra 10--15 minutes.
+- participants will ask whether ChatGPT is just counting, and why it makes
+  things up; [From paper model to ChatGPT](/paper-to-chatgpt/) has answers
 
 <UsingTheSlides
   decks={[

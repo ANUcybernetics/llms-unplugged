@@ -8,7 +8,7 @@ import GlossaryTerm from "../../components/GlossaryTerm.astro";
 
 <PageLayout
   title="For educators"
-  description="LLMs Unplugged for teachers: which lesson fits your year level and period length, what to print, where it sits in the Australian Curriculum, and accredited professional learning."
+  description="LLMs Unplugged for teachers: background on AI and LLMs, choosing a lesson, where it sits in the Australian Curriculum, and accredited professional learning."
 >
   <h1>For educators</h1>
 
@@ -20,101 +20,35 @@ import GlossaryTerm from "../../components/GlossaryTerm.astro";
     your students to see how it works.
   </p>
 
-  <h2 id="which-lesson">Which lesson?</h2>
-
-  <p>Pick a <a href="/lessons/">lesson</a> by your group and the time you have:</p>
-
-  <div class="at-table-wrap">
-    <table>
-      <thead>
-        <tr>
-          <th>Your group</th>
-          <th>Time</th>
-          <th>Run this</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td>Years 5&ndash;10</td>
-          <td>60 or 90 minutes</td>
-          <td>
-            <a href="/lessons/how-ai-writes-stories/">How AI writes stories</a>
-            &mdash; a picture book's model on ledger sheets and a cup of coloured counters, no dice;
-            an AI writes the class a story first, then they find out how
-          </td>
-        </tr>
-        <tr>
-          <td>Years 9 and up</td>
-          <td>a double period (60 min)</td>
-          <td>
-            <a href="/lessons/my-first-language-model/"> My First Language Model </a>{" "}
-            (60-minute version) &mdash; grid paper and a d10; maps straight onto probability
-          </td>
-        </tr>
-        <tr>
-          <td>Years 9 and up, or staff PD</td>
-          <td>90 minutes to 2 hours</td>
-          <td>
-            <a href="/lessons/my-first-language-model/"> My First Language Model </a>{" "}
-            (90-minute or 2-hour version) &mdash; adds a printed pre-trained model, then
-            <GlossaryTerm id="agent">agents</GlossaryTerm>
-          </td>
-        </tr>
-        <tr>
-          <td>A big class, or a half-hour slot</td>
-          <td>10&ndash;30 minutes</td>
-          <td>
-            <a href="/modules/search-sheets/">Search Sheets</a> &mdash; the whole class runs one
-            model by show of hands; nothing to cut
-          </td>
-        </tr>
-        <tr>
-          <td>Years 9 and up, a half day</td>
-          <td>about 4 hours</td>
-          <td>
-            <a href="/lessons/shaping-a-model/">Shaping a model</a>
-            &mdash; grid paper and dice; a flattering adapter, judges against a rule card, and
-            models trained on each other&rsquo;s output, with plenty of discussion
-          </td>
-        </tr>
-        <tr>
-          <td>Single periods across a unit</td>
-          <td>20&ndash;30 minutes each</td>
-          <td>
-            The <a href="/modules/">modules</a>: Training, then Generation, then extensions by year
-            band. Each card shows who it suits, how long it takes and what it runs on
-          </td>
-        </tr>
-      </tbody>
-    </table>
-  </div>
-
-  <h2 id="what-to-print">What to print</h2>
-
-  <p>Everything is on the <a href="/tools/">Materials</a> page, ready to print:</p>
-
-  <ul>
-    <li>
-      <a href="/tools/#ledgers">ledger sheets</a> for How AI writes stories; its lesson page has a
-      single download with every sheet, the counters and the instructions
-    </li>
-    <li>
-      the <a href="/tools/#worksheets">bigram grid</a> (A3) for the grid lessons, one per pair
-    </li>
-    <li>
-      <a href="/tools/#search-sheets">search sheets</a>, one per student, for the whole-class
-      version
-    </li>
-    <li>
-      <a href="/tools/#booklets-for-dice-generation">pre-trained booklets</a>
-      for My First Language Model at 90 minutes and up
-    </li>
-  </ul>
+  <h2 id="background">New to AI and LLMs?</h2>
 
   <p>
-    Or <a href="/tools/#generate-your-own">generate your own</a> from any text your class already
-    knows: the school values, a class novel, or a poem they've studied. It runs in the browser and
-    nothing leaves your machine.
+    You don't need to know how AI works before you start. A large language model (LLM) is a program
+    that takes some text and works out which word is likely to come next, and chatbots such as
+    ChatGPT, Claude and Gemini are built on one. In these lessons your students build a small
+    language model on paper and write with it, which is the same loop a chatbot runs.
+  </p>
+
+  <p>
+    <a href="/paper-to-chatgpt/">From paper model to ChatGPT</a> is the background, written for
+    teachers: what an LLM is, what a real one does differently from the paper one, and answers to
+    the questions students ask (is it just counting, why does it make things up, does it understand
+    what it's saying). The <a href="/glossary/">glossary</a> explains each term in plain language,
+    and <a href="/try-it/">Try it yourself</a> takes twenty minutes with a pen and paper.
+  </p>
+
+  <h2 id="which-lesson">Choosing a lesson</h2>
+
+  <p>
+    The <a href="/lessons/#which-lesson">lessons page</a> has a table of which lesson suits which
+    year level and how much time. Each lesson page has its slides, a single download of everything
+    to print, and a list of what else you need.
+  </p>
+
+  <p>
+    To use a text your class already knows (the school values, a class novel, or a poem they've
+    studied), <a href="/tools/#generate-your-own">generate your own</a> printouts on the Materials
+    page. It runs in the browser and nothing leaves your machine.
   </p>
 
   <h2 id="curriculum">Where it fits in the curriculum</h2>
@@ -158,6 +92,31 @@ import GlossaryTerm from "../../components/GlossaryTerm.astro";
     has descriptions at several lengths.
   </p>
 
+  <h3 id="training-teachers">Training teachers to run a lesson</h3>
+
+  <p>
+    Each deck has a version for training teachers to run the lesson themselves. The workshop stays
+    pitched at their students, so the teachers do it the way their class will. It adds one slide
+    after the introductions saying so, and a short block near the end for stepping out of the
+    student role: what running it in class takes, where it fits in the Australian Curriculum, and
+    (in How AI writes stories) how to answer &ldquo;so is ChatGPT just counting?&rdquo;. Allow an
+    extra 10&ndash;15 minutes.
+  </p>
+
+  <ul>
+    <li>
+      How AI writes stories, for teachers:
+      <a href="/decks/how-ai-writes-stories-60min/?teachers">60 minutes</a> &middot;
+      <a href="/decks/how-ai-writes-stories-90min/?teachers">90 minutes</a>
+    </li>
+    <li>
+      My First Language Model, for teachers (senior secondary teachers, say):
+      <a href="/decks/my-first-language-model-60min/?teachers">60 minutes</a> &middot;
+      <a href="/decks/my-first-language-model-90min/?teachers">90 minutes</a> &middot;
+      <a href="/decks/my-first-language-model-2h/?teachers">2 hours</a>
+    </li>
+  </ul>
+
   <h2 id="why-unplugged">Why unplugged?</h2>
 
   <p>
@@ -186,45 +145,3 @@ import GlossaryTerm from "../../components/GlossaryTerm.astro";
     <a href="mailto:ben.swift@anu.edu.au">ben.swift@anu.edu.au</a>.
   </p>
 </PageLayout>
-
-<style>
-  @media (width >= 640px) {
-    td:first-child {
-      white-space: nowrap;
-    }
-  }
-
-  /* On a phone the three columns crush the descriptions into slivers, so each
-     row becomes a block: the group, then the time, then what to run. */
-  @media (width < 640px) {
-    table,
-    tbody,
-    tr,
-    td {
-      display: block;
-    }
-
-    thead {
-      display: none;
-    }
-
-    tr {
-      padding-block: 0.75rem;
-      border-block-end: 1px solid var(--at-divider);
-    }
-
-    td {
-      padding: 0;
-      border: 0;
-    }
-
-    td:first-child {
-      font-weight: 600;
-    }
-
-    td:nth-child(2) {
-      margin-block-end: 0.25rem;
-      color: var(--at-text-muted);
-    }
-  }
-</style>
