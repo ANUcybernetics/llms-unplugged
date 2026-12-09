@@ -11,89 +11,47 @@ import TypstCompiler from "../components/TypstCompiler.svelte";
   <h1>Materials</h1>
 
   <p>
-    Generate printable materials for <em>LLMs Unplugged</em> activities, matching the different ways
-    of working with language models in our modules. For curated, hardbound editions of the same
-    n-gram models, see the <a href="/library/">Library of Babble</a>.
+    Everything to print for the lessons and modules, plus a
+    <a href="#generate-your-own">generator</a> that makes the same printouts from any text. If
+    you're running one of the lessons with slides, its page has a single download of everything it
+    needs: <a href="/lessons/how-ai-writes-stories/">How AI writes stories</a> (ledger sheets and
+    counters) or <a href="/lessons/my-first-language-model/">My First Language Model</a> (the grid,
+    a training text and booklets).
   </p>
-
-  <h2 id="booklets-for-dice-generation">Booklets (for dice generation)</h2>
 
   <p>
-    Dice lookup tables for probabilistic text generation. Each entry shows a previous-words context,
-    a dice range, and possible next words: roll the dice and read off the next word. Used in
-    the{" "} <a href="/modules/pretrained-generation/"> Pre-trained Model Generation </a>{" "}
-    module.
+    For hardbound editions of the same models, see the <a href="/library/">Library of Babble</a>.
   </p>
 
-  <Callout type="info" title="Ready-to-print booklets">
-    <ul>
-      <li>
-        <a href="https://pdf.llmsunplugged.org/booklets/green-eggs-and-ham.pdf">
-          Green Eggs and Ham
-        </a
-        >{" "} (Dr Seuss, 5 pages)
-      </li>
-      <li>
-        <a href="https://pdf.llmsunplugged.org/booklets/the-cat-in-the-hat.pdf">
-          The Cat in the Hat
-        </a
-        >{" "} (Dr Seuss, 7 pages)
-      </li>
-      <li>
-        <a href="https://pdf.llmsunplugged.org/booklets/green-eggs-and-ham-trigram.pdf">
-          Green Eggs and Ham
-        </a
-        >{" "} (trigram, 6 pages)
-      </li>
-      <li>
-        <a href="https://pdf.llmsunplugged.org/booklets/the-cat-in-the-hat-trigram.pdf">
-          The Cat in the Hat
-        </a
-        >{" "} (trigram, 12 pages)
-      </li>
-      <li>
-        <a href="https://pdf.llmsunplugged.org/booklets/beatles.pdf"> Beatles Lyrics </a>{" "} (36
-        pages)
-      </li>
-      <li>
-        <a href="https://pdf.llmsunplugged.org/booklets/the-man-from-snowy-river.pdf">
-          The Man from Snowy River
-        </a
-        >{" "} (Paterson, 48 pages; the one the My First Language Model decks use)
-      </li>
-      <li>
-        <a href="https://pdf.llmsunplugged.org/booklets/a-christmas-carol.pdf">
-          A Christmas Carol
-        </a
-        >{" "} (Dickens, 55 pages)
-      </li>
-      <li>
-        <a href="https://pdf.llmsunplugged.org/booklets/frankenstein.pdf"> Frankenstein </a>
-        (Shelley, 107 pages)
-      </li>
-      <li>
-        <a href="https://pdf.llmsunplugged.org/booklets/collected-hemingway.pdf">
-          Collected Hemingway
-        </a
-        >{" "} (397 pages)
-      </li>
-      <li>
-        <a href="https://pdf.llmsunplugged.org/booklets/jiangnan.pdf"> 江南 <em>Jiangnan</em> </a
-        >{" "} (Han-dynasty folk poem, in Chinese, 5 pages)
-      </li>
-    </ul>
+  <h2 id="ledgers">Ledgers</h2>
+
+  <p>
+    A ledger holds the model on a landscape sheet with one row per word, a cell for each word that
+    followed it, and a coloured tally box beside every cell. Training is tallying by hand while
+    somebody reads the text aloud. Generation is a cup of counters: one counter per tally mark in
+    the colour of its box, draw one, read the word beside that colour. The cup handles the weighted
+    sampling, and the boxes are coloured by column so one set of counters serves every row.
+  </p>
+
+  <Callout type="info" title="Ready-to-print ledger sets">
     <p>
-      A trigram booklet keys each entry on the <em>two</em> previous words rather than one; each one
-      goes with its bigram booklet in the <a href="/modules/more-context/">More Context</a>
-      module&rsquo;s comparison.
+      <a href="https://pdf.llmsunplugged.org/packs/how-ai-writes-stories.zip">
+        The printouts for How AI writes stories
+      </a
+      >{" "} (zip): five pre-tallied picture books, blank training sheets, six training texts, a
+      counters page and an instruction sheet, with a README saying what to print. The
+      <a href="/lessons/how-ai-writes-stories/">lesson page</a> has the plan.
     </p>
   </Callout>
 
   <p>
-    The generator below handles Chinese text too, tokenised into words (or single characters, with
-    the toggle) and ordered by pinyin; see
-    <a href="/news/2026-07-03-chinese-language-support/"> the announcement </a>{" "} for how the
-    Chinese booklets work.
+    The generator below builds a ledger set from any text: the sheets, dealt across a group in
+    alphabetical runs with a one-page facilitator brief in front; a page of counters to print
+    double-sided and cut up; and the training text as the tokeniser read it, marked where each word
+    starts a new row, for whoever reads it aloud. Set the number of counter colours to match what
+    your room has (four, eight or all twelve of the standard set) and whether the sheets come
+    printed with only the prefixes, the prefixes and their followers, or the whole trained model as
+    an answer key.
   </p>
 
   <h2 id="worksheets">Worksheets</h2>
@@ -123,44 +81,93 @@ import TypstCompiler from "../components/TypstCompiler.svelte";
     </ul>
   </Callout>
 
-  <h2 id="ledgers">Ledgers</h2>
+  <h2 id="booklets-for-dice-generation">Booklets (for dice generation)</h2>
 
   <p>
-    A ledger holds the model on a landscape sheet with one row per prefix, a cell for each word that
-    followed it, and a coloured tally box beside every cell. Training is tallying by hand while
-    somebody reads the text aloud. Generation is a cup of counters: one counter per tally mark in
-    the colour of its box, draw one, read the word beside that colour. The cup handles the weighted
-    sampling, and the boxes are coloured by column so one set of counters serves every row.
+    A booklet is a model of a whole book, already trained and printed as dice tables. Look up the
+    word you just wrote, roll the dice, and read off the next word. Print one double-sided and
+    staple it down the left edge. Used in the{" "}
+    <a href="/modules/pretrained-generation/"> Pre-trained Model Generation </a>{" "} module.
   </p>
 
-  <Callout type="info" title="Ready-to-print ledger sets">
+  <Callout type="info" title="Ready-to-print booklets">
+    <ul>
+      <li>
+        <a href="https://pdf.llmsunplugged.org/booklets/green-eggs-and-ham.pdf">
+          Green Eggs and Ham
+        </a
+        >{" "} (Dr Seuss, 4 pages)
+      </li>
+      <li>
+        <a href="https://pdf.llmsunplugged.org/booklets/the-cat-in-the-hat.pdf">
+          The Cat in the Hat
+        </a
+        >{" "} (Dr Seuss, 6 pages)
+      </li>
+      <li>
+        <a href="https://pdf.llmsunplugged.org/booklets/green-eggs-and-ham-trigram.pdf">
+          Green Eggs and Ham
+        </a
+        >{" "} (trigram, 5 pages)
+      </li>
+      <li>
+        <a href="https://pdf.llmsunplugged.org/booklets/the-cat-in-the-hat-trigram.pdf">
+          The Cat in the Hat
+        </a
+        >{" "} (trigram, 11 pages)
+      </li>
+      <li>
+        <a href="https://pdf.llmsunplugged.org/booklets/beatles.pdf"> Beatles Lyrics </a>{" "} (35
+        pages)
+      </li>
+      <li>
+        <a href="https://pdf.llmsunplugged.org/booklets/the-man-from-snowy-river.pdf">
+          The Man from Snowy River
+        </a
+        >{" "} (Paterson, 48 pages; the one the My First Language Model decks use)
+      </li>
+      <li>
+        <a href="https://pdf.llmsunplugged.org/booklets/a-christmas-carol.pdf">
+          A Christmas Carol
+        </a
+        >{" "} (Dickens, 54 pages)
+      </li>
+      <li>
+        <a href="https://pdf.llmsunplugged.org/booklets/frankenstein.pdf"> Frankenstein </a>
+        (Shelley, 106 pages)
+      </li>
+      <li>
+        <a href="https://pdf.llmsunplugged.org/booklets/collected-hemingway.pdf">
+          Collected Hemingway
+        </a
+        >{" "} (395 pages)
+      </li>
+      <li>
+        <a href="https://pdf.llmsunplugged.org/booklets/jiangnan.pdf"> 江南 <em>Jiangnan</em> </a
+        >{" "} (Han-dynasty folk poem, in Chinese, 4 pages)
+      </li>
+    </ul>
     <p>
-      <a href="https://pdf.llmsunplugged.org/packs/how-ai-writes-stories.zip">
-        The printouts for How AI writes stories
-      </a
-      >{" "} (zip): five pre-tallied picture books, blank training sheets, six training texts, a
-      counters page and an instruction sheet, with a README saying what to print. The
-      <a href="/lessons/how-ai-writes-stories/">lesson page</a> has the plan.
+      A trigram booklet keys each entry on the <em>two</em> previous words rather than one; each one
+      goes with its bigram booklet in the <a href="/modules/more-context/">More Context</a>
+      module&rsquo;s comparison.
     </p>
   </Callout>
 
   <p>
-    The generator below builds a ledger set from any text: the sheets, dealt across a group in
-    alphabetical runs with a one-page facilitator brief in front; a page of counters to print
-    double-sided and cut up; and the training text as the tokeniser read it, marked where each word
-    starts a new row, for whoever reads it aloud. Set the number of counter colours to match what
-    your room has (four, eight or all twelve of the standard set) and whether the sheets come
-    printed with only the prefixes, the prefixes and their followers, or the whole trained model as
-    an answer key.
+    The generator below handles Chinese text too, tokenised into words (or single characters, with
+    the toggle) and ordered by pinyin; see
+    <a href="/news/2026-07-03-chinese-language-support/"> the announcement </a>{" "} for how the
+    Chinese booklets work.
   </p>
 
   <h2 id="search-sheets">Search sheets</h2>
 
   <p>
-    The same matching game as the cutouts, with the cutting taken out. Each corpus is shuffled and
-    dealt across one page per participant, so everyone searches their own sheet for the word just
-    called out and reads out what follows it. Each person holds only a slice of the model, which
-    makes these a quick way to run generation with a large group and no scissors. The{" "}
+    A whole text's word pairs, shuffled and dealt across one page per participant. Everyone searches
+    their own sheet for the word just called out, and reads out what follows it. Each person holds
+    only a slice of the model, which makes these a quick way to run generation with a large group
+    and no scissors. The{" "}
     <a href="/modules/search-sheets/">Search Sheets</a>
     module has the algorithm, running notes and discussion questions.
   </p>
