@@ -76,6 +76,15 @@ local code. Senior secondary (Years 11--12) is out of scope.
 | Agentic AI                   | extending the model | 9--10       | Digital Technologies                               |
 | Rewards                      | shaping behaviour   | 9--10       | Digital Technologies, Ethical Understanding        |
 
+The two lessons with slides are built from these modules, so a lesson's mapping
+is the sum of its modules' cards below.
+[How AI writes stories](https://www.llmsunplugged.org/lessons/how-ai-writes-stories/)
+(Years 5--10) runs Training and Generation on ledger sheets and counters.
+[My First Language Model](https://www.llmsunplugged.org/lessons/my-first-language-model/)
+(Years 9 and up) runs Training and Generation on a grid, then Pre-trained Model
+Generation and Agentic AI in its longer versions. Each lesson page lists the
+codes it meets most directly.
+
 ## Artificial intelligence in the curriculum
 
 No Digital Technologies content description or achievement standard in v9.0
@@ -147,6 +156,15 @@ have not mapped the modules to New Zealand's statements one by one.
 
 Each module gets a card with: year band, primary codes, secondary codes, general
 capabilities, and a one-line justification per code.
+
+The cards shorten each content description; the
+[competency reference](#competency-reference) has ACARA's full wording. Several
+Digital Technologies descriptions name a tool the modules don't use: visual
+programs (`AC9TDI6P05`), a general-purpose programming language (`AC9TDI8P09`),
+and software such as spreadsheets and databases (`AC9TDI8P01`, `AC9TDI8P02` and
+their Years 9--10 counterparts). In the modules students run the algorithm or
+handle the data by hand, which covers the idea and leaves the tool for another
+task.
 
 ### [Training](https://www.llmsunplugged.org/modules/training/)
 
