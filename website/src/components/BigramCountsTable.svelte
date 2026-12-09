@@ -141,9 +141,8 @@
        7px past the bottom). */
     padding: 0.45rem 0.4rem;
     /* Gold-tinted grid lines so cells read as a grid without competing with the
-       tally marks and current-cell highlight. Weight and contrast are the
-       deck's call, not this component's --- theme.css redeclares both for a
-       projector. */
+       tally marks and current-cell highlight. Weight and contrast are set by
+       theme.css so decks can adjust them for a projector. */
     border: var(--grid-rule-width) solid var(--grid-rule-color);
   }
 
@@ -202,9 +201,9 @@
 
   /* A dense grid is the slide's sole content and needs most of the canvas:
      pull the section padding in (the default 4rem 5rem budget is meant for
-     heading-led slides). Scoped via :has so it only ever fires on dense-grid
-     slides; keeping the override here honours the "no external deck
-     overrides" contract above. */
+     heading-led slides). Scoped via :has so it only applies to dense-grid
+     slides. It lives here because of the "no external deck overrides" rule
+     above. */
   :global(.reveal .slides section:has(table.bigram-grid.dense)) {
     padding: 1.5rem 2rem;
   }

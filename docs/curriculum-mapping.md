@@ -423,9 +423,9 @@ vehicle.
 
 ### English
 
-- **Language strand** (vocabulary): a light touch only --- the materials no
-  longer include a dedicated sentence-structure vehicle; Training (specialist
-  vocabulary) and Word Embeddings (vocabulary and meaning) contribute.
+- **Language strand** (vocabulary): a light touch only --- no activity is built
+  around sentence structure; Training (specialist vocabulary) and Word
+  Embeddings (vocabulary and meaning) contribute.
 - **Literature / Literacy strands**: light touch, mostly through critical
   analysis of generated vs. source text in Generation, Fine-tuning and LoRA (the
   flattering adapter) and Synthetic Data.

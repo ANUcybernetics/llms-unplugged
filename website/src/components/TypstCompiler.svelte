@@ -164,7 +164,7 @@
       case "success":
         return "Done";
       case "error":
-        return "Error occurred --- try refreshing the page";
+        return "Error occurred. Try refreshing the page.";
     }
   }
 

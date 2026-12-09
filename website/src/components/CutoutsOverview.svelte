@@ -397,8 +397,8 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
-    /* The scatter is static, but honour the preference by dropping the tilt
-       for anyone who finds rotated text uncomfortable. */
+    /* The scatter is static, so drop the tilt for anyone who finds rotated
+       text uncomfortable. */
     .cutout-scatter .cutout-paper {
       transform: none;
     }

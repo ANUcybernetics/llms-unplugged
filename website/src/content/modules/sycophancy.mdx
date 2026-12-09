@@ -1,6 +1,6 @@
 ---
 title: Sycophancy
-description: Skew your model toward over-agreeable, flattering responses by piling in sycophantic training data.
+description: Skew your model towards over-agreeable, flattering responses by piling in sycophantic training data.
 order: 91
 audience: years 9 and up
 duration: 20 min
@@ -20,8 +20,8 @@ import GlossaryTerm from "../../components/GlossaryTerm.astro";
 
 <VariantToggle client:load />
 
-Demonstrate how adding repetitive sycophantic phrases to your <GlossaryTerm id="training-data">training data</GlossaryTerm>
-steers the model toward over-agreeable, flattering output, with no <GlossaryTerm id="rlhf">RLHF</GlossaryTerm>
+See how adding repetitive sycophantic phrases to your <GlossaryTerm id="training-data">training data</GlossaryTerm>
+steers the model towards over-agreeable, flattering output, with no <GlossaryTerm id="rlhf">RLHF</GlossaryTerm>
 required.
 
 ![](../../assets/images/hero-sycophancy.avif)
@@ -57,15 +57,15 @@ to your printing batch.
 <Variant is="grid">
 
 Tally the sycophancy phrases into your existing <GlossaryTerm id="grid">grid</GlossaryTerm>, regenerate text from the
-same starting word as before, and observe how the output drifts toward agreement
-and flattery.
+same starting word as before, and observe how the output drifts towards
+agreement and flattery.
 
 </Variant>
 
 <Variant is="cutouts">
 
 Add sycophancy <GlossaryTerm id="cutouts">cutouts</GlossaryTerm> to your existing spread, regenerate text from the same
-starting word as before, and observe how the output drifts toward agreement and
+starting word as before, and observe how the output drifts towards agreement and
 flattery.
 
 </Variant>
@@ -75,8 +75,8 @@ flattery.
 In real <GlossaryTerm id="llm">LLMs</GlossaryTerm>, <GlossaryTerm id="sycophancy">sycophancy</GlossaryTerm> comes
 from two main sources: <GlossaryTerm id="rlhf">RLHF</GlossaryTerm> <GlossaryTerm id="reward-hacking">reward hacking</GlossaryTerm>
 (human raters tend to prefer agreeable answers) and biased training data (the
-internet is full of flattery). This activity demonstrates the second source
-directly: when you tip the training data toward sycophantic phrases, the model's
+internet is full of flattery). This activity shows the second source directly:
+when you tip the training data towards sycophantic phrases, the model's
 generated text starts mirroring them.
 
 ## The sycophancy phrases
@@ -158,7 +158,7 @@ After folding in the sycophancy phrases, the same starting word might generate:
 > _"i am absolutely right . that 's a great insight ."_
 
 The generation mechanism is unchanged; the model simply has more paths (extra
-cutouts, or heavier grid tallies) routing toward sycophantic tokens.
+cutouts, or heavier grid tallies) routing towards sycophantic tokens.
 
 ## Adapters
 

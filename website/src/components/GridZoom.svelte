@@ -49,7 +49,7 @@
   const nCompareCols = $derived(cmpSide ?? compareCols);
 
   // Everything is drawn in viewBox px against a fixed 900x600 stage, so the
-  // component sizes itself purely from CSS and the text never fights the block.
+  // component sizes itself purely from CSS and the text never overlaps the block.
   // The block is centred and every caption is centred under it, which keeps a
   // 5-wide context strip and a 400-wide square looking like the same diagram.
   // BOX is the block's drawn size; the 130px below it is the caption stack, so
@@ -70,8 +70,8 @@
   // drawable --- the scale beat hands over to physical-area figures there.
   const tile = $derived(Math.max(unit, 2));
 
-  // The pattern needs a document-unique id, and the block's dimensions are no
-  // longer guaranteed to be distinct integers once `cells` is in play.
+  // The pattern needs a document-unique id because `cells` can produce
+  // non-integer or identical dimensions across instances.
   const uid = $props.id();
 
   const hasCompare = $derived(nCompareRows != null && nCompareCols != null);
@@ -158,7 +158,7 @@
   /* Deck-only component, sized for the 1280x720 canvas: the block is a constant
      470 viewBox px square (for square grids), so stepping through the slides
      shrinks the cells rather than the block --- the zoom-out effect the scale
-     beat is built on. The cap is set by the one slide that still carries an h2
+     beat is built on. The cap is set by the one slide that carries an h2
      ("Every context needs its own row"); the scale-sequence slides run
      headingless, but they take the same cap so the block stays the same size
      across the whole run. */

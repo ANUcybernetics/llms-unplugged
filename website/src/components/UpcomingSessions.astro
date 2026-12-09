@@ -109,9 +109,9 @@ const isEmpty = sessions.length === 0;
 
   /* ---- Website card variant ---- */
   .upcoming-sessions--card {
-    /* width:100% is load-bearing: as a grid item of .at-main, margin:auto
-       suppresses stretch, so without it the box shrinks to its content width
-       instead of filling the column like the body text. */
+    /* Required: as a grid item of .at-main, margin:auto suppresses stretch, so
+       without width:100% the box shrinks to its content width instead of
+       filling the column like the body text. */
     width: 100%;
     max-width: 64rem;
     margin: 0 auto;

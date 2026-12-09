@@ -1,7 +1,7 @@
 // Copyright (c) 2026 Ben Swift
 // Licensed under CC BY-SA 4.0
 //
-// "Try it yourself" spread: a worked example of the generation module
+// "Try it yourself" spread: a worked example of the generation activity
 // (pre-trained booklet variant), normalised to a single six-sided dice so
 // readers can play along at home.
 //
@@ -355,7 +355,7 @@
     #v(0.1em)
     #block[
       #set text(size: 7pt, fill: muted)
-      The training text? The opening lines of a very famous children's book.
+      The training text is the opening lines of a very famous children's book.
       Generate a few sentences, have a guess, then check below.
       #rotate(180deg, reflow: true)[
         #set text(style: "italic")

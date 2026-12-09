@@ -97,7 +97,7 @@ url: "https://source.url"
 Your text content here...
 ```
 
-The tokenizer lowercases text and keeps single-character punctuation (`.` `,`
+The tokeniser lowercases text and keeps single-character punctuation (`.` `,`
 `!` `?` `;` `:`) as separate tokens. Paired marks (quotes, brackets, em-dashes)
 are dropped; apostrophes inside contractions are preserved.
 
@@ -156,8 +156,7 @@ are dropped; apostrophes inside contractions are preserved.
     Columns default to 4 for bigrams and narrow as `n` grows. A pair too wide
     for its column takes two columns rather than wrapping into the row below, so
     how many sheets a corpus needs depends on how long its words are; the
-    command settles that against the real typesetting rather than guessing at
-    it.
+    command works that out from the real typesetting.
 - `ledger` - Generate ledger sheets: the model as a table with one row per
   prefix, each row holding follower cells with a coloured tally strip beside
   every follower. Training is tallying by hand; generation is a bag of counters,
@@ -191,9 +190,9 @@ are dropped; apostrophes inside contractions are preserved.
   - `--blank`: sheets of empty rows with no corpus (one, unless `--sheets`), for
     a group training on a text of its own
   - `--brief-counters <N>` (with `--brief generic`): the largest tally anywhere
-    in the pack, which no one set of it knows, for the brief to ask the room to
-    bring that many counters of each colour. Left out, it asks for enough
-    without naming a number
+    in the pack, so the brief can ask the room to bring that many counters of
+    each colour. One set's run can't work that number out, so you pass it in.
+    Left out, the brief asks for enough without naming a number
   - `--even-pages`: pad the sheets to an even page count, so a set printed
     double-sided ends on a whole leaf and the next set bound after it starts on
     a fresh one
@@ -222,17 +221,17 @@ column, alongside the row and colour counts a room would need.
 facilitator brief, or the cutouts' instructions --- and all three take `--brief`
 to say where it goes:
 
-- `bound` (the default): the first page(s) of the handout, as it has always
-  been. One set printed on its own wants this
+- `bound` (the default): the first page(s) of the handout; suited to a single
+  set printed on its own
 - `separate`: its own `brief.pdf` beside the handout, still describing this set.
-  The handout is then only the pages people are given, which is what a brief
-  that stays on the lectern (the 15-minute talk's set in `cli/Makefile`) and
-  a pack of sets both want
+  The handout is then only the pages people are given, which suits a brief that
+  stays on the lectern (the 15-minute talk's set in `cli/Makefile`) or a pack of
+  sets
 - `generic` (ledger only): its own `brief.pdf`, describing the activity rather
   than this set --- no corpus named, no statistics quoted --- so one copy is the
-  instruction sheet for a pack of several sets. The other two briefs are built
-  around a worked example drawn from the corpus, which has no corpus-neutral
-  form, so they refuse this
+  instruction sheet for a pack of several sets. The briefs for `cutouts` and
+  `sheets` are built around a worked example drawn from the corpus, which has
+  no corpus-neutral form, so those two don't take `generic`
 - `none`: no brief at all
 
 Every subcommand also takes `--max-tokens <N>`, which reads only the first N
@@ -291,7 +290,7 @@ cd cli && cargo test
 cd website && pnpm test
 ```
 
-Tests cover capitalization rules, tokenization edge cases, and full integration
+Tests cover capitalisation rules, tokenisation edge cases, and full integration
 tests. Test output must be pristine with zero failures.
 
 ## Citation

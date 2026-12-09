@@ -27,7 +27,7 @@
 
   let { tokens: tokenString, vocabulary, token, contexts, active = 0 }: Props = $props();
 
-  /** Marks the heaviest column earns; the rest are scaled against it, so the
+  /** Marks for the heaviest column; the rest are scaled against it, so the
       weights can come in on whatever scale reads best in the deck source. */
   const MAX_MARKS = 10;
 
@@ -89,11 +89,9 @@
 </table>
 
 <style>
-  /* Deck-only component, tuned for the 1280x720 canvas. It renders the whole
-     bigram grid the audience already built --- same borders, same column order,
-     same tallies --- so that stepping `active` across slides leaves every row
-     where it was and re-shapes exactly one of them. That stillness is the
-     argument: attention doesn't add rows, it redraws one. */
+  /* Deck-only component, tuned for the 1280x720 canvas. Renders the full bigram
+     grid (same borders, column order and tallies) so stepping `active` across
+     slides leaves every other row fixed and re-weights only the active row. */
 
   table.attention-grid {
     width: 100%;
@@ -146,25 +144,23 @@
     outline-offset: 2px;
   }
 
-  /* Clear of the theme's header tint, which every th now carries on both axes.
-     The band has to say "this row, next" against a grid whose first column is
-     already tinted, so 15% no longer reads as a band at all. */
+  /* Stronger than the theme's header tint, which applies to th elements on
+     both axes, so the highlighted row still stands out against the tinted
+     first column. At 15% it doesn't read as a band. */
   tr.banded td,
   tr.banded th {
     background: var(--grid-cell-band);
   }
 
-  /* Once a context is in play the rest of the grid steps back --- still there,
-     still tallied, just not the thing that moved. */
+  /* Dim the other rows when a context is active. */
   tr.dimmed td,
   tr.dimmed th {
     opacity: 0.35;
   }
 
-  /* The re-weighted row is drawn in the same currency as the rest of the grid
-     --- marks you could have made yourself --- so the only difference between a
-     counted row and an attention row is where the marks fall. Gold says these
-     ones were worked out on the spot rather than tallied from the text. */
+  /* The re-weighted row uses the same tally marks as the counted rows; gold
+     distinguishes marks computed from context from those tallied from the
+     text. */
   table.attention-grid td.weight-cell {
     font-weight: 700;
     color: var(--anu-gold);

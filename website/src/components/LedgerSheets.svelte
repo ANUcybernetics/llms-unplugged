@@ -10,7 +10,7 @@
   interface Props {
     /** Each sheet's first and last prefix, as its header prints them. */
     ranges: [string, string][];
-    /** Who holds each sheet, if the slide wants to say. */
+    /** Optional label for who holds each sheet. */
     holders?: string[];
     /** Index of the sheet to light, the one that holds the prefix in question. */
     highlight?: number;

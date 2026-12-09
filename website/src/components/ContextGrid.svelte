@@ -19,9 +19,8 @@
   const vocab = $derived(vocabString ? splitTokens(vocabString) : [...new Set(tokenList)]);
 
   /** Every possible context of `order` tokens, in odometer order over the
-      vocabulary --- not just the ones the training text happens to contain. The
-      unused rows are the point: a context-window grid has to reserve a row for
-      each of them. */
+      vocabulary, including combinations absent from the training text because a
+      context-window grid reserves a row for each one. */
   const contexts = $derived.by(() => {
     let rows: string[][] = [[]];
     for (let i = 0; i < order; i++) {
@@ -82,11 +81,10 @@
 
 <style>
   /* Deck-only component. An order-2 grid over a 5-token vocabulary is 25 rows,
-     so the row height is what sets the type size. Its slide runs headingless to
-     buy back the h2's ~110px, which is what affords these rows; the pill
-     styling still comes off the body-row headings, because the theme's `code`
-     padding alone costs ~150px over 26 rows. It is meant to feel like too much
-     grid; that is the slide's argument. */
+     so row height sets the type size. The slide omits the h2 (~110px) and
+     strips the theme's `code` pill padding from body-row headings (~150px over
+     26 rows) so all 25 rows fit on the canvas. The grid is meant to feel like
+     too much. */
 
   table.context-grid {
     width: 100%;
@@ -126,8 +124,8 @@
     text-align: start;
   }
 
-  /* Column headings keep the theme's `code` pill (they match the bigram grid
-     the audience already knows); the 25 body rows cannot afford it. */
+  /* Column headings keep the theme's `code` pill to match the bigram grid; the
+     25 body rows strip it to save vertical space. */
   table.context-grid tbody th code {
     padding: 0;
     /* The theme's `code` pill is dark-on-cream; dropping the background means
@@ -140,10 +138,9 @@
     font-size: 1.1em;
   }
 
-  /* Clear of the theme's header tint, which the context columns now carry on
-     every row (both axes of a matrix are headers, so both get it). At the 15%
-     this used to be, the row we are pointing at was a shade off the 25 we are
-     not. */
+  /* Stronger than the theme's header tint (which applies to both axes), so
+     the highlighted row stands out from the other 25. At 15% it was a shade
+     off them. */
   tr.active-row td,
   tr.active-row th {
     background: var(--grid-cell-band);

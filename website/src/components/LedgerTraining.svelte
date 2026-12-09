@@ -129,9 +129,8 @@
     gap: 1rem;
     font-size: 1.25rem;
 
-    /* A sheet filling in wants compact cells (no count here passes two, and
-       no word is long) and a gentle fade, since the rows already filled are
-       part of the point. */
+    /* Compact cells (no count here passes two, and no word is long) and a
+       lighter fade so the rows already filled remain readable. */
     --sheet-size: 1.3rem;
     --row-height: 2.2em;
     --stub: 5em;

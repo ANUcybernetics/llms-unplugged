@@ -314,7 +314,7 @@ const { text, label = "Copy prompt", fields = [] } = Astro.props;
     display: none;
   }
 
-  /* Clipboard write refused: the button reads as an error until the next try. */
+  /* Clipboard write failed: show the error style until the next try. */
   .copy-button.copy-failed .copy-btn {
     opacity: 1;
     color: var(--copy-invalid);

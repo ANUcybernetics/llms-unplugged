@@ -1,16 +1,12 @@
 ---
-// Shared <head> content for every layout. BaseLayout and ModuleLayout used to
-// carry diverging copies of this block (lesson pages silently lost analytics
-// and the RSS link); keep all common head tags here.
-//
-// The canonical link and the og:/twitter: card tags used to live here too.
-// They're the theme's job now --- see `socialImage` in site-config.ts and the
-// per-page `socialImage` prop the layouts forward.
+// Shared <head> content for every layout. Keep all common head tags here;
+// the canonical link and og:/twitter: card tags are handled by the theme
+// (see `socialImage` in site-config.ts and the per-page `socialImage` prop).
 
 interface Props {
   /**
    * Unlisted content (`listed: false`): keeps the page out of search engines
-   * and the site's own Pagefind index (Pagefind honours robots noindex).
+   * and the site's own Pagefind index (Pagefind skips pages with robots noindex).
    */
   noindex?: boolean;
 }
