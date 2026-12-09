@@ -60,9 +60,9 @@ export const ROW_WATCHES: LedgerEntry = {
 export const SHEET_FIVE = [ROW_SPRING, ROW_SWOOPS, ROW_THE, ROW_WATCHES];
 
 // The rest of the generation walkthrough, off the other sheets: "it sits on the
-// fence . here comes the magpie ." --- the book says "here comes the postie ."
-// and "back goes the magpie .", and never this. ROW_THE is drawn from twice,
-// which is the point of the second visit.
+// magpie ." --- the book says "it sits on the fence ." and "back goes the
+// magpie .", and never this. The walk ends on the full stop, and its last
+// frame lights ROW_STOP as the row a group carries on from.
 
 export const ROW_STOP: LedgerEntry = {
   prefix: ".",
@@ -93,21 +93,6 @@ export const ROW_ON: LedgerEntry = {
   followers: [{ text: "the", count: 4 }],
 };
 
-export const ROW_FENCE: LedgerEntry = {
-  prefix: "fence",
-  followers: [{ text: ".", count: 4 }],
-};
-
-export const ROW_HERE: LedgerEntry = {
-  prefix: "here",
-  followers: [{ text: "comes", count: 3 }],
-};
-
-export const ROW_COMES: LedgerEntry = {
-  prefix: "comes",
-  followers: [{ text: "the", count: 3 }],
-};
-
 export const ROW_MAGPIE: LedgerEntry = {
   prefix: "magpie",
   followers: [
@@ -116,23 +101,13 @@ export const ROW_MAGPIE: LedgerEntry = {
   ],
 };
 
-// The nine rows the walkthrough draws from, as one sheet in the deal's order
+// The six rows the walkthrough visits, as one sheet in the deal's order
 // (lowercase alphabetical, punctuation first) so every frame of the
 // walkthrough shows the same ledger and only the lit row moves. Not a sheet
 // any group holds --- the room's copies are spread over the five --- and the
 // slide's label says so.
 
-export const STORY_LEDGER = [
-  ROW_STOP,
-  ROW_COMES,
-  ROW_FENCE,
-  ROW_HERE,
-  ROW_IT,
-  ROW_MAGPIE,
-  ROW_ON,
-  ROW_SITS,
-  ROW_THE,
-];
+export const STORY_LEDGER = [ROW_STOP, ROW_IT, ROW_MAGPIE, ROW_ON, ROW_SITS, ROW_THE];
 
 export const SHEET_RANGES = [
   ["!", "comes"],

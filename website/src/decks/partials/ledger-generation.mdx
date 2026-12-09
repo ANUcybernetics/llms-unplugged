@@ -14,7 +14,7 @@
   <LedgerSheet
     entries={STORY_LEDGER}
     palette={PALETTE}
-    label="The magpie: the nine rows this story uses"
+    label="The magpie: the six rows this story uses"
     focus="it"
     id="story-sheet"
   />
@@ -24,7 +24,7 @@
 ```notes
 Walk through the next slides slowly; the mechanics are simple, but the hand-over ("who has the next row?") is where groups stall. Give every group four jobs: a reader (finds the row), a filler, a drawer, and a writer. If you have a real cup and a visualiser, do the draws for real and use the slides as the backup.
 
-The sheet on screen gathers the nine rows of the magpie's ledger that this story visits; in the room they are spread across the five sheets. A story can start with any word you like. We'll start with "it": write it down, and whoever has the row for "it" finds it. Three words ever came after "it" in this book, and the cup is empty.
+The sheet on screen gathers the six rows of the magpie's ledger that this story visits; in the room they are spread across the five sheets. A story can start with any word you like. We'll start with "it": write it down, and whoever has the row for "it" finds it. Three words ever came after "it" in this book, and the cup is empty.
 ```
 
 ---
@@ -37,7 +37,7 @@ The sheet on screen gathers the nine rows of the magpie's ledger that this story
   <LedgerSheet
     entries={STORY_LEDGER}
     palette={PALETTE}
-    label="The magpie: the nine rows this story uses"
+    label="The magpie: the six rows this story uses"
     focus="it"
     highlight={0}
     counters={{ cup: "cup-it", lifted: 0 }}
@@ -60,7 +60,7 @@ First word in the row: "is", one tally mark, red box. One red counter into the c
   <LedgerSheet
     entries={STORY_LEDGER}
     palette={PALETTE}
-    label="The magpie: the nine rows this story uses"
+    label="The magpie: the six rows this story uses"
     focus="it"
     highlight={1}
     counters={{ cup: "cup-it", lifted: 1 }}
@@ -83,7 +83,7 @@ Next word: "sits", four marks, blue box. Four blue counters.
   <LedgerSheet
     entries={STORY_LEDGER}
     palette={PALETTE}
-    label="The magpie: the nine rows this story uses"
+    label="The magpie: the six rows this story uses"
     focus="it"
     highlight={2}
     counters={{ cup: "cup-it", lifted: 2 }}
@@ -106,7 +106,7 @@ Last word: "watches", two marks, green box. Two green counters, and the row is i
   <LedgerSheet
     entries={STORY_LEDGER}
     palette={PALETTE}
-    label="The magpie: the nine rows this story uses"
+    label="The magpie: the six rows this story uses"
     focus="it"
     id="story-sheet"
   />
@@ -127,7 +127,7 @@ Seven counters for seven marks. The cup now holds the row's counts: the more mar
   <LedgerSheet
     entries={STORY_LEDGER}
     palette={PALETTE}
-    label="The magpie: the nine rows this story uses"
+    label="The magpie: the six rows this story uses"
     focus="it"
     highlight={1}
     counters={{ cup: "cup-it", drawn: 1 }}
@@ -150,7 +150,7 @@ Blue: the likeliest one, four chances in seven. Write "sits" down, tip the cup b
   <LedgerSheet
     entries={STORY_LEDGER}
     palette={PALETTE}
-    label="The magpie: the nine rows this story uses"
+    label="The magpie: the six rows this story uses"
     focus="sits"
     highlight={0}
     id="story-sheet"
@@ -171,7 +171,7 @@ No cup needed: after "sits" this book only ever said "on". A one-word row needs 
   <LedgerSheet
     entries={STORY_LEDGER}
     palette={PALETTE}
-    label="The magpie: the nine rows this story uses"
+    label="The magpie: the six rows this story uses"
     focus="on"
     highlight={0}
     id="story-sheet"
@@ -192,7 +192,7 @@ And after "on", only ever "the". Another one-word row, straight onto the page.
   <LedgerSheet
     entries={STORY_LEDGER}
     palette={PALETTE}
-    label="The magpie: the nine rows this story uses"
+    label="The magpie: the six rows this story uses"
     focus="the"
     counters={{ cup: "cup-the", lifted: "all" }}
     id="story-sheet"
@@ -201,7 +201,7 @@ And after "on", only ever "the". Another one-word row, straight onto the page.
 </div>
 
 ```notes
-The biggest row yet: all four boxes have marks. One counter for every mark, each in its box's colour.
+The biggest row in the book: all four boxes have marks. One counter for every mark, each in its box's colour.
 ```
 
 ---
@@ -214,7 +214,7 @@ The biggest row yet: all four boxes have marks. One counter for every mark, each
   <LedgerSheet
     entries={STORY_LEDGER}
     palette={PALETTE}
-    label="The magpie: the nine rows this story uses"
+    label="The magpie: the six rows this story uses"
     focus="the"
     id="story-sheet"
   />
@@ -222,238 +222,43 @@ The biggest row yet: all four boxes have marks. One counter for every mark, each
 </div>
 
 ```notes
-Eighteen counters across all four colours: four red for "fence", four blue for "postie", six green for "magpie", four yellow for "dog".
+Eighteen counters across all four colours: four red for "fence", four blue for "postie", six green for "magpie", four yellow for "dog". The book always said "sits on the fence"; ask what they think will come out.
 ```
 
 ---
 
 {/* _animate: gen */}
 
-<LedgerPage text="it sits on the fence" fresh />
+<LedgerPage text="it sits on the magpie" fresh />
 
 <div class="ledger-step">
   <LedgerSheet
     entries={STORY_LEDGER}
     palette={PALETTE}
-    label="The magpie: the nine rows this story uses"
-    focus="the"
-    highlight={0}
-    counters={{ cup: "cup-the", drawn: 0 }}
-    id="story-sheet"
-  />
-  <LedgerCup entry={ROW_THE} palette={PALETTE} drawn={0} id="cup-the" />
-</div>
-
-```notes
-Red comes out: "fence". We'll come back to this row in a minute.
-```
-
----
-
-{/* _animate: gen */}
-
-<LedgerPage text="it sits on the fence ." fresh />
-
-<div class="ledger-step">
-  <LedgerSheet
-    entries={STORY_LEDGER}
-    palette={PALETTE}
-    label="The magpie: the nine rows this story uses"
-    focus="fence"
-    highlight={0}
-    id="story-sheet"
-  />
-</div>
-
-```notes
-After "fence" this book only ever said ".", and a full stop is a word like any other. The full stop goes on the page, and whoever has the row for "." takes over.
-```
-
----
-
-{/* _animate: gen */}
-
-<LedgerPage text="it sits on the fence ." />
-
-<div class="ledger-step">
-  <LedgerSheet
-    entries={STORY_LEDGER}
-    palette={PALETTE}
-    label="The magpie: the nine rows this story uses"
-    focus="."
-    counters={{ cup: "cup-stop", lifted: "all" }}
-    id="story-sheet"
-  />
-  <LedgerCup entry={ROW_STOP} palette={PALETTE} empty id="cup-stop" />
-</div>
-
-```notes
-The row for "." says how this book starts its sentences: four words ever started one.
-```
-
----
-
-{/* _animate: gen */}
-
-<LedgerPage text="it sits on the fence ." />
-
-<div class="ledger-step">
-  <LedgerSheet
-    entries={STORY_LEDGER}
-    palette={PALETTE}
-    label="The magpie: the nine rows this story uses"
-    focus="."
-    id="story-sheet"
-  />
-  <LedgerCup entry={ROW_STOP} palette={PALETTE} id="cup-stop" />
-</div>
-
-```notes
-Fifteen counters: six red for "it", and three each of blue for "here", green for "down" and yellow for "back". Mostly red.
-```
-
----
-
-{/* _animate: gen */}
-
-<LedgerPage text="it sits on the fence . here" fresh />
-
-<div class="ledger-step">
-  <LedgerSheet
-    entries={STORY_LEDGER}
-    palette={PALETTE}
-    label="The magpie: the nine rows this story uses"
-    focus="."
-    highlight={1}
-    counters={{ cup: "cup-stop", drawn: 1 }}
-    id="story-sheet"
-  />
-  <LedgerCup entry={ROW_STOP} palette={PALETTE} drawn={1} id="cup-stop" />
-</div>
-
-```notes
-Blue has only three of the fifteen counters and comes out anyway.
-```
-
----
-
-{/* _animate: gen */}
-
-<LedgerPage text="it sits on the fence . here comes" fresh />
-
-<div class="ledger-step">
-  <LedgerSheet
-    entries={STORY_LEDGER}
-    palette={PALETTE}
-    label="The magpie: the nine rows this story uses"
-    focus="here"
-    highlight={0}
-    id="story-sheet"
-  />
-</div>
-
-```notes
-After "here" this book only ever said "comes".
-```
-
----
-
-{/* _animate: gen */}
-
-<LedgerPage text="it sits on the fence . here comes the" fresh />
-
-<div class="ledger-step">
-  <LedgerSheet
-    entries={STORY_LEDGER}
-    palette={PALETTE}
-    label="The magpie: the nine rows this story uses"
-    focus="comes"
-    highlight={0}
-    id="story-sheet"
-  />
-</div>
-
-```notes
-And after "comes", only ever "the". Two more one-word rows, straight onto the page.
-```
-
----
-
-{/* _animate: gen */}
-
-<LedgerPage text="it sits on the fence . here comes the" />
-
-<div class="ledger-step">
-  <LedgerSheet
-    entries={STORY_LEDGER}
-    palette={PALETTE}
-    label="The magpie: the nine rows this story uses"
-    focus="the"
-    counters={{ cup: "cup-the-again", lifted: "all" }}
-    id="story-sheet"
-  />
-  <LedgerCup entry={ROW_THE} palette={PALETTE} empty id="cup-the-again" />
-</div>
-
-```notes
-Back on the row for "the". Same row, so the same counters go in.
-```
-
----
-
-{/* _animate: gen */}
-
-<LedgerPage text="it sits on the fence . here comes the" />
-
-<div class="ledger-step">
-  <LedgerSheet
-    entries={STORY_LEDGER}
-    palette={PALETTE}
-    label="The magpie: the nine rows this story uses"
-    focus="the"
-    id="story-sheet"
-  />
-  <LedgerCup entry={ROW_THE} palette={PALETTE} id="cup-the-again" />
-</div>
-
-```notes
-The same eighteen counters as before.
-```
-
----
-
-{/* _animate: gen */}
-
-<LedgerPage text="it sits on the fence . here comes the magpie" fresh />
-
-<div class="ledger-step">
-  <LedgerSheet
-    entries={STORY_LEDGER}
-    palette={PALETTE}
-    label="The magpie: the nine rows this story uses"
+    label="The magpie: the six rows this story uses"
     focus="the"
     highlight={2}
-    counters={{ cup: "cup-the-again", drawn: 2 }}
+    counters={{ cup: "cup-the", drawn: 2 }}
     id="story-sheet"
   />
-  <LedgerCup entry={ROW_THE} palette={PALETTE} drawn={2} id="cup-the-again" />
+  <LedgerCup entry={ROW_THE} palette={PALETTE} drawn={2} id="cup-the" />
 </div>
 
 ```notes
-This time green comes out ("magpie" instead of "fence"). Same row, same cup, different word. This answers why two groups with the same book don't write the same story.
+Green comes out: "magpie". Draw from this cup again and it could just as easily be "fence" or "dog", which is why two groups with the same book don't write the same story.
 ```
 
 ---
 
 {/* _animate: gen */}
 
-<LedgerPage text="it sits on the fence . here comes the magpie" />
+<LedgerPage text="it sits on the magpie" />
 
 <div class="ledger-step">
   <LedgerSheet
     entries={STORY_LEDGER}
     palette={PALETTE}
-    label="The magpie: the nine rows this story uses"
+    label="The magpie: the six rows this story uses"
     focus="magpie"
     counters={{ cup: "cup-magpie", lifted: "all" }}
     id="story-sheet"
@@ -462,20 +267,20 @@ This time green comes out ("magpie" instead of "fence"). Same row, same cup, dif
 </div>
 
 ```notes
-Two words ever came after "magpie".
+Two things ever came after "magpie", and neither is a word: "!" and ".". Punctuation gets a box and a colour like any word.
 ```
 
 ---
 
 {/* _animate: gen */}
 
-<LedgerPage text="it sits on the fence . here comes the magpie" />
+<LedgerPage text="it sits on the magpie" />
 
 <div class="ledger-step">
   <LedgerSheet
     entries={STORY_LEDGER}
     palette={PALETTE}
-    label="The magpie: the nine rows this story uses"
+    label="The magpie: the six rows this story uses"
     focus="magpie"
     id="story-sheet"
   />
@@ -490,13 +295,13 @@ Six counters: three red for "!", three blue for the full stop.
 
 {/* _animate: gen */}
 
-<LedgerPage text="it sits on the fence . here comes the magpie ." fresh />
+<LedgerPage text="it sits on the magpie ." fresh />
 
 <div class="ledger-step">
   <LedgerSheet
     entries={STORY_LEDGER}
     palette={PALETTE}
-    label="The magpie: the nine rows this story uses"
+    label="The magpie: the six rows this story uses"
     focus="magpie"
     highlight={1}
     counters={{ cup: "cup-magpie", drawn: 1 }}
@@ -506,16 +311,36 @@ Six counters: three red for "!", three blue for the full stop.
 </div>
 
 ```notes
-Blue, and the sentence ends. Eleven words in, we have a sentence this book never said: the book has "Here comes the postie." and "Back goes the magpie.", and the model has spliced them together because each step only looks at the current word. Stop at a full stop or a question mark you like, or keep going.
+Blue, and the sentence ends. Five words in, we have a sentence this book never said: the book has "It sits on the fence." and "Back goes the magpie.", and the model has spliced them together because each step only looks at the current word.
+```
+
+---
+
+{/* _animate: gen */}
+
+<LedgerPage text="it sits on the magpie ." />
+
+<div class="ledger-step">
+  <LedgerSheet
+    entries={STORY_LEDGER}
+    palette={PALETTE}
+    label="The magpie: the six rows this story uses"
+    focus="."
+    id="story-sheet"
+  />
+</div>
+
+```notes
+The full stop has a row too: the four words this book starts its sentences with. Stop at a full stop or a question mark you like, or pass to whoever has the row for "." and keep going.
 ```
 
 ---
 
 {/* _class: impact */}
 
-_"It sits on the fence. Here comes the magpie."_
+_"It sits on the magpie."_
 
-the book said _"Here comes the postie."_ and _"Back goes the magpie."_
+the book said _"It sits on the fence."_ and _"Back goes the magpie."_
 
 ```notes
 Read it aloud with feeling, then read the book's two lines underneath it. Ask which bits come from the book and which combination is new.
