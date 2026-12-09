@@ -371,17 +371,19 @@ Keep this brief so students can get into the activity.
 
 ### Connection to current LLMs
 
-This counting process is exactly what happens during the "<GlossaryTerm id="training">training</GlossaryTerm>" phase of
-language models:
+Counting is the simplest form of the "<GlossaryTerm id="training">training</GlossaryTerm>" phase of language models:
 
 - **<GlossaryTerm id="training-data">training data</GlossaryTerm>**: your paragraph vs trillions of words from the internet
-- **learning/training process**: hand counting vs automated counting by
-  computers
+- **learning/training process**: you count each pair once and you're done; a
+  <GlossaryTerm id="neural-network">neural network</GlossaryTerm> predicts the
+  next word, checks it against the text, and has its numbers nudged a little,
+  trillions of times over
 - **storage**: your paper model vs billions of <GlossaryTerm id="parameters">parameters</GlossaryTerm> in memory
 
-"Training" a language model means counting patterns in text. Your hand-built
-model contains the same type of information that current LLMs store, at a
-vastly smaller scale.
+Either way, "training" a language model means reading text and recording which
+words tend to follow which. Your hand-built model contains the same type of
+information that current LLMs store, at a vastly smaller scale.
+[From paper model to ChatGPT](/paper-to-chatgpt/) has more on the differences.
 
 <Variant is="ledger">
 

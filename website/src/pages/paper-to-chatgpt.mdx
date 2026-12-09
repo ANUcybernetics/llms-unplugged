@@ -1,0 +1,170 @@
+---
+layout: ../layouts/PageLayout.astro
+title: From paper model to ChatGPT
+description:
+  What a language model built on paper has in common with ChatGPT or Claude,
+  what a real one does differently, and answers to the questions students ask
+  afterwards.
+---
+
+import GlossaryTerm from "../components/GlossaryTerm.astro";
+
+# From paper model to ChatGPT
+
+![](../assets/images/hero-scaling-up.avif)
+
+This page is background for teachers. It assumes no prior knowledge of AI, and
+covers what a large
+language model is, what a model tallied on paper has in common with the one
+behind ChatGPT or Claude, what a real one does differently, and the questions
+students ask once they've built a model of their own.
+
+## What a large language model is
+
+A <GlossaryTerm id="language-model">language model</GlossaryTerm> is a program that takes some text and works out which word
+is likely to come next. A large language model (<GlossaryTerm id="llm">LLM</GlossaryTerm>) is one trained on a very
+large amount of text: trillions of words, from books and the web. ChatGPT,
+Claude and Gemini are <GlossaryTerm id="chatbot">chatbots</GlossaryTerm> built on LLMs. When you type a question, the
+chatbot hands your text to the model, and the model writes the reply one word
+at a time, choosing each word because it is likely to come next.
+
+"Artificial intelligence" is a broader term. It also covers software that
+recognises faces, recommends videos or plays chess, and none of those is a
+language model. Since ChatGPT arrived in November 2022, though, a language
+model is what most people mean when they say "AI".
+
+In an _LLMs Unplugged_ lesson, students build a small language model on paper
+and write with it. A paper model and a real one write text with the same loop.
+They differ in how much text they learned from, how far back they look, and how
+they store what they learned.
+
+## The loop is the same
+
+Every reply from a chatbot is written the way your class writes its sentences:
+
+1. look at the text so far
+2. weigh up the possible next words
+3. pick one at random, with the likelier words more likely to be picked
+4. write it down and go again
+
+A paper model and a real one therefore have these in common:
+
+- the model is made from its <GlossaryTerm id="training-data">training text</GlossaryTerm>. A model of _The Cat in the Hat_ sounds
+  like _The Cat in the Hat_, and a word pair with no tally is one it can never
+  write
+- the same start gives different endings. Each word is a random draw, which is
+  why "regenerate" gives a new answer, and why two groups holding the same book
+  wrote different stories
+- each step looks for a likely next word, and no step checks the finished
+  sentence against the world
+
+## What a real model does differently
+
+|                             | On paper                   | A real LLM                                              |
+| --------------------------- | -------------------------- | ------------------------------------------------------- |
+| How far back it looks       | one word                   | the whole conversation, hundreds of thousands of tokens |
+| What it learned from        | a page of a picture book   | trillions of words                                      |
+| Where the patterns are kept | tallies in a table         | billions of numbers in a neural network                 |
+| How it was trained          | counting each pair once    | predict, check and adjust, trillions of times           |
+| What a token is             | a word or punctuation mark | often a piece of a word                                 |
+
+### A bigger table doesn't work
+
+The table for one novel of about 84,000 words has 49 million cells, and only
+about one in 1,200 of them has a tally in it. Reading more text makes the table
+emptier, because every new word adds a whole row and a whole column. A <GlossaryTerm id="neural-network">neural network</GlossaryTerm>
+keeps its patterns in numbers (<GlossaryTerm id="parameters">parameters</GlossaryTerm>) that are shared across all its words, so
+what it learns from a sentence about a cat helps it with a sentence about a
+dog, and it can write word combinations that never appeared in its training
+text. The [Word Embeddings](/modules/word-embeddings/) module measures by hand
+how alike two words are.
+
+### Training adjusts numbers a little at a time
+
+Those numbers start out random. The network is shown some text and predicts the
+next <GlossaryTerm id="token">token</GlossaryTerm>, the prediction is compared with the token that came next in the
+text, and every number is nudged so that the right token would have been a
+little more likely. That is repeated trillions of times. What comes out is what
+your tallies are: an estimate of which tokens follow which.
+
+### It reads the whole conversation
+
+A bigram model looks back one word. A real model looks at everything in the
+conversation so far, including the instructions at the start, through a
+mechanism called <GlossaryTerm id="attention-mechanism">attention</GlossaryTerm>. The [More Context](/modules/more-context/) and
+[In-context Learning](/modules/in-context-learning/) modules run small versions
+of this by hand.
+
+### A second round of training teaches it to answer
+
+A model fresh from training on the web continues whatever text it is given.
+Asked to "Explain the moon landing to a 6 year old in a few sentences", OpenAI's
+GPT-3 wrote "Explain the theory of gravity to a 6 year old. Explain the theory
+of relativity to a 6 year old in a few sentences." On the web, a line like that
+usually sits in a list of similar lines, so another one was the likeliest thing
+to come next.
+
+OpenAI then trained the same model further on examples of instructions being
+followed, with people ranking its attempts. The result (published in January
+2022 as InstructGPT, the precursor to ChatGPT) wrote "People went to the moon,
+and they took pictures of what they saw, and sent them back to the earth so we
+could all see
+them." This second round is called <GlossaryTerm id="post-training">post-training</GlossaryTerm>, and the
+[Rewards](/modules/rewards/) module runs it with a human panel and a rule card.
+
+### A chatbot is a model plus ordinary software
+
+The product you type into wraps the model in software: instructions you never
+see, placed ahead of your message; tools the model can call, such as web
+search, a calculator or running code; and filters on what goes in and what
+comes out. The [Agentic AI](/modules/agentic-ai/) module gives a paper model a
+tool to call.
+
+## Questions students ask
+
+### So is ChatGPT just counting?
+
+It runs the loop your class ran, and like your tallies it was trained to
+predict the next word. It holds no tallies, though. Its patterns are kept in
+billions of numbers adjusted over trillions of words, which lets it continue
+sentences it has never seen before. A fair one-line answer is that it predicts
+the next word, very well, from a great deal of text.
+
+### Why does it make things up?
+
+Your class has already watched a model do it. In
+[How AI writes stories](/lessons/how-ai-writes-stories/), the model of _The
+magpie_ writes "It sits on the magpie." The book said "It sits on the fence."
+and "Back goes the magpie." The new sentence is grammatical and sounds like the
+book, and the book never said it. Every word in it was a likely next word, and
+no step of the loop checked the finished sentence against anything.
+
+A real model is far better at writing likely text, and likely text is usually
+right when the training text was. But the loop is the same, so it can write
+a wrong date or a reference that doesn't exist as fluently as a correct one.
+This is called <GlossaryTerm id="hallucination">hallucination</GlossaryTerm>. A chatbot that searches the web can check
+its answer against what it finds; otherwise the checking is left to the reader.
+
+### Does it understand what it's saying?
+
+The paper model doesn't know what a magpie is: all it has is tallies. Whether a
+model with billions of parameters understands anything is argued over by the
+people who build and study them, and the answer depends on what you mean by
+"understand". The mechanism is not in dispute, and your students have now run it
+by hand. The lessons leave this question open for the class to argue about.
+
+### Why do I get a different answer every time?
+
+Each token is drawn at random from the likely ones. Ask twice and the draws
+come out differently, as they did for two groups with the same book. The
+[Sampling](/modules/sampling/) module has the dial that sets how adventurous the
+draws are.
+
+### Is it biased?
+
+A model can only write what its training text gave it. Each group's model has
+the words of its own book and no others: none of the picture books mentions a
+crocodile, so none of the models can say "crocodile". A chatbot's training text
+is a very large sample of the web and of books, which holds more of some
+languages, places and points of view than others, and what the model writes
+leans the same way.

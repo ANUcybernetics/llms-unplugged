@@ -179,6 +179,26 @@
     - label: Generation
       href: /modules/generation/
 
+- id: hallucination
+  term: Hallucination
+  category: fundamentals
+  description: >-
+    Fluent, confident text that is false: a wrong date, a quote nobody said, a
+    reference that doesn't exist. Generation picks a likely next token at each
+    step and no step checks the result against the world, so a model can write
+    a false sentence as smoothly as a true one. Your paper model does it too:
+    "It sits on the magpie." is grammatical and sounds like the book, and the
+    book never said it.
+  synonyms:
+    - confabulation
+  activity: a generated sentence that sounds like the book and isn't in it
+  related:
+    - generation
+    - weighted-random-sampling
+  see:
+    - label: From paper model to ChatGPT
+      href: /paper-to-chatgpt/#why-does-it-make-things-up
+
 - id: bigram-model
   term: Bigram model
   category: fundamentals

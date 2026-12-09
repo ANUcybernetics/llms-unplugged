@@ -15,7 +15,7 @@ import GlossaryTerm from "../components/GlossaryTerm.astro";
 
 <SeedTrainingText
   client:load
-  text="See Spot run. See Spot jump. Run, Spot, run. Jump, Spot, jump."
+  text="see spot run. see spot jump. run, spot, run. jump, spot, jump."
 />
 
 # Try it yourself
@@ -55,8 +55,9 @@ Here it is being built, one pair at a time:
 
 <TrainingWidget client:visible />
 
-That step is training: a real language model does the same thing over trillions
-of words, with the tallies stored as numbers instead of pencil marks. (If you'd
+That step is training. A real language model trains on trillions of words, and
+keeps what it learns as numbers in a neural network instead of tallies in a
+grid. (If you'd
 rather not draw the grid, there's a [printable one](/tools/#worksheets), and the
 [Training](/modules/training/) module has the long version with worked
 examples.)
@@ -72,9 +73,9 @@ enough.
 How to choose in proportion:
 
 - **two candidates with equal tallies**: flip a coin
-- **a d10**: share the numbers 1--10 among the candidates in proportion (three
-  tallies against one becomes 1--7 for the first, 8--10 for the second), roll,
-  and read off the winner
+- **a d10**: share its ten faces, 0 to 9, among the candidates in proportion
+  (two tallies against one becomes 0--6 for the first, 7--9 for the second),
+  roll, and read off the winner
 - **your phone**: ask it for a random number between 1 and the total number of
   tallies in the row, then count along the row to see which word it lands in
 
@@ -101,6 +102,7 @@ Every reply from Claude or ChatGPT is produced by that loop: look at the
 context, weigh the options, pick one, write it down. What's different is the
 scale, how far back the model looks, and machinery that can spread what it
 learns about one word onto related ones.
+[From paper model to ChatGPT](/paper-to-chatgpt/) goes through each.
 
 <Callout type="tip" title="Now go bigger">
 

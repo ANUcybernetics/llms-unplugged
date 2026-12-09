@@ -45,7 +45,7 @@ Use a pre-trained (hand-built) <GlossaryTerm id="bigram-model">bigram model</Glo
 <Variant is="grid">
 
 - your completed bigram model from [Training](/modules/training/)
-- a d10 (or similar) for weighted sampling
+- a d10 for weighted sampling (a d6 or a d20 works too)
 - pen and paper for jotting down the generated text
 
 </Variant>
@@ -139,10 +139,19 @@ sampling, with no dice required.
 
 1. Choose a starting word from the first column of your <GlossaryTerm id="grid">grid</GlossaryTerm>.
 2. Look at that word's row to find all possible next words and their counts.
-3. Roll dice weighted by the counts.
+3. Share the ten faces of the d10 (0 to 9) among those words in proportion to
+   their counts, working along the row from left to right. Roll, and take the
+   word whose faces include your roll.
 4. Write down the chosen word and make it your new starting word.
 5. Repeat from step 2 until you hit a natural stopping point (e.g., `.`) or your
    desired length.
+
+Sharing out the faces is the step to work through on the board before anyone
+rolls. Two words with equal counts get 0--4 and 5--9. Two tallies against one
+is closest to seven faces against three: 0--6 and 7--9. When a row doesn't
+divide evenly into ten, round to the nearest face; a split that is close is
+good enough. A d6 or a d20 works the same way, with six or twenty faces to
+share.
 
 </Variant>
 
@@ -197,12 +206,16 @@ Using the same bigram model from the example in [Training](/modules/training/):
 - choose (for example) `see` as your starting word
 - `see` (row) → `spot` (column); it's the only option, so write down `spot` as
   next word
-- `spot` → `run` (25%), `jump` (25%) or `,` (50%); roll dice to choose
-- let's say dice picks `run`; write it down
-- `run` → `.` (67%) or `,` (33%); roll dice to choose
-- let's say dice picks `.`; write it down
-- `.` → `see` (33%), `run` (33%) or `jump` (33%); roll dice to choose
-- let's say dice picks `see`; write it down
+- `spot` → `run` (25%), `jump` (25%) or `,` (50%). Half the tallies are for
+  `,`, so it takes five faces (5--9), and `run` and `jump` split the rest (0--2
+  and 3--4). Roll to choose
+- let's say you roll a 1, which picks `run`; write it down
+- `run` → `.` (67%) or `,` (33%), so `.` takes 0--6 and `,` takes 7--9; roll to
+  choose
+- let's say you roll a 4, which picks `.`; write it down
+- `.` → `see` (33%), `run` (33%) or `jump` (33%): three faces each with one left
+  over, so `see` takes 0--2, `run` 3--6 and `jump` 7--9; roll to choose
+- let's say you roll a 0, which picks `see`; write it down
 - `see` → `spot`; it's the only option, so write down `spot`... and so on
 
 After the above steps, the generated text is _"see spot run. see spot"_
@@ -381,19 +394,22 @@ perform it by hand.
 
 ### Connection to current LLMs
 
-This <GlossaryTerm id="generation">generation</GlossaryTerm> process is identical to how current <GlossaryTerm id="llm">LLMs</GlossaryTerm> produce text:
+Current <GlossaryTerm id="llm">LLMs</GlossaryTerm> produce text with this same <GlossaryTerm id="generation">generation</GlossaryTerm> loop:
 
 - **sequential generation**: both generate one word at a time
-- **probabilistic sampling**: both use weighted random selection (exactly like
-  your dice, cup or cutouts spread)
-- **<GlossaryTerm id="probability-distribution">probability distribution</GlossaryTerm>**: <GlossaryTerm id="neural-network">neural network</GlossaryTerm> outputs probabilities for all
-  50,000+ possible next <GlossaryTerm id="token">tokens</GlossaryTerm>
+- **probabilistic sampling**: both use weighted random selection, as your dice,
+  cup or cutouts spread do
+- **<GlossaryTerm id="probability-distribution">probability distribution</GlossaryTerm>**: where you read the options off one row, a <GlossaryTerm id="neural-network">neural network</GlossaryTerm>
+  works out a probability for every one of its 50,000+ possible next <GlossaryTerm id="token">tokens</GlossaryTerm>,
+  from everything written so far
 - **no planning**: neither looks ahead, it just picks the next word
 - **variability**: same <GlossaryTerm id="prompt">prompt</GlossaryTerm> can produce different outputs due to randomness
 
 Repeat that loop thousands of times on a model trained on enough text and you
 get a full reply. And because each step is a random draw, asking for a response
 twice gives two different answers.
+[From paper model to ChatGPT](/paper-to-chatgpt/) covers what a real model does
+differently.
 
 <Variant is="grid">
 
