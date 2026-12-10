@@ -55,7 +55,8 @@ const deckPdfs = decks
     const key = (file: string) => `decks/${deck.slug}/${file}.pdf`;
     const link = (file: string, text: string) =>
       hasPdf(key(file)) ? `<a href="${pdfUrl(key(file))}">${text}</a>` : null;
-    const links = [link("slides", "slides"), link("presenter-guide", "slides with notes")];
+    const slides = link("slides", "slides");
+    const links = [slides, link("presenter-guide", slides ? "with notes" : "slides with notes")];
     return { label: shortLabel(deck.label), links: links.filter((l) => l !== null) };
   })
   .filter(({ links }) => links.length > 0);
