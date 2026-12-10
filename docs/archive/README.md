@@ -6,7 +6,7 @@ ready to print and teach.
 
 The website, [www.llmsunplugged.org](https://www.llmsunplugged.org), is the
 living version and always the better reference: it is kept up to date, it has
-every lesson and module (not just the ones here), and it has interactive widgets
+every lesson and activity (not just the ones here), and it has interactive widgets
 and tools a PDF can't carry. Use this bundle when you need the materials offline
 or want a fixed version to refer to.
 
@@ -14,22 +14,22 @@ To cite LLMs Unplugged, see `CITATION.cff`.
 
 ## What's here
 
-Each lesson directory holds its deck as two PDFs: `*-slides.pdf` to project, and
-`*-presenter-guide.pdf`, which puts each slide's speaker notes on the page after
-it. The printables sit beside them.
+Each lesson directory has a `slides/` folder holding each deck as two PDFs:
+`*-slides.pdf` to project, and `*-presenter-guide.pdf`, which puts each slide's
+speaker notes on the page after it. The printables sit beside it.
 
 ### my-first-language-model
 
-[The classic workshop](https://www.llmsunplugged.org/lessons/my-first-language-model/)
+[A 60-minute, 90-minute or 2-hour workshop](https://www.llmsunplugged.org/lessons/my-first-language-model/)
 (high school to adults): train a language model on grid paper, then roll dice to
-generate new text. The three decks are the 60-minute, 90-minute and 2-hour
-versions.
+generate new text.
 
-- `grid-worksheet.pdf` --- the grid template, one per person or pair
+- `README.txt` --- what to print for which length, and how many copies
+- `grid.pdf` --- the grid template, one per pair or group
+- `training-text.pdf` --- the opening of _Green Eggs and Ham_, ready to tally
 - `booklets/` --- pre-trained model booklets for the 90-minute and 2-hour
-  versions; print one per group. The decks walk through
-  `the-man-from-snowy-river.pdf`; the others are alternatives (the `-trigram`
-  booklets use two words of context)
+  versions; print one per pair or group. The decks walk through
+  `the-man-from-snowy-river.pdf`; the others are alternatives
 
 ### how-ai-writes-stories
 
@@ -37,8 +37,10 @@ versions.
 (ages 10--16): groups generate stories from a finished ledger model by drawing
 coloured counters, then train their own.
 
-- `printouts/` --- everything to print, with its own `README.md` saying how many
-  copies of each and which pages go to which group
+- `README.txt` --- how many copies of each PDF, and which pages go to which
+  group
+- the PDFs beside it --- the pre-tallied ledger sheets, blank sheets, training
+  texts, counters and a one-page instruction sheet
 
 ### how-ai-writes-stories-cutouts
 

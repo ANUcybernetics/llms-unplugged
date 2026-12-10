@@ -19,9 +19,10 @@ manual (pen-and-paper) and automated tools.
 - `backlog/` --- task management
 - `ops/video/` --- the explainer videos and talk recuts (see "House styles")
 - `Makefile` --- delivery packs: `make pack-<lesson-slug>` zips every printout
-  a lesson needs into `out/packs/` (only My first language model and the ledger
-  lesson have one); `make archive` builds a dated, point-in-time bundle of the
-  tested lessons' printables and the CLI
+  a lesson needs, and its decks as PDFs, into `out/packs/` (only My first
+  language model and the ledger lesson have one); `make deck-pdfs` exports the
+  lesson decks alone; `make archive` builds a dated, point-in-time bundle of the
+  tested lessons' packs and the CLI
 
 The README documents the CLI subcommands and their options; read it rather than
 guessing flags.
@@ -32,7 +33,7 @@ guessing flags.
 cd cli && cargo build --release   # build the CLI
 cd cli && cargo test              # CLI tests
 cd handouts && make               # build handout PDFs
-make pack-<lesson-slug>           # zip a lesson's printouts into out/packs/
+make pack-<lesson-slug>           # zip a lesson's printouts and deck PDFs into out/packs/
 cd website && pnpm run dev        # website dev server
 # website tests --- build first: test/build.test.ts reads dist/
 cd website && pnpm run build && pnpm test

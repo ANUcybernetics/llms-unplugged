@@ -47,18 +47,25 @@ const slidesHtml =
   `${decks.length === 1 ? "Open the slides" : "Slides"}: ${deckLinks}. They open in your browser, with full presenter notes (more under <a href="#using-the-slides">using the slides</a>).`;
 
 // The same decks as PDFs, for anyone who can't or would rather not present
-// from the browser. A deck is listed once its guide is in the PDF manifest.
-const pdfLinks = decks
-  .map((deck) => ({ deck, key: `decks/${deck.slug}/presenter-guide.pdf` }))
-  .filter(({ key }) => hasPdf(key))
-  .map(
-    ({ deck, key }) =>
-      `<a href="${pdfUrl(key)}">${decks.length === 1 ? "download" : shortLabel(deck.label)}</a>`,
-  )
-  .join(" · ");
+// from the browser: slides only, and the presenter guide (each slide followed
+// by a page of its speaker notes). A link appears once the PDF manifest lists
+// its file.
+const deckPdfs = decks
+  .map((deck) => {
+    const key = (file: string) => `decks/${deck.slug}/${file}.pdf`;
+    const link = (file: string, text: string) =>
+      hasPdf(key(file)) ? `<a href="${pdfUrl(key(file))}">${text}</a>` : null;
+    const links = [link("slides", "slides"), link("presenter-guide", "slides with notes")];
+    return { label: shortLabel(deck.label), links: links.filter((l) => l !== null) };
+  })
+  .filter(({ links }) => links.length > 0);
 const pdfHtml =
-  pdfLinks &&
-  `${decks.length === 1 ? "The slides as a PDF" : "Slides as PDFs"}: ${pdfLinks}. Each slide is followed by a page of its speaker notes.`;
+  deckPdfs.length > 0 &&
+  `As PDFs: ${deckPdfs
+    .map(({ label, links }) =>
+      decks.length === 1 ? links.join(", ") : `${label} (${links.join(", ")})`,
+    )
+    .join(" · ")}.`;
 ---
 
 <BaseLayout
@@ -92,8 +99,8 @@ const pdfHtml =
         {slidesHtml && <p set:html={slidesHtml} />}
         {pdfHtml && <p set:html={pdfHtml} />}
         {pack && <p>
-          <a href={pack}>Download the printouts (zip)</a> for every length of this lesson. The
-          README inside says which length needs what.
+          <a href={pack}>Download everything (zip)</a>: the printouts for every length of this
+          lesson, and the slides as PDFs. The README inside says which length needs what.
         </p>}
       </Callout>}
       <slot />

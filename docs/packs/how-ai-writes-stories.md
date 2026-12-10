@@ -1,6 +1,6 @@
 # How AI writes stories --- what to print
 
-For the 60- and 90-minute workshops, in groups of 4-5. Everything here is A4
+For the 60- and 90-minute workshops, in groups of 4-5. The printouts are all A4
 landscape. The 60-minute workshop needs only `instructions.pdf`,
 `generation-ledgers.pdf` and `counters.pdf`: its training round is done
 together, on the whiteboard.
@@ -50,6 +50,14 @@ sheets give all six.
 
 Coloured squares to cut up, if you have no counters. Print double-sided (either
 binding works) --- one copy gives 24 of each colour.
+
+## slides/
+
+The slides as PDFs, for when you can't present from the website or want to
+prepare away from it. Nothing in this folder needs printing. Each length has two
+files: `...-slides.pdf` to project, and `...-presenter-guide.pdf`, which puts
+each slide's speaker notes on the page after it. The slides on the lesson page
+are the same ones, and always the latest version.
 
 ## Also needed, not in this pack
 

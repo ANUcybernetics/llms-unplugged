@@ -1,40 +1,54 @@
-# Delivery packs: every printout one lesson needs, in one zip, for every length
-# it runs at.
+# Delivery packs: everything one lesson needs, in one zip, for every length it
+# runs at --- the printouts, and each deck as two PDFs (slides only, and slides
+# with speaker notes).
 #
 #   make pack-my-first-language-model
 #   make pack-how-ai-writes-stories
 #
 # lands out/packs/<slug>.zip, where <slug> is the lesson's slug. A pack is the
-# list of runs that produce the lesson's printouts plus a README naming what to
-# print for which length, so a delivery is a download rather than a page of
-# commands retyped from the website. The lesson pages describe the materials;
-# this is where the exact runs live.
+# list of runs that produce the lesson's printouts and deck PDFs plus a README
+# naming what to print for which length, so a delivery is a download rather
+# than a page of commands retyped from the website. The lesson pages describe
+# the materials; this is where the exact runs live.
 #
-# Publish a rebuilt pack, then refresh the manifest --- the lesson page shows
-# its download link only once the manifest lists packs/<slug>.zip:
+# The deck PDFs are built by `make deck-pdfs` (or `make deck-pdfs-<deck>` for
+# one) into out/pdfs/decks/<deck>/, the layout the bucket serves them from. The
+# packs depend on them, so `make packs` rebuilds them too.
 #
+# Publish rebuilt deck PDFs and packs, then refresh the manifest --- a lesson
+# page shows a download link only once the manifest lists its key:
+#
+#   ops/bucket-sync.py upload --key decks/<deck>/slides.pdf out/pdfs/decks/<deck>/slides.pdf
+#   ops/bucket-sync.py upload --key decks/<deck>/presenter-guide.pdf out/pdfs/decks/<deck>/presenter-guide.pdf
 #   ops/bucket-sync.py upload --key packs/<slug>.zip out/packs/<slug>.zip
 #   ops/bucket-sync.py manifest
 #
 # Adding a pack: give it a pack-<slug> target that writes into
 # $(PACKS)/<slug>/ and finishes with `$(call zip_pack,<slug>)`.
 #
-# `make archive`, at the foot of this file, gathers the tested lessons' decks and
-# printables into a dated, point-in-time bundle.
+# `make archive`, at the foot of this file, gathers the tested lessons' packs
+# into a dated, point-in-time bundle.
 #
-# Needs jq, qpdf and curl on PATH alongside the CLI's own typst toolchain, and
-# the untracked corpora in data/ (see AGENTS.md).
+# Needs jq, qpdf and curl on PATH alongside the CLI's own typst toolchain, the
+# untracked corpora in data/ (see AGENTS.md), and for the deck PDFs website/
+# installed (`pnpm install`) and a Chrome/Chromium.
 
 CLI := cli/target/release/llms_unplugged
 OUT := out
 PACKS := $(OUT)/packs
+DECK_PDFS := $(OUT)/pdfs/decks
+
+# The deck exports share one preview-server port, so nothing here runs in
+# parallel.
+.NOTPARALLEL:
 
 .PHONY: help packs clean-packs
 
 help:
-	@echo "make pack-my-first-language-model       the grid workshop's printouts"
-	@echo "make pack-how-ai-writes-stories         the ledger workshop's printouts"
+	@echo "make pack-my-first-language-model       the grid workshop's printouts and slide PDFs"
+	@echo "make pack-how-ai-writes-stories         the ledger workshop's printouts and slide PDFs"
 	@echo "make packs                              every pack"
+	@echo "make deck-pdfs                          every lesson deck as slides and presenter-guide PDFs"
 	@echo "make clean-packs                        remove $(PACKS)"
 	@echo "make archive                            a dated bundle and source zip"
 
@@ -60,31 +74,46 @@ define zip_pack
 	@echo "Wrote $(PACKS)/$(1).zip"
 endef
 
-# A deck's slides, and the presenter guide (each slide followed by its
-# speaker-notes page), for the archive. One run emits both, sharing the site
-# build and preview server (astromotion >= 0.29); the captures are still
+# A deck as two PDFs in $(DECK_PDFS)/<deck>/: slides.pdf to project, and
+# presenter-guide.pdf, each slide followed by its speaker-notes page. One run
+# emits both, sharing the site build and preview server; the captures are
 # separate, and decktape's per-slide pauses are most of the time, so this is
-# the slow part of `make archive`. Needs website/ installed (`pnpm install`)
-# and a Chrome/Chromium; --no-sandbox because the export drives headless
+# the slow part of a pack. --no-sandbox because the export drives headless
 # Chrome, which will not start as root or in a container without it.
+#
+# A capture that never goes network-idle can print a one-page presenter guide
+# without failing, so a guide no longer than its slides fails the build here.
 #
 # DECK_PORT is the preview server's port: `make ... DECK_PORT=4331` when another
 # dev server holds 4321.
-#
-# $(1) deck slug, $(2) destination directory
 DECK_PORT ?= 4321
-define deck_pdfs
-	@echo "slides and presenter guide: $(1)"
-	@cd website && ASTROMOTION_CHROME_ARGS=--no-sandbox pnpm exec astromotion-pdf $(1) \
-		--port=$(DECK_PORT) --slides=$(abspath $(2))/slides.pdf \
-		--notes=$(abspath $(2))/presenter-guide.pdf >/dev/null
+
+deck-pdfs-%:
+	@echo "slides and presenter guide: $*"
+	@mkdir -p $(DECK_PDFS)/$*
+	@cd website && ASTROMOTION_CHROME_ARGS=--no-sandbox pnpm exec astromotion-pdf $* \
+		--port=$(DECK_PORT) --slides=$(abspath $(DECK_PDFS))/$*/slides.pdf \
+		--notes=$(abspath $(DECK_PDFS))/$*/presenter-guide.pdf >/dev/null
+	@s=$$(qpdf --show-npages $(DECK_PDFS)/$*/slides.pdf); \
+	g=$$(qpdf --show-npages $(DECK_PDFS)/$*/presenter-guide.pdf); \
+	if [ "$$g" -le "$$s" ]; then echo "$*: presenter guide has $$g pages for $$s slides" >&2; exit 1; fi
+
+# A lesson's deck PDFs, named for the deck, into a slides/ directory.
+# $(1) destination directory, $(2) deck slugs
+define copy_deck_pdfs
+	@mkdir -p $(1)/slides
+	@for deck in $(2); do \
+		cp $(DECK_PDFS)/$$deck/slides.pdf $(1)/slides/$$deck-slides.pdf; \
+		cp $(DECK_PDFS)/$$deck/presenter-guide.pdf $(1)/slides/$$deck-presenter-guide.pdf; \
+	done
 endef
 
 # ---------------------------------------------------------------------------
 # How AI writes stories (ledger)
 #
 # The zip is a handful of PDFs at the top level, one per thing you print, so a
-# delivery is "print these" rather than a walk through ten folders. The CLI
+# delivery is "print these" rather than a walk through ten folders; the deck
+# PDFs, which nobody prints, sit in slides/. The CLI
 # writes one directory per set, so the sets are built into a staging directory
 # and the pieces gathered out of it: the five books' sheets concatenated, the
 # five texts' pages concatenated, one blank sheet, one counters page and one
@@ -203,7 +232,7 @@ define page_map
 endef
 
 .PHONY: pack-$(LEDGER_SLUG)
-pack-$(LEDGER_SLUG): $(CLI)
+pack-$(LEDGER_SLUG): $(CLI) $(addprefix deck-pdfs-,$(LEDGER_DECKS))
 	@rm -rf $(LEDGER_DIR)
 	@mkdir -p $(LEDGER_STAGE)
 	$(foreach book,$(LEDGER_BOOKS),$(call build_ledger,generation: $(book),\
@@ -242,19 +271,20 @@ pack-$(LEDGER_SLUG): $(CLI)
 	$(call page_map,$(LEDGER_DIR)/README.txt,Which page is which text in training-texts.pdf,\
 		$(foreach text,$(LEDGER_TEXTS),$(call book_src,$(text)):$(LEDGER_STAGE)/$(text)/text.pdf))
 	@rm -rf $(LEDGER_STAGE)
+	$(call copy_deck_pdfs,$(LEDGER_DIR),$(LEDGER_DECKS))
 	$(call zip_pack,$(LEDGER_SLUG))
 
 # ---------------------------------------------------------------------------
 # My first language model (grid)
 #
-# Unlike the ledger pack, nothing here is built for the pack: every file is a
+# Unlike the ledger pack, no printout here is built for the pack: each is a
 # published PDF, fetched from the bucket, so the pack holds the same files the
 # lesson page and the Materials page link and can never drift from them. Each
 # is built by its own Makefile --- the worksheets by handouts/, the booklets by
 # cli/ --- and a rebuilt one goes to the bucket before the pack is rebuilt.
 #
 # The booklets are the bigram ones that print at a workshop-friendly length.
-# The trigram booklets belong to the More context module, Collected Hemingway
+# The trigram booklets belong to the More Context activity, Collected Hemingway
 # runs to 395 pages, and Jiangnan is for a Chinese-speaking room; all of them
 # stay on the Materials page.
 
@@ -264,6 +294,7 @@ MFLM_DECKS := $(MFLM_SLUG)-60min $(MFLM_SLUG)-90min $(MFLM_SLUG)-2h
 MFLM_BOOKLETS := green-eggs-and-ham the-cat-in-the-hat the-man-from-snowy-river \
 	beatles a-christmas-carol frankenstein
 PDF_BASE := https://pdf.llmsunplugged.org
+HAWS_CUTOUTS_DECK := how-ai-writes-stories-cutouts
 
 # $(1) bucket key, $(2) destination file
 define fetch_pdf
@@ -272,14 +303,18 @@ define fetch_pdf
 endef
 
 .PHONY: pack-$(MFLM_SLUG)
-pack-$(MFLM_SLUG):
+pack-$(MFLM_SLUG): $(addprefix deck-pdfs-,$(MFLM_DECKS))
 	@rm -rf $(MFLM_DIR)
 	@mkdir -p $(MFLM_DIR)/booklets
 	$(call fetch_pdf,worksheets/grid.pdf,$(MFLM_DIR)/grid.pdf)
 	$(call fetch_pdf,worksheets/green-eggs-and-ham-text.pdf,$(MFLM_DIR)/training-text.pdf)
 	$(foreach b,$(MFLM_BOOKLETS),$(call fetch_pdf,booklets/$(b).pdf,$(MFLM_DIR)/booklets/$(b).pdf))
 	$(call pack_readme,$(MFLM_SLUG))
+	$(call copy_deck_pdfs,$(MFLM_DIR),$(MFLM_DECKS))
 	$(call zip_pack,$(MFLM_SLUG))
+
+.PHONY: deck-pdfs
+deck-pdfs: $(addprefix deck-pdfs-,$(LEDGER_DECKS) $(MFLM_DECKS) $(HAWS_CUTOUTS_DECK))
 
 # ---------------------------------------------------------------------------
 # Archive: a dated, point-in-time bundle for each version
@@ -297,11 +332,11 @@ pack-$(MFLM_SLUG):
 # and the bundle's README says so. Adding a lesson: give it an archive-<slug>
 # target and list it in ARCHIVE_LESSONS.
 #
-# Printables are fetched from pdf.llmsunplugged.org, so the bundle holds the
-# same files the website links; the two lessons with a pack take theirs from
-# it. The CLI binaries come from the cli-dist workflow run for the v<version>
-# tag, so push the tag and let that run finish first. Needs gh, curl and the
-# pack dependencies above.
+# A lesson with a pack is that pack, unzipped. The cutouts lesson has none, so
+# its directory is laid out the same way here: slides/ from its deck, and its
+# cutouts fetched from pdf.llmsunplugged.org. The CLI binaries come from the
+# cli-dist workflow run for the v<version> tag, so push the tag and let that
+# run finish first. Needs gh, curl and the pack dependencies above.
 
 VERSION := $(shell sed -n 's/^version = "\(.*\)"/\1/p' cli/Cargo.toml | head -1)
 ARCHIVE := $(OUT)/archive
@@ -311,21 +346,6 @@ ARCHIVE_LESSONS := my-first-language-model how-ai-writes-stories \
 	how-ai-writes-stories-cutouts
 
 HAWS_CUTOUTS := green-eggs-and-ham were-going-on-a-bear-hunt where-is-the-green-sheep
-
-# A deck's two PDFs, named for the deck, into a lesson's directory. A capture
-# that never goes network-idle can print a one-page presenter guide without
-# failing, so a guide no longer than its slides fails the build here instead.
-# $(1) deck slug, $(2) lesson directory
-define archive_deck
-	$(call deck_pdfs,$(1),$(2)/.deck-$(1))
-	@s=$$(qpdf --show-npages $(2)/.deck-$(1)/slides.pdf); \
-	g=$$(qpdf --show-npages $(2)/.deck-$(1)/presenter-guide.pdf); \
-	if [ "$$g" -le "$$s" ]; then echo "$(1): presenter guide has $$g pages for $$s slides" >&2; exit 1; fi
-	@mv $(2)/.deck-$(1)/slides.pdf $(2)/$(1)-slides.pdf
-	@mv $(2)/.deck-$(1)/presenter-guide.pdf $(2)/$(1)-presenter-guide.pdf
-	@rm -rf $(2)/.deck-$(1)
-
-endef
 
 .PHONY: archive clean-archive archive-cli $(addprefix archive-,$(ARCHIVE_LESSONS))
 
@@ -345,21 +365,19 @@ clean-archive:
 
 archive-$(MFLM_SLUG): pack-$(MFLM_SLUG)
 	@rm -rf $(ARCHIVE_DIR)/$(MFLM_SLUG)
-	@mkdir -p $(ARCHIVE_DIR)/$(MFLM_SLUG)
-	$(foreach deck,$(MFLM_DECKS),$(call archive_deck,$(deck),$(ARCHIVE_DIR)/$(MFLM_SLUG)))
-	@cp -r $(MFLM_DIR) $(ARCHIVE_DIR)/$(MFLM_SLUG)/printouts
-
-archive-how-ai-writes-stories-cutouts:
-	@rm -rf $(ARCHIVE_DIR)/$(@:archive-%=%)
-	@mkdir -p $(ARCHIVE_DIR)/$(@:archive-%=%)/cutouts
-	$(call archive_deck,how-ai-writes-stories-cutouts,$(ARCHIVE_DIR)/$(@:archive-%=%))
-	$(foreach c,$(HAWS_CUTOUTS),$(call fetch_pdf,cutouts/$(c).pdf,$(ARCHIVE_DIR)/$(@:archive-%=%)/cutouts/$(c).pdf))
+	@mkdir -p $(ARCHIVE_DIR)
+	@cp -r $(MFLM_DIR) $(ARCHIVE_DIR)/$(MFLM_SLUG)
 
 archive-$(LEDGER_SLUG): pack-$(LEDGER_SLUG)
 	@rm -rf $(ARCHIVE_DIR)/$(LEDGER_SLUG)
-	@mkdir -p $(ARCHIVE_DIR)/$(LEDGER_SLUG)
-	$(foreach deck,$(LEDGER_DECKS),$(call archive_deck,$(deck),$(ARCHIVE_DIR)/$(LEDGER_SLUG)))
-	@cp -r $(LEDGER_DIR) $(ARCHIVE_DIR)/$(LEDGER_SLUG)/printouts
+	@mkdir -p $(ARCHIVE_DIR)
+	@cp -r $(LEDGER_DIR) $(ARCHIVE_DIR)/$(LEDGER_SLUG)
+
+archive-$(HAWS_CUTOUTS_DECK): deck-pdfs-$(HAWS_CUTOUTS_DECK)
+	@rm -rf $(ARCHIVE_DIR)/$(HAWS_CUTOUTS_DECK)
+	@mkdir -p $(ARCHIVE_DIR)/$(HAWS_CUTOUTS_DECK)/cutouts
+	$(call copy_deck_pdfs,$(ARCHIVE_DIR)/$(HAWS_CUTOUTS_DECK),$(HAWS_CUTOUTS_DECK))
+	$(foreach c,$(HAWS_CUTOUTS),$(call fetch_pdf,cutouts/$(c).pdf,$(ARCHIVE_DIR)/$(HAWS_CUTOUTS_DECK)/cutouts/$(c).pdf))
 
 # The workflow uploads one packaged binary per target as its own artifact;
 # `gh run download` unpacks each into a directory named for the artifact.

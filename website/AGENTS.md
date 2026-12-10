@@ -86,18 +86,14 @@ paragraph in two.
 - `pnpm run pdf <slug> [output.pdf]` --- export a deck to PDF via astromotion's
   `astromotion-pdf`
 
-Presenter guides (slides plus interleaved speaker-notes pages) live in the
-Tigris bucket behind `pdf.llmsunplugged.org`, as do all published PDFs (see
-`../ops/bucket-sync.py`), and are linked by the `UsingTheSlides` component,
-gated on the committed manifest `src/data/pdf-manifest.json`. After editing a
-deck, regenerate and republish:
-
-```bash
-ASTROMOTION_CHROME_ARGS=--no-sandbox pnpm exec astromotion-pdf <slug> \
-  ../out/pdfs/decks/<slug>/presenter-guide.pdf --notes
-../ops/bucket-sync.py upload ../out/pdfs
-../ops/bucket-sync.py manifest   # then commit the refreshed manifest
-```
+Each lesson deck is published as two PDFs, `slides.pdf` and
+`presenter-guide.pdf` (slides plus interleaved speaker-notes pages), in the
+Tigris bucket behind `pdf.llmsunplugged.org`, as are all published PDFs (see
+`../ops/bucket-sync.py`). `LessonLayout` and the `UsingTheSlides` component link
+them, gated on the committed manifest `src/data/pdf-manifest.json`, and the
+lesson's pack zip carries copies. After editing a deck, rebuild them and the
+pack from the repo root with `make pack-<lesson-slug>` (or `make deck-pdfs-<deck>`
+for the PDFs alone); the root `Makefile`'s header has the upload commands.
 
 The `/tools/` page compiles the CLI's own Typst templates in the browser
 (`src/lib/typstCompiler.ts`) against JSON the wasm bundle builds, so a printed

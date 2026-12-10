@@ -43,6 +43,14 @@ room: the share-back is better when neighbours are reading different models.
 
 The Materials page has more, including trigram booklets and a Chinese one.
 
+## slides/
+
+The slides as PDFs, for when you can't present from the website or want to
+prepare away from it. Nothing in this folder needs printing. Each length has two
+files: `...-slides.pdf` to project, and `...-presenter-guide.pdf`, which puts
+each slide's speaker notes on the page after it. The slides on the lesson page
+are the same ones, and always the latest version.
+
 ## Also needed, not in this pack
 
 - a d10 per pair or group (a d6 or a d20 works too: share its faces among the
