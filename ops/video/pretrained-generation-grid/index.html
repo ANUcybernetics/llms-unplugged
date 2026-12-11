@@ -27,9 +27,9 @@
          again I'd float ;, rolls 7, 80, 6, as the deck does), and its whole
          grid pulled back on a canvas from the CLI's own pairs. -->
     <div id="stage" class="stage" data-tail="7" data-aspect="landscape" data-composition-id="pretrained-generation-grid"
-         data-start="0" data-duration="160.95" data-width="1920" data-height="1080" data-fps="50">
-      <div id="scene" class="clip layer scene" data-start="0" data-duration="160.95" data-track-index="0"></div>
-      <audio id="voice" class="clip" src="assets/voice.wav" data-start="0" data-duration="153.95" data-track-index="1"></audio>
+         data-start="0" data-duration="171.80" data-width="1920" data-height="1080" data-fps="50">
+      <div id="scene" class="clip layer scene" data-start="0" data-duration="171.80" data-track-index="0"></div>
+      <audio id="voice" class="clip" src="assets/voice.wav" data-start="0" data-duration="164.80" data-track-index="1"></audio>
     </div>
     <script type="module">
       import * as C from "./kit/motion/canvas.js";
@@ -343,8 +343,14 @@
         tl.to(hole, { opacity: 1 }, tDog + 0.5, { dur: 0.4 });
         const bands = K.diceBands(dog.items.map((it) => ({ word: it.f, count: it.cell.n })));
         const FACE = 72;
+        bands.forEach((b, k) => {
+          if (b.to !== dog.items[k].thr) throw new Error(`dog's band for ${b.word} ends at ${b.to}, the booklet prints ${dog.items[k].thr}`);
+        });
         const dstrip = K.strip(scene, bands, { x: 330, y: 330, face: FACE, labelSize: 40 });
         K.set(dstrip.el, { opacity: 0 });
+        // the strip is paper laid over the dimmed booklet: it covers the entries below dog's
+        for (const e of dstrip.svg.querySelectorAll("text")) e.setAttribute("data-layout-allow-overlap", "");
+        dstrip.el.dataset.layoutAllowOcclusion = "";
         // the full stop's band label is its symbol tile, not a bare mark
         const fx = (i) => 20 + i * (FACE + 6);
         const dotLabel = K.punctBox(dstrip.svg, ".", { x: (fx(bands[0].from) + fx(bands[0].to) + FACE) / 2, y: 20 + 40 - 14, size: 38, colour: "#fff", fill: K.tokenColour(".") });
@@ -358,9 +364,9 @@
           for (let i = band.from; i <= band.to; i++) tl.to(dstrip.nums[i], { fill: "#ffffff" }, t + 0.25, { dur: 0.3 });
         };
         shadeBand(0, dotLabel, W(2, "nought"));
-        shadeBand(1, dstrip.labels[1], W(2, "five"));
-        // "writes where each band ends": the other faces dim, the two ends ring gold
-        const tEnds = W(2, "ends");
+        shadeBand(1, dstrip.labels[1], W(2, "eight"));
+        // "the last number in each band": the other faces dim, the two ends ring gold
+        const tEnds = W(2, "last");
         const ends = bands.map((b) => b.to);
         dstrip.nums.forEach((n, i) => ends.includes(i) || tl.to(n, { opacity: 0.25 }, tEnds, { dur: 0.4 }));
         dstrip.blocks.forEach((b) => tl.to(b, { opacity: 0.55 }, tEnds, { dur: 0.4 }));
@@ -394,7 +400,7 @@
           tl.to(it.cell.el, { opacity: 0 }, t + 0.45, { dur: 0.2 });
           tl.to(it.num, { opacity: 1 }, t + 0.55, { dur: 0.2 });
         };
-        flyEnd(0, W(2, "four", 2));
+        flyEnd(0, W(2, "seven", 2));
         flyEnd(1, W(2, "nine", 2));
         tl.to(dog.dia.el, { opacity: 1 }, W(2, "nine", 2) + 0.5, { dur: 0.3 });
         // back to the whole booklet: every entry trades its boxes for numbers
@@ -405,7 +411,7 @@
         rows.filter((r) => r !== dog).forEach((row, k) => convert(row, tBack + 0.7 + k * 0.035, 0.03));
 
         // ================================================================
-        // line 3: roll a three; read down the numbers; 4 is the first the roll
+        // line 3: roll a three; read down the numbers; 7 is the first the roll
         // doesn't go past, so it's a full stop.
         const DX = 1250, DY = 120, DS = 170;
         // the dice land on a clear patch of desk beside the entry, never over page text
@@ -425,7 +431,7 @@
         K.appear(tl, magStrip.el, tTake + 0.6, { y: 14 });
         K.set(magStrip.words[0], { opacity: 1 });
         K.land(tl, dieA, 3, W(3, "three"));
-        tl.to(dog.items[0].mark, { opacity: 0.45 }, W(3, "four"), { dur: 0.2 });
+        tl.to(dog.items[0].mark, { opacity: 0.45 }, W(3, "seven"), { dur: 0.2 });
         K.write(tl, magStrip.words[1], W(3, "full"));
 
         // ================================================================
@@ -442,10 +448,14 @@
         tl.to(it99.mark, { opacity: 0.45 }, W(4, "ninety-nine"), { dur: 0.2 });
         tl.to(it99.mark, { opacity: 0 }, W(4, "two") - 0.1, { dur: 0.3 });
         tl.to(the.dia.polys, { fill: "var(--gold)" }, W(4, "two"), { dur: 0.3, stagger: 0.12 });
-        tl.set([dieA.el], { x: DX }, W(4, "seven") - 0.1);
-        K.land(tl, dieA, 7, W(4, "seven"));
-        K.land(tl, dieB, 2, W(4, "two", 2));
-        const tJoin = W(4, "seventy-two");
+        // the roll, and the first number it doesn't go past
+        const R4 = [4, 5], roll4 = R4[0] * 10 + R4[1];
+        const pick4 = the.items.findIndex((it) => it.thr >= roll4);
+        if (the.items[pick4]?.f !== "dog") throw new Error(`a roll of ${roll4} on the's entry is not dog`);
+        tl.set([dieA.el], { x: DX }, W(4, "four") - 0.1);
+        K.land(tl, dieA, R4[0], W(4, "four"));
+        K.land(tl, dieB, R4[1], W(4, "five"));
+        const tJoin = W(4, "forty-five");
         tl.to(dieA.el, { x: DX + 60 }, tJoin, { dur: 0.4, ease: "in-out-cubic" });
         tl.to(dieB.el, { x: DX + 60 + DS * 0.72 }, tJoin, { dur: 0.4, ease: "in-out-cubic" });
         const rollLabel = (text) => {
@@ -453,21 +463,21 @@
           K.set(e, { x: DX + 60 + DS * 0.86 - 150, y: DY + DS + 16, opacity: 0 });
           return e;
         };
-        const l72 = rollLabel("72");
-        tl.to(l72, { opacity: 1 }, tJoin + 0.3, { dur: 0.3 });
-        // read down the numbers: 31, past 57, stop at 78
+        const l45 = rollLabel(String(roll4));
+        tl.to(l45, { opacity: 1 }, tJoin + 0.3, { dur: 0.3 });
+        // read down the numbers: past 32, stop at 55
         const lightDown = (marks, times, lit = 0.45) => marks.forEach((m, k) => {
           tl.to(m, { opacity: lit }, times[k], { dur: 0.12 });
           if (k < marks.length - 1) tl.to(m, { opacity: 0.14 }, times[k + 1], { dur: 0.15 });
         });
-        lightDown(the.items.slice(0, 3).map((it) => it.mark), [W(4, "past") - 0.3, W(4, "fifty-seven"), W(4, "seventy-eight")]);
+        lightDown(the.items.slice(0, pick4 + 1).map((it) => it.mark), [W(4, "thirty-two"), W(4, "fifty-five")]);
         K.write(tl, magStrip2.words[1], W(4, "dog"));
 
         // ================================================================
         // line 5: the booklet on your table. The magpie booklet slides off, the
         // covered Paterson booklet slides on and opens on sleep: one die, a 7.
         const t5 = T.start(5);
-        tl.to([dieA.el, dieB.el, l72, magStrip2.el, hole], { opacity: 0 }, t5, { dur: 0.3 });
+        tl.to([dieA.el, dieB.el, l45, magStrip2.el, hole], { opacity: 0 }, t5, { dur: 0.3 });
         tl.to(foldOuter, { x: -1920 }, t5 + 0.1, { dur: 0.8, ease: "in-cubic" });
         flipShut(t5 - 0.8);
         bcam.cut(t5, CLOSED);
@@ -528,7 +538,7 @@
         tl.set([dieA.el], { x: DX }, W(6, "eight") - 0.1);
         tl.set([dieB.el], { x: DX + 200 }, W(6, "eight") - 0.1);
         K.land(tl, dieA, 8, W(6, "eight"));
-        K.land(tl, dieB, 0, W(6, "nought"));
+        K.land(tl, dieB, 0, W(6, "zero"));
         const tJoin80 = W(6, "eighty");
         tl.to(dieA.el, { x: DX + 60 }, tJoin80 - 0.2, { dur: 0.4, ease: "in-out-cubic" });
         tl.to(dieB.el, { x: DX + 60 + DS * 0.72 }, tJoin80 - 0.2, { dur: 0.4, ease: "in-out-cubic" });
@@ -553,7 +563,7 @@
         const tTurn3 = Math.max(W(6, "float"), t6 + 0.4) + 0.5;
         tl.to([dieA.el, ...idMarks], { opacity: 0 }, tTurn3 - 0.2, { dur: 0.3 });
         trayFor(W(3, "three"), tThe - 0.3);
-        trayFor(W(4, "seven"), t5);
+        trayFor(W(4, "four"), t5);
         trayFor(W(5, "seven"), tAgain - 0.3);
         trayFor(W(6, "eight"), tTurn2 - 0.2);
         trayFor(W(6, "six"), tTurn3 - 0.2);
@@ -561,7 +571,7 @@
         holeTo(tTurn3 + 0.1, walkRect(pFloat.e), 0.45);
         const floatOnly = marker(pFloat, union(pFloat.e.ws.slice(1)));
         tl.to(floatOnly, { opacity: 0.45 }, W(6, "only"), { dur: 0.2 });
-        K.write(tl, noteWords[4], W(6, "no"));
+        K.write(tl, noteWords[4], W(6, "don't"));
 
         // ================================================================
         // line 7: why a booklet and not a grid. The magpie grid; the Paterson

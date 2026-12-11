@@ -3,8 +3,8 @@
     "i": 0,
     "speaker": "USHINI",
     "tc": true,
-    "caption": "Most people who use Claude or ChatGPT never trained it. You can use a model somebody else trained. This booklet lets you try that with our counting model.",
-    "tts": "Most people who use Claude or ChatGPT never trained it. You can use a model somebody else trained. This booklet lets you try that with our counting model."
+    "caption": "Most people who use Claude or ChatGPT have never trained it themselves. This booklet represents a model someone else trained and it can be used to generate new text.",
+    "tts": "Most people who use Claude or ChatGPT have never trained it themselves. This booklet represents a model someone else trained and it can be used to generate new text."
   },
   {
     "i": 1,
@@ -17,12 +17,12 @@
     "i": 2,
     "speaker": "USHINI",
     "tc": false,
-    "caption": "Take the entry for \"dog\". On the grid you'd share the die's faces: nought to four for a full stop, five to nine for \"runs\". The booklet just writes where each band ends. Four. Nine.",
-    "tts": "Take the entry for \"dog\". On the grid you'd share the die's faces: nought to four for a full stop, five to nine for \"runs\". The booklet just writes where each band ends. Four. Nine.",
+    "caption": "Take the entry for \"dog\". When using the grid, we would associate the next possible word with a band of faces on our dice: nought to seven for a full stop, eight and nine for \"and\". The booklet just represents these associations with the last number in each band. Seven. Nine.",
+    "tts": "Take the entry for \"dog\". When using the grid, we would associate the next possible word with a band of faces on our dice: nought to seven for a full stop, eight and nine for \"and\". The booklet just represents these associations with the last number in each band. Seven. Nine.",
     "parts": [
-      "Take the entry for \"dog\". On the grid you'd share the die's faces: nought to four for a full stop, five to nine for \"runs\".",
-      "The booklet just writes where each band ends.",
-      "Four. Nine."
+      "Take the entry for \"dog\". When using the grid, we would associate the next possible word with a band of faces on our dice: nought to seven for a full stop, eight and nine for \"and\".",
+      "The booklet just represents these associations with the last number in each band.",
+      "Seven. Nine."
     ],
     "beats": [
       0.8,
@@ -33,20 +33,20 @@
     "i": 3,
     "speaker": "BEN",
     "tc": false,
-    "caption": "So roll, and take the first word your roll doesn't go past. Roll a three: that's not past four, so it's a full stop.",
-    "tts": "So roll, and take the first word your roll doesn't go past. Roll a three: that's not past four, so it's a full stop."
+    "caption": "So roll, and take the first word your roll doesn't go past. Roll a three: that's not past seven, so it's a full stop.",
+    "tts": "So roll, and take the first word your roll doesn't go past. Roll a three: that's not past seven, so it's a full stop."
   },
   {
     "i": 4,
     "speaker": "USHINI",
     "tc": false,
-    "caption": "The entry for \"the\" runs all the way to ninety-nine. That means two rolls, read as one number. Roll seven, then two. Seventy-two: past fifty-seven, not past seventy-eight. \"Dog\".",
-    "tts": "The entry for \"the\" runs all the way to ninety-nine. That means two rolls, read as one number. Roll seven, then two. Seventy-two: past fifty-seven, not past seventy-eight. \"Dog\".",
+    "caption": "The entry for \"the\" runs all the way to ninety-nine. That means we need two dice-rolls, read as one number. Roll four, then five. Forty-five: that's greater than thirty-two, but less than fifty-five. \"Dog\".",
+    "tts": "The entry for \"the\" runs all the way to ninety-nine. That means we need two dice-rolls, read as one number. Roll four, then five. Forty-five: that's greater than thirty-two, but less than fifty-five. \"Dog\".",
     "parts": [
       "The entry for \"the\" runs all the way to ninety-nine.",
-      "That means two rolls, read as one number.",
-      "Roll seven, then two. Seventy-two:",
-      "past fifty-seven, not past seventy-eight. \"Dog\"."
+      "That means we need two dice-rolls, read as one number.",
+      "Roll four, then five. Forty-five:",
+      "that's greater than thirty-two, but less than fifty-five. \"Dog\"."
     ],
     "beats": [
       0.8,
@@ -72,14 +72,14 @@
     "i": 6,
     "speaker": "USHINI",
     "tc": false,
-    "caption": "\"Again\" runs to ninety-nine, so two rolls. Eight, then nought: eighty. That's past seventy-six, not past eighty-four: \"I'd\". Roll a six: \"float\". And \"float\" has only one word after it, so no roll at all.",
-    "tts": "\"Again\" runs to ninety-nine, so two rolls. Eight, then nought: eighty. That's past seventy-six, not past eighty-four: \"I'd\". Roll a six: \"float\". And \"float\" has only one word after it, so no roll at all.",
+    "caption": "\"Again\" runs to ninety-nine, so we need two dice-rolls. Eight, then zero: eighty. That's greater than seventy-six, and less than eighty-four: \"I'd\". Roll a six: \"float\". And \"float\" has only one word after it, so we don't need to roll.",
+    "tts": "\"Again\" runs to ninety-nine, so we need two dice-rolls. Eight, then zero: eighty. That's greater than seventy-six, and less than eighty-four: \"I'd\". Roll a six: \"float\". And \"float\" has only one word after it, so we don't need to roll.",
     "parts": [
-      "\"Again\" runs to ninety-nine, so two rolls.",
-      "Eight, then nought: eighty.",
-      "That's past seventy-six, not past eighty-four: \"I'd\".",
+      "\"Again\" runs to ninety-nine, so we need two dice-rolls.",
+      "Eight, then zero: eighty.",
+      "That's greater than seventy-six, and less than eighty-four: \"I'd\".",
       "Roll a six: \"float\".",
-      "And \"float\" has only one word after it, so no roll at all."
+      "And \"float\" has only one word after it, so we don't need to roll."
     ],
     "beats": [
       0.8,
@@ -99,8 +99,8 @@
     "i": 8,
     "speaker": "USHINI",
     "tc": false,
-    "caption": "As you go, listen to what comes out. There are more words to choose from, but each choice still uses only the last word. Try to guess the book before you check the cover.",
-    "tts": "As you go, listen to what comes out. There are more words to choose from, but each choice still uses only the last word. Try to guess the book before you check the cover."
+    "caption": "As you go, listen to what comes out. This model has a lot more words to choose from, but each choice still depends only on the last word. Try to guess the book before you check the cover.",
+    "tts": "As you go, listen to what comes out. This model has a lot more words to choose from, but each choice still depends only on the last word. Try to guess the book before you check the cover."
   },
   {
     "i": 9,
@@ -113,7 +113,7 @@
     "i": 10,
     "speaker": "USHINI",
     "tc": true,
-    "caption": "Grab your booklet and start rolling. And if you'd like to make your own from any text, the tool's at llmsunplugged.org/tools.",
-    "tts": "Grab your booklet and start rolling. And if you'd like to make your own from any text, the tool's at llmsunplugged.org/tools."
+    "caption": "Grab your booklet and start rolling. And if you'd like to make your own booklet from any text you like, you can find the tool to do that at llmsunplugged.org/tools.",
+    "tts": "Grab your booklet and start rolling. And if you'd like to make your own booklet from any text you like, you can find the tool to do that at llmsunplugged.org/tools."
   }
 ]
