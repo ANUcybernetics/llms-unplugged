@@ -10,8 +10,8 @@
     "i": 1,
     "speaker": "USHINI",
     "tc": false,
-    "caption": "Take a picture book. Read it two words at a time, and count which word follows which.",
-    "tts": "Take a picture book. Read it two words at a time, and count which word follows which."
+    "caption": "Take a picture book. Read it two words at a time, and count the number of times one word follows another.",
+    "tts": "Take a picture book. Read it two words at a time, and count the number of times one word follows another."
   },
   {
     "i": 2,
@@ -31,8 +31,8 @@
     "i": 3,
     "speaker": "USHINI",
     "tc": false,
-    "caption": "You can count in tally marks, or marks on a ledger. Draw with a die, a cup of counters or a pile of paper slips. These are different ways to hold the same counts.",
-    "tts": "You can count in tally marks, or marks on a ledger. Draw with a die, a cup of counters or a pile of paper slips. These are different ways to hold the same counts."
+    "caption": "You can count using tally marks, or marks on a ledger. You can select the next word using a die, a cup of counters or a pile of paper slips.",
+    "tts": "You can count using tally marks, or marks on a ledger. You can select the next word using a die, a cup of counters or a pile of paper slips."
   },
   {
     "i": 4,
@@ -45,8 +45,8 @@
     "i": 5,
     "speaker": "USHINI",
     "tc": false,
-    "caption": "Our model uses the last word. Claude or ChatGPT uses much more of the text, and learns to predict by adjusting numbers during training. Choosing what comes next is the part of text generation we have in common.",
-    "tts": "Our model uses the last word. Claude or ChatGPT uses much more of the text, and learns to predict by adjusting numbers during training. Choosing what comes next is the part of text generation we have in common."
+    "caption": "Our model generates its next word based on the last word it produced. Claude or ChatGPT uses much more of its previous text to generate its next word, and learns to predict by adjusting numbers during the training process. Choosing what word comes next is the part of text generation our models have in common with Claude and ChatGPT.",
+    "tts": "Our model generates its next word based on the last word it produced. Claude or ChatGPT uses much more of its previous text to generate its next word, and learns to predict by adjusting numbers during the training process. Choosing what word comes next is the part of text generation our models have in common with Claude and ChatGPT."
   },
   {
     "i": 6,
@@ -59,8 +59,8 @@
     "i": 7,
     "speaker": "USHINI",
     "tc": false,
-    "caption": "LLMs Unplugged has the lessons, the slides, the printouts and a short video for every step. And the tools that made them: paste in any text you like, and out come the grids, the sheets and the booklets for it.",
-    "tts": "LLMs Unplugged has the lessons, the slides, the printouts and a short video for every step. And the tools that made them: paste in any text you like, and out come the grids, the sheets and the booklets for it."
+    "caption": "LLMs Unplugged has the lessons, the slides, the printouts and a short video for every activity. It also has the tools that made them: paste in any text you like, and out come the grids, the sheets and the booklets for it.",
+    "tts": "LLMs Unplugged has the lessons, the slides, the printouts and a short video for every activity. It also has the tools that made them: paste in any text you like, and out come the grids, the sheets and the booklets for it."
   },
   {
     "i": 8,

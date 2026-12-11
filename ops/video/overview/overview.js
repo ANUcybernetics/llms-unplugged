@@ -25,6 +25,8 @@ const CSS = `
 .ov-year { position: absolute; left: 0; top: 0; font-family: var(--font-ui); font-weight: 600; color: var(--gold-2); white-space: nowrap; line-height: 1; }
 .ov-name { position: absolute; left: 0; top: 0; font-family: var(--font-ui); color: var(--text-2); white-space: nowrap; line-height: 1; }
 .ov-paste { position: absolute; font-family: var(--font-tok); color: var(--ink); line-height: 1.4; }
+/* captions at the landscape cut's size, so line 5 fits the 300 px portrait band in six lines */
+.stage[data-aspect="portrait"] { --video-caption-size-portrait: 34px; }
 `;
 
 export const build = (tl, S, T) => {
@@ -104,8 +106,11 @@ export const build = (tl, S, T) => {
 
   // the model
   const bg = K.bigrams(MG.words, MG.vocab);
-  const theRow = MG.rows.the; // magpie 5, fence 6, postie 4, dog 4
+  const theRow = MG.rows.the; // fence 4, postie 4, magpie 6, dog 4
   const options = theRow.map(([word, count]) => ({ word, count }));
+  // the followers with the row's biggest count (more counts, more likely)
+  const most = Math.max(...options.map((o) => o.count));
+  const biggest = options.flatMap((o, c) => (o.count === most ? [c] : []));
 
   // ================================================================ line 0
   // a chat reply types itself one word at a time; the window folds flat onto
@@ -516,22 +521,30 @@ export const build = (tl, S, T) => {
     shadeBand(i, t);
   });
   // roll: nine, the band for "dog"; it writes on after "the"
-  const tRoll = T.wordEnd(2, "counts") + 0.4;
-  K.land(tl, die, 9, tRoll);
-  pulse(dstrip.nums[9], tRoll + 0.35, 1.4);
-  flash(followerText[3], "fill", "#be830e", "#1a1a1a", tRoll + 0.35, 0.8);
+  const ROLL = 9;
+  const rolled = bands.findIndex((b) => b.from <= ROLL && ROLL <= b.to);
+  const tRoll = T.wordEnd(2, "counts") + 0.1;
+  K.land(tl, die, ROLL, tRoll);
+  pulse(dstrip.nums[ROLL], tRoll + 0.35, 1.4);
+  flash(followerText[rolled], "fill", "#be830e", "#1a1a1a", tRoll + 0.35, 0.8);
   tl.set(pen, penAt(3, PAPER), tRoll);
   tl.to(pen, { opacity: 1 }, tRoll, { dur: 0.25 });
   tl.to(pen, penAt(4, PAPER), tRoll + 0.2, { dur: 0.3, ease: "in-out-cubic" });
-  K.write(tl, paper.words[4], T.word(2, "More") - 0.1);
-  tl.to(pen, { opacity: 0 }, T.word(2, "More") + 0.4, { dur: 0.3 });
-  // more counts, more likely: the two biggest counts hold the most faces
-  const tMore = T.word(2, "More");
-  [0, 1].forEach((c) => markGold(c, tMore + 0.1, 0.9));
-  pulse([dstrip.blocks[0], dstrip.blocks[1]], T.word(2, "likely") - 0.1, 1.06);
+  const tWrite = tRoll + 0.55;
+  K.write(tl, paper.words[4], tWrite);
+  tl.to(pen, { opacity: 0 }, tWrite + 0.5, { dur: 0.3 });
+  // more counts, more likely: the biggest count holds the most faces
+  biggest.forEach((c) => markGold(c, T.word(2, "counts", 2), 0.9));
+  pulse(
+    biggest.map((c) => dstrip.blocks[c]),
+    T.word(2, "likely") - 0.1,
+    1.06,
+  );
 
   // ================================================================ line 3
-  // the row morphs: tallies, ledger marks, counters, slips, numbers
+  // the row's forms, one per phrase, the followers holding their places:
+  // counted in tallies, then in ledger marks; the next word selected with the
+  // die and its strip, then counters, then slips in piles
   K.vanish(tl, [dstrip.el, die.el], T.start(3) - 0.35, { dur: 0.35 });
   const tTally = T.word(3, "tally");
   R.marks.forEach((m, c) => {
@@ -539,25 +552,27 @@ export const build = (tl, S, T) => {
     tl.to(m.paths, { stroke: "#1a1a1a" }, tTally + c * 0.1 + 0.7, { dur: 0.3 });
   });
   const tLedger = T.word(3, "ledger");
+  // the next word: the four followers are the choices
+  followerText.forEach((e, c) =>
+    flash(e, "fill", "#be830e", "#1a1a1a", T.word(3, "next") + c * 0.12, 0.8),
+  );
+  // the die and its strip come back under the row, then give way to the counters
+  const tCup = T.word(3, "cup");
+  arrive([dstrip.el, die.el], T.word(3, "die") - 0.15, { dy: 16, dur: 0.4, stagger: 0.08 });
+  K.vanish(tl, [dstrip.el, die.el], tCup - 0.05, { dur: 0.3 });
   morph(tl, R, {
     ledger: tLedger - 0.1,
     colour: tLedger + 0.6,
-    counters: T.word(3, "cup"),
+    counters: tCup + 0.1,
     slips: T.word(3, "pile"),
-    numbers: T.word(3, "counts") - 0.1,
   });
-  // one model: the same four followers, whatever they're made of
-  followerText.forEach((e, c) =>
-    flash(e, "fill", "#be830e", "#1a1a1a", T.word(3, "same") + c * 0.12, 0.8),
-  );
 
-  // ================================================================ lines 4-5
+  // ================================================================ line 4
   // the tree: from the full stop, every path the counts allow, ". it sits on
-  // the dog ." lit gold; then the pull-back until it's a fine mesh.
-  // Everything here is drawn in a layer whose x runs with the words: across
+  // the dog ." lit gold. Everything here is drawn in a layer whose x runs with the words: across
   // in landscape, down the frame in portrait (the layer turned a quarter).
   const t4 = T.start(4);
-  K.vanish(tl, [R.el, paper.el], T.end(3) + 0.4, { dur: 0.45 });
+  K.vanish(tl, [R.el, paper.el], T.start(4) - 0.6, { dur: 0.45 });
   const LW = P ? A.h : A.w,
     LH = P ? A.w : A.h;
   const wrap = K.layer(scene, P ? A.x + A.w : A.x, A.y);
@@ -593,18 +608,47 @@ export const build = (tl, S, T) => {
     return e;
   });
 
-  // Compare the context used for a prediction without depicting an LLM as
-  // a larger copy of the counting tree.
+  // ================================================================ line 5
+  // the context for a prediction, on the strip of paper, without depicting an
+  // LLM as a larger copy of the counting tree: our model's last word lights,
+  // then the text before it that a larger model also uses; then the step both
+  // share, the next word written on
   const tContext = T.start(5);
   tl.to([T3.el, ...litWords], { opacity: 0 }, tContext, { dur: 0.4 });
-  const context = paperLine(scene, ["It", "sits", "on", "the"], {
-    x: P ? 60 : 410, y: P ? 700 : 330, w: P ? 960 : 1100, h: 116, size: 62,
+  const CP = { x: P ? 60 : 410, y: P ? 700 : 330 };
+  const context = paperLine(scene, WALK.slice(1, 6), {
+    ...CP,
+    w: P ? 960 : 1100,
+    h: 116,
+    size: 62,
   });
+  const said = context.words.slice(0, 4),
+    nextWord = context.words[4];
   K.set(context.el, { opacity: 0 });
-  context.words.forEach((word) => K.set(word, { opacity: 0.3 }));
-  arrive(context.el, T.word(5, "last") - 0.3);
-  tl.to(context.words[3], { opacity: 1, color: "#be830e" }, T.word(5, "last"), { dur: 0.3 });
-  tl.to(context.words, { opacity: 1, color: "#be830e" }, T.word(5, "more"), { dur: 0.5, stagger: 0.12 });
+  said.forEach((word) => K.set(word, { opacity: 0.3 }));
+  arrive(context.el, T.word(5, "model"));
+  tl.to(said[3], { opacity: 1, color: "#be830e" }, T.word(5, "last"), { dur: 0.3 });
+  tl.to(said.slice(0, 3), { opacity: 1, color: "#be830e" }, T.word(5, "previous"), {
+    dur: 0.4,
+    stagger: 0.06,
+  });
+  // choosing what word comes next: the pencil writes it on after "the"
+  const tChoose = T.word(5, "Choosing"),
+    tNext = T.word(5, "next", 3);
+  const ctxPen = (i) => {
+    const c = context.centres({ ...CP, scale: 1 })[i];
+    return { x: c.x - 10, y: c.y + 22 };
+  };
+  tl.to(said, { color: "#3a3a3a" }, tChoose - 0.2, { dur: 0.4 });
+  // the pencil comes in to the space after "the" and waits there
+  const slot = ctxPen(4);
+  tl.set(pen, { x: slot.x + 90, y: slot.y - 40 }, tChoose);
+  K.raise(tl, pen, tChoose);
+  tl.to(pen, { opacity: 1 }, tChoose, { dur: 0.3 });
+  tl.to(pen, slot, tChoose + 0.05, { dur: 0.45, ease: "out-cubic" });
+  K.write(tl, nextWord, tNext);
+  tl.to(pen, { x: `+=40`, y: "+=6" }, tNext, { dur: 0.3, ease: "out-quad" });
+  tl.to(pen, { opacity: 0 }, tNext + 0.8, { dur: 0.3 });
   tl.to(context.el, { opacity: 0 }, T.end(5) + 0.2, { dur: 0.4 });
 
   // ================================================================ line 6
@@ -758,7 +802,7 @@ export const build = (tl, S, T) => {
 
   // ================================================================ line 7
   // the site, drawn from the desk's objects: the lessons, the slides, the
-  // printouts, a short video for every step; then the tools: a text pasted
+  // printouts, a short video for every activity; then the tools: a text pasted
   // in, and out come its grid, its ledger sheet and its booklet
   const siteL = K.layer(scene, 0, 0);
   // slots: a row of four in landscape, two by two in portrait
@@ -846,7 +890,7 @@ export const build = (tl, S, T) => {
   }
   fitIn(video, 480, 270, slot4(3));
   const four = [lesson, slide, printL, video];
-  // "for every step": each has more of its kind behind it
+  // "for every activity": each has more of its kind behind it
   const behind = four.map((el) => {
     const s = K.get(el, "scale"),
       x = K.get(el, "x"),

@@ -22,7 +22,7 @@
   <body>
     <!-- Real models, beyond the slides: ops/video/scripts/real-models.md.
          The loop the magpie grid runs, and what a real model changes around
-         it: size (the magpie's 576 boxes, then Frankenstein's 49 million
+         it: size (the magpie's 529 boxes, then Frankenstein's 49 million
          from its real counts, parts/frankenstein.js, then a real vocabulary's
          ten billion), context (three real CLI samples on Frankenstein),
          storage (the magpie's identical "dog" and "postie" rows), tokens (a
@@ -31,9 +31,9 @@
          (window.REAL_MODELS), which checks them against the CLI and the
          tokeniser. Every beat lands on a word of the voice track. -->
     <div id="stage" class="stage" data-tail="7" data-aspect="landscape" data-composition-id="real-models"
-         data-start="0" data-duration="162.46" data-width="1920" data-height="1080" data-fps="50">
-      <div id="scene" class="clip layer scene" data-start="0" data-duration="162.46" data-track-index="0"></div>
-      <audio id="voice" class="clip" src="assets/voice.wav" data-start="0" data-duration="155.46" data-track-index="1"></audio>
+         data-start="0" data-duration="162.41" data-width="1920" data-height="1080" data-fps="50">
+      <div id="scene" class="clip layer scene" data-start="0" data-duration="162.41" data-track-index="0"></div>
+      <audio id="voice" class="clip" src="assets/voice.wav" data-start="0" data-duration="155.41" data-track-index="1"></audio>
     </div>
     <script type="module">
       import * as C from "./kit/motion/canvas.js";
@@ -101,7 +101,7 @@
 
         // ---- the model a real model is: a dark box too fine to draw, with
         // the rare glint (the field of line 4, in miniature)
-        const MODEL = { x: 100, y: 102, w: 624, h: 624 }; // the grid's place in the loop
+        const MODEL = { x: LOOP.x, y: LOOP.y, w: grid.width * LOOP.scale, h: grid.height * LOOP.scale }; // the grid's place in the loop
         const modelL = K.layer(scene, MODEL.x, MODEL.y);
         K.el("div", { class: "rm-model", style: { width: `${MODEL.w}px`, height: `${MODEL.h}px` } }, modelL);
         const modelEdge = K.svg("rect", { x: 1, y: 1, width: MODEL.w - 2, height: MODEL.h - 2, class: "line" },
