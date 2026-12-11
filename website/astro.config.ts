@@ -122,11 +122,6 @@ export default defineConfig({
   ],
   integrations: [
     svelte(),
-    astromotion.astromotion({
-      theme: "./src/decks/theme.css",
-      favicon: "/favicon.svg",
-      head: "./src/components/DeckHeadExtra.astro",
-    }),
     universityTheme({
       name: "LLMs Unplugged",
       // CITATION.cff sits at the repo root, one level above the Astro project
@@ -140,13 +135,16 @@ export default defineConfig({
       // of the every-push deploy. It runs opt-in via CHECK_A11Y=true — in the
       // weekly a11y-audit workflow and locally via `pnpm run build:a11y`.
       checkA11y: process.env.CHECK_A11Y === "true",
-      // The site registers astromotion itself, ahead of the theme: its
-      // build:done hook copies the deck assets, which the theme's link check
-      // needs in dist. `decks` puts the decks in the llms outputs.
-      decks: { astromotion },
-      // Deck plugins run through the theme's markdown processor; the plain
-      // mdx() the theme auto-registers inherits them.
-      extraRemarkPlugins: astromotion.deckRemarkPlugins,
+      // The theme registers astromotion, forwards these options to it and runs
+      // its remark plugins; `decks` also puts the decks in the llms outputs.
+      decks: {
+        astromotion,
+        theme: "./src/decks/theme.css",
+        favicon: "/favicon.svg",
+        head: "./src/components/DeckHeadExtra.astro",
+        // Decks use the theme body font and Libertinus Serif (deck theme.css).
+        fontVariables: ["--font-public-sans", "--font-libertinus-serif"],
+      },
     }),
     sitemap({
       // Decks are interactive Reveal.js presentations, not indexable pages;
