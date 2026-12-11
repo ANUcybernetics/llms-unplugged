@@ -17,11 +17,11 @@
     "i": 2,
     "speaker": "BEN",
     "tc": false,
-    "caption": "Now generate a couple of sentences. \"Down comes the dog. Swoop!\"",
-    "tts": "Now generate a couple of sentences. \"Down comes the dog. Swoop!\"",
+    "caption": "Now generate a sentence. \"Down swoops the dog.\"",
+    "tts": "Now generate a sentence. \"Down swoops the dog.\"",
     "parts": [
-      "Now generate a couple of sentences.",
-      "\"Down comes the dog. Swoop!\""
+      "Now generate a sentence.",
+      "\"Down swoops the dog.\""
     ],
     "beats": [
       0.8,
@@ -32,20 +32,20 @@
     "i": 3,
     "speaker": "USHINI",
     "tc": false,
-    "caption": "Suppose we wanted an answer to \"Who comes down in the story?\" Our generated sentence says the dog. The book says the magpie. We'd need to check the book before using that as an answer.",
-    "tts": "Suppose we wanted an answer to \"Who comes down in the story?\" Our generated sentence says the dog. The book says the magpie. We'd need to check the book before using that as an answer."
+    "caption": "Suppose we wanted an answer to \"Who swoops down in the story?\" Our generated sentence says the dog. The book says the magpie. We'd need to check the book before using that as an answer.",
+    "tts": "Suppose we wanted an answer to \"Who swoops down in the story?\" Our generated sentence says the dog. The book says the magpie. We'd need to check the book before using that as an answer."
   },
   {
     "i": 4,
     "speaker": "BEN",
     "tc": false,
-    "caption": "Look at how it got there. \"Down comes the\" is in the book. \"The dog\" is in the book. A full stop after \"dog\", then \"swoop\", both in the book. Every pair is in the book. The sentence isn't.",
-    "tts": "Look at how it got there. \"Down comes the\" is in the book. \"The dog\" is in the book. A full stop after \"dog\", then \"swoop\", both in the book. Every pair is in the book. The sentence isn't.",
+    "caption": "Look at how it got there. \"Down swoops the\" is in the book. \"The dog\" is in the book. A full stop after \"dog\" is in the book too. Every pair is in the book. The sentence isn't.",
+    "tts": "Look at how it got there. \"Down swoops the\" is in the book. \"The dog\" is in the book. A full stop after \"dog\" is in the book too. Every pair is in the book. The sentence isn't.",
     "parts": [
       "Look at how it got there.",
-      "\"Down comes the\" is in the book.",
+      "\"Down swoops the\" is in the book.",
       "\"The dog\" is in the book.",
-      "A full stop after \"dog\", then \"swoop\", both in the book.",
+      "A full stop after \"dog\" is in the book too.",
       "Every pair is in the book.",
       "The sentence isn't."
     ],
@@ -61,10 +61,10 @@
     "i": 5,
     "speaker": "USHINI",
     "tc": false,
-    "caption": "Rank the short sentences by how likely they are. \"Swoop!\" first. \"It watches.\" Then \"Here comes the fence.\"",
-    "tts": "Rank the short sentences by how likely they are. \"Swoop!\" first. \"It watches.\" Then \"Here comes the fence.\"",
+    "caption": "Rank the short sentences by how likely they are. \"It watches.\" first. \"It is spring.\" \"It sits on the fence.\" All in the book. Then three it never says: \"Here comes the fence.\", \"Down swoops the fence.\" and \"Back goes the fence.\"",
+    "tts": "Rank the short sentences by how likely they are. \"It watches.\" first. \"It is spring.\" \"It sits on the fence.\" All in the book. Then three it never says: \"Here comes the fence.\", \"Down swoops the fence.\" and \"Back goes the fence.\"",
     "parts": [
-      "Rank the short sentences by how likely they are. \"Swoop!\" first. \"It watches.\" Then \"Here comes the fence.\""
+      "Rank the short sentences by how likely they are. \"It watches.\" first. \"It is spring.\" \"It sits on the fence.\" All in the book. Then three it never says: \"Here comes the fence.\", \"Down swoops the fence.\" and \"Back goes the fence.\""
     ],
     "beats": [
       0.8
@@ -74,15 +74,15 @@
     "i": 6,
     "speaker": "BEN",
     "tc": false,
-    "caption": "That's the third likeliest sentence, three times as likely as \"Here comes the dog\", which the book actually says. In the counts, \"fence\" follows \"the\" most often, and a full stop always follows \"fence\".",
-    "tts": "That's the third likeliest sentence, three times as likely as \"Here comes the dog\", which the book actually says. In the counts, \"fence\" follows \"the\" most often, and a full stop always follows \"fence\"."
+    "caption": "Each of those is more likely than \"Here comes the dog\", which the book actually says. In the counts, \"fence\" follows \"the\" as often as \"dog\" does, and a full stop always follows \"fence\". After \"dog\", it's three times in four.",
+    "tts": "Each of those is more likely than \"Here comes the dog\", which the book actually says. In the counts, \"fence\" follows \"the\" as often as \"dog\" does, and a full stop always follows \"fence\". After \"dog\", it's three times in four."
   },
   {
     "i": 7,
     "speaker": "USHINI",
     "tc": false,
-    "caption": "Here's every complete sentence up to ten tokens long, including punctuation. Seventy-nine of them. Seven are in the book. The other seventy-two are new combinations.",
-    "tts": "Here's every complete sentence up to ten tokens long, including punctuation. Seventy-nine of them. Seven are in the book. The other seventy-two are new combinations."
+    "caption": "Here's every complete sentence up to ten tokens long, including punctuation. Sixty-two of them. Eight are in the book. The other fifty-four are new combinations.",
+    "tts": "Here's every complete sentence up to ten tokens long, including punctuation. Sixty-two of them. Eight are in the book. The other fifty-four are new combinations."
   },
   {
     "i": 8,

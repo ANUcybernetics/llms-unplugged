@@ -20,23 +20,23 @@
       .tok.punct { vertical-align: -0.12em; }
       .bar { position: absolute; left: 0; top: 0; height: 24px; background: rgb(255 255 255 / 82%); transform-origin: 0 50%; }
       .bar.gold { background: var(--gold-2); }
-      .ghost { position: absolute; left: 0; top: 0; height: 32px; border: 3px solid var(--text); }
+      .ghost { position: absolute; left: 0; top: 0; height: 32px; border: 3px solid var(--gold-2); }
       .slot { position: absolute; left: 0; top: 0; border: 3px dashed var(--muted); }
       .end-label { position: absolute; left: 0; top: 0; font-family: var(--font-tok); font-size: 30px; line-height: 1; white-space: nowrap; color: var(--text); background: var(--desk); padding: 3px 8px 6px; }
-      .crop { position: absolute; left: 0; top: 0; overflow: hidden; }
+      .lr-tally .tally { stroke-width: 3.5; }
     </style>
   </head>
   <body>
     <!-- Source checking with the magpie's exact counts. Tree colours mean
          in-book versus new combination; they do not classify truth. -->
     <div id="stage" class="stage" data-tail="7" data-aspect="landscape" data-composition-id="making-things-up"
-         data-start="0" data-duration="144.56" data-width="1920" data-height="1080" data-fps="50">
-      <div id="scene" class="clip layer scene" data-start="0" data-duration="144.56" data-track-index="0"></div>
-      <audio id="voice" class="clip" src="assets/voice.wav" data-start="0" data-duration="137.56" data-track-index="1"></audio>
+         data-start="0" data-duration="152.53" data-width="1920" data-height="1080" data-fps="50">
+      <div id="scene" class="clip layer scene" data-start="0" data-duration="152.53" data-track-index="0"></div>
+      <audio id="voice" class="clip" src="assets/voice.wav" data-start="0" data-duration="145.53" data-track-index="1"></audio>
     </div>
     <script type="module">
       import { wordTimes, paperLine } from "./parts/generation-walk.js";
-      import { magpieGrid } from "./parts/generation-grid.js";
+      import { magpieGrid, liftedRow } from "./parts/generation-grid.js";
       import { treeStyle, GOLD } from "./parts/tree.js";
       import { sentenceTree, bookSentences } from "./parts/making-tree.js";
       import { lineCover } from "./parts/lineart.js";
@@ -69,7 +69,7 @@
           const e = K.svg("rect", { x: cl.x + 2, y: cl.y + 2, width: cl.w - 4, height: cl.h - 4, fill: "var(--gold)", "fill-opacity": 0.25, stroke: "var(--gold)", "stroke-width": 5, opacity: 0 }, g.svg);
           return e;
         };
-        // a line of tokens in the book's type ("Down comes the magpie. Swoop!"):
+        // a line of tokens in the book's type ("Down swoops the magpie!"):
         // no space before a mark; tokens at `hl` in gold
         const bookLine = (toks, { size = 60, hl = [], cx = 960, y = 0 } = {}) => {
           const d = K.el("div", { class: "book-line", style: { fontSize: `${size}px` } }, scene);
@@ -115,43 +115,53 @@
 
         // ============================================================ line 1
         // the book opens; its lines float up; three facts light, one at a time
+        // the book's text, sentence by sentence, wrapped to the page
+        const sents = [];
+        {
+          let cur = [];
+          for (const t of MG.tokens) {
+            cur.push(t);
+            if (t === "." || t === "!") (sents.push(cur), (cur = []));
+          }
+        }
+        const sentText = (toks) => toks.map((t, i) => (i > 0 && !K.isPunct(t) ? " " : "") + t).join("");
         const PAGE = { x: 230, y: 80, w: 1460, h: 660 };
-        const pageLines = [
-          "The magpie is back. It sits on the fence. It watches.",
-          "Here comes the postie. Down comes the magpie. Swoop!",
-          "The postie runs, and up it goes, and back to the fence.",
-          "It sits on the fence. It watches.",
-          "Here comes the dog. Down comes the magpie. Swoop!",
-          "The dog runs, and up it goes, and back to the fence.",
-          "It sits on the fence. It watches.",
-          "Here comes the postie. Here comes the dog. Down comes the magpie. Swoop!",
-          "The postie runs, and the dog runs, and up it goes, and back to the fence.",
-          "It is spring, and the magpie is back.",
-        ];
-        const page = K.el("div", { class: "paper", style: { width: `${PAGE.w}px`, height: `${PAGE.h}px`, padding: "44px 60px", fontFamily: "var(--font-tok)", fontSize: "38px", lineHeight: 1.5 } }, scene);
+        const page = K.el("div", { class: "paper", style: { width: `${PAGE.w}px`, padding: "44px 60px", fontFamily: "var(--font-tok)", fontSize: "40px", lineHeight: 1.6 } }, scene);
         K.set(page, { x: PAGE.x, y: PAGE.y, opacity: 0 });
-        const lineEls = pageLines.map((t) => K.el("div", { class: "page-line", text: t }, page));
-        // a fact: a gold highlight behind a stretch of one line
-        const fact = (li, text) => {
-          const L = lineEls[li], full = L.textContent, i = full.indexOf(text);
-          L.textContent = "";
-          const a = K.el("span", { text: full.slice(0, i) }, L);
+        const lineEls = [];
+        const sentEls = [];
+        const newLine = () => (lineEls.push(K.el("div", { class: "page-line" }, page)), lineEls.at(-1));
+        let pl = newLine();
+        for (const s of sents) {
+          const sp = pl.children.length ? K.el("span", { text: " " }, pl) : null;
+          let e = K.el("span", { text: sentText(s) }, pl);
+          if (sp && e.offsetLeft + e.offsetWidth > PAGE.w - 120) {
+            (sp.remove(), e.remove());
+            pl = newLine();
+            e = K.el("span", { text: sentText(s) }, pl);
+          }
+          sentEls.push({ e, L: pl, text: sentText(s) });
+        }
+        // the page holds its lines, centred in the space above the captions
+        PAGE.h = page.offsetHeight;
+        PAGE.y = Math.round((S.area.h - PAGE.h) / 2);
+        K.set(page, { y: PAGE.y });
+        // a fact: a gold highlight behind one sentence
+        const fact = ({ e, L }) => {
           const hl = K.el("div", { class: "page-hl" }, L);
-          const m = K.el("span", { text }, L);
-          K.el("span", { text: full.slice(i + text.length) }, L);
-          K.set(hl, { x: m.offsetLeft - 6, y: 4, opacity: 0 });
-          hl.style.width = `${m.offsetWidth + 12}px`;
+          K.set(hl, { x: e.offsetLeft - 6, y: 4, opacity: 0 });
+          hl.style.width = `${e.offsetWidth + 12}px`;
           hl.style.height = `${L.offsetHeight - 8}px`;
           hl.style.zIndex = "-1";
           L.style.zIndex = "0";
           L.style.isolation = "isolate";
           return hl;
         };
-        const facts = [
-          fact(4, "Down comes the magpie. Swoop!"),
-          fact(5, "The dog runs"),
-          fact(6, "It sits on the fence."),
-        ];
+        // the dog's visit: the swoop before "Off runs the dog.", and the fence after it
+        const iRuns = sentEls.findIndex((s) => s.text === "Off runs the dog.");
+        const iSwoop = sentEls.findLastIndex((s, i) => i < iRuns && s.text === "Down swoops the magpie!");
+        const iFence = sentEls.findIndex((s, i) => i > iRuns && s.text === "It sits on the fence.");
+        const facts = [fact(sentEls[iSwoop]), fact(sentEls[iRuns]), fact(sentEls[iFence])];
         K.set(lineEls, { opacity: 0 });
         const tOpen = w(1, "book's");
         tl.to(grid.el, { opacity: 0, x: DESK.x - 60 }, T.start(1), { dur: 0.6, ease: "in-cubic" });
@@ -173,12 +183,12 @@
         tl.to(cover, { scaleX: 1 }, tClose + 0.25, { dur: 0.45, ease: "out-quad" });
         tl.to(cover, { opacity: 0, y: PAGE.y + (PAGE.h - COVER.h) / 2 + 20 }, tClose + 0.7, { dur: 0.4, ease: "in-cubic" });
         tl.to(grid.el, { ...MID, opacity: 1 }, tClose + 0.9, { dur: 0.8, ease: "in-out-cubic" });
-        const WORDS = ["down", "comes", "the", "dog", ".", "swoop", "!"];
-        const STRIP = { x: 410, y: 670, w: 1100, h: 116 };
-        const strip = paperLine(scene, WORDS, { x: STRIP.x, y: STRIP.y, w: STRIP.w, h: STRIP.h, size: 62 });
+        const WORDS = ["down", "swoops", "the", "dog", "."];
+        const STRIP = { x: 560, y: 670, w: 800, h: 116 };
+        const strip = paperLine(scene, WORDS, { x: STRIP.x, y: STRIP.y, w: STRIP.w, h: STRIP.h, size: 62, padX: 60 });
         K.set(strip.el, { opacity: 0 });
-        K.appear(tl, strip.el, w(2, "sentences") - 0.3, { y: 16 });
-        const tw = [w(2, "Down"), w(2, "comes"), w(2, "the"), w(2, "dog"), W.wordEnd(2, "dog") + 0.05, w(2, "Swoop"), W.wordEnd(2, "Swoop") + 0.05];
+        K.appear(tl, strip.el, w(2, "sentence"), { y: 16 });
+        const tw = [w(2, "Down"), w(2, "swoops"), w(2, "the"), w(2, "dog"), W.wordEnd(2, "dog") + 0.05];
         WORDS.forEach((word, i) => {
           K.write(tl, strip.words[i], tw[i]);
           const band = grid.rowBands[IDX(word)];
@@ -187,12 +197,11 @@
         });
 
         // ============================================================ line 3
-        // Compare a generated answer with the source, without inferring that
-        // the following "Swoop!" must refer to the dog.
+        // the generated answer under the question, the book's sentence above it
         const t3 = T.start(3);
         tl.to(grid.el, { opacity: 0 }, t3 - 0.2, { dur: 0.5 });
-        const question = bookLine(["Who comes down in the story?"], { size: 56, y: 170 });
-        const bookSays = bookLine(["Down", "comes", "the", "magpie", ".", "Swoop", "!"], { size: 60, y: 350 });
+        const question = bookLine(["Who swoops down in the story?"], { size: 56, y: 170 });
+        const bookSays = bookLine(["Down", "swoops", "the", "magpie", "!"], { size: 60, y: 350 });
         K.appear(tl, question, w(3, "Who"), { y: 14 });
         tl.to(strip.words[3], { color: "var(--gold)" }, w(3, "dog"), { dur: 0.25 });
         K.appear(tl, bookSays, w(3, "book"), { y: 14 });
@@ -211,14 +220,13 @@
           const p = K.svg("path", { d: `M${x0} ${BY} L${x0} ${BY + 16} L${x1} ${BY + 16} L${x1} ${BY}`, fill: "none", stroke: colour, "stroke-width": 5, "stroke-linejoin": "round", "stroke-linecap": "round", opacity: 0 }, brk);
           return p;
         };
-        const DOWN = ["Down", "comes", "the", "magpie", "."], DOG = ["Here", "comes", "the", "dog", "."], SWOOP = ["Down", "comes", "the", "magpie", ".", "Swoop", "!"];
+        // each pair's source: a sentence of the book holding it
+        const DOWN = ["Down", "swoops", "the", "magpie", "!"], DOG = ["Here", "comes", "the", "dog", "."];
         const pairs = [
           { src: bookLine(DOWN, { hl: [0, 1], y: 26 }), t: w(4, "Down") },
-          { src: bookLine(DOWN, { hl: [1, 2], y: 26 }), t: w(4, "comes") },
-          { src: bookLine(DOG, { hl: [2, 3], y: 26 }), t: w(4, "The") },
+          { src: bookLine(DOWN, { hl: [1, 2], y: 26 }), t: w(4, "the", 1) },
+          { src: bookLine(DOG, { hl: [2, 3], y: 26 }), t: w(4, "the", 3) },
           { src: bookLine(DOG, { hl: [3, 4], y: 26 }), t: w(4, "full") },
-          { src: bookLine(SWOOP, { hl: [4, 5], y: 26 }), t: w(4, "swoop") },
-          { src: bookLine(SWOOP, { hl: [5, 6], y: 26 }), t: w(4, "both") + 0.35 },
         ];
         pairs.forEach((P, i) => {
           P.br = bracket(cx[i].x - 14, cx[i + 1].x + 14);
@@ -234,7 +242,7 @@
         pulse(pairs.map((P) => P.br), tEvery, 1.08);
         // the sentence: one bracket under it all, and no line in the book
         const tWhole = w(4, "sentence");
-        const whole = bracket(cx[0].x - 30, cx[6].x + 30);
+        const whole = bracket(cx[0].x - 30, cx.at(-1).x + 30);
         whole.setAttribute("transform", "translate(0 26)");
         const slot = K.el("div", { class: "slot", style: { width: "760px", height: "84px" } }, scene);
         K.set(slot, { x: 960 - 380, y: 14, opacity: 0 });
@@ -251,16 +259,25 @@
         const canvasBox = { x: 0, y: 0, w: S.W, h: S.H - S.captionH };
         const treeL = K.layer(scene, 0, 0);
         // the tree's growth is timed here (line 7), but its sentences rank now
-        const tGrow = [w(7, "Here's") - 0.1, w(7, "Seventy-nine") - 0.3];
+        const tGrow = [w(7, "Here's") - 0.1, w(7, "Sixty-two") - 0.3];
         const mk = (colour, dim) => sentenceTree(tl, treeL, { rows: MG.rows, book: BOOKS, box: TREE_BOX, grow: tGrow, colour, dim, canvasBox });
         const TA = mk(undefined, { t: T.start(9), dur: 0.9, to: 0.5 });
         const TB = mk((n, { book }) => (book ? BOOK : WHITE));
         const TC = mk((n, { book }) => (book ? BOOK : OTHER));
         K.set([TA.el, TB.el, TC.el], { opacity: 0 });
-        const RANKED = TA.ends;
+        // the sentences, likeliest first; equal chances in the grid's word order
+        const vi = (word) => MG.vocab.indexOf(word);
+        const byWords = (a, b) => {
+          for (let k = 0; k < Math.min(a.length, b.length); k++) if (a[k] !== b[k]) return vi(a[k]) - vi(b[k]);
+          return a.length - b.length;
+        };
+        const RANKED = [...TA.ends].sort((a, b) => b.p - a.p || byWords(a.words, b.words));
         const pMax = RANKED[0].p;
-        const ROWS = 12, ROW_H = 58, BAR_W = 540;
-        const LIST = { x: 450, y: 70 };
+        const key = (s) => s.words.join(" ");
+        // down to "here comes the dog .", the book sentence the fence ones outrank
+        const ROWS = RANKED.findIndex((s) => key(s) === "here comes the dog .") + 1;
+        const ROW_H = 56, BAR_W = 540;
+        const LIST = { x: 450, y: 50 };
         const list = K.layer(scene, LIST.x, LIST.y);
         const rows = RANKED.slice(0, ROWS).map((s, i) => {
           const L = K.layer(list, 0, i * ROW_H);
@@ -275,68 +292,90 @@
           K.set(L, { opacity: 0 });
           return { L, rank, txt, bar, gold, s };
         });
-        const rankOf = (sentence) => rows.findIndex((r) => r.s.words.join(" ") === sentence);
-        const rFence = rankOf("here comes the fence ."), rDog = rankOf("here comes the dog .");
+        const rankOf = (sentence) => rows.findIndex((r) => key(r.s) === sentence);
+        const rDog = ROWS - 1;
+        const rFences = ["here comes the fence .", "down swoops the fence .", "back goes the fence ."].map(rankOf);
         const tRank = w(5, "Rank");
+        const STEP = Math.min(0.2, 2.2 / ROWS);
         rows.forEach((r, i) => {
-          const t = tRank + 0.1 + i * 0.2;
+          const t = tRank + 0.1 + i * STEP;
           tl.fromTo(r.L, { opacity: 0, y: i * ROW_H + 14 }, { opacity: 1, y: i * ROW_H }, t, { dur: 0.35, ease: "out-cubic" });
           tl.to(r.bar, { scaleX: 1 }, t + 0.15, { dur: 0.5, ease: "out-cubic" });
         });
         // the list settles dim; each named sentence lights in turn
-        const tSettle = w(5, "likely") + 0.2;
+        const tSettle = Math.max(w(5, "likely") + 0.2, tRank + 0.6 + ROWS * STEP);
         tl.to(rows.map((r) => r.L), { opacity: 0.5 }, tSettle, { dur: 0.5 });
         const lightRow = (i, t, off) => {
           tl.to(rows[i].L, { opacity: 1 }, t, { dur: 0.25 });
           if (off) tl.to(rows[i].L, { opacity: 0.5 }, off, { dur: 0.3 });
         };
-        lightRow(0, w(5, "Swoop") - 0.1, w(5, "It") - 0.1);
-        lightRow(1, w(5, "It") - 0.1, w(5, "Here") - 0.1);
-        lightRow(rFence, w(5, "Here") - 0.1);
-        tl.to(rows[rFence].txt, { color: "var(--gold-2)" }, w(5, "fence"), { dur: 0.3 });
-        tl.to(rows[rFence].gold, { opacity: 1 }, w(5, "fence"), { dur: 0.3 });
+        // the three likeliest, each named in turn, then together: all in the book
+        const tIt = [1, 2, 3].map((k) => w(5, "it", k) - 0.1);
+        lightRow(0, tIt[0], tIt[1]);
+        lightRow(1, tIt[1], tIt[2]);
+        lightRow(2, tIt[2]);
+        tl.to([rows[0].L, rows[1].L], { opacity: 1 }, w(5, "All") - 0.1, { dur: 0.25 });
+        // a gold bar is a sentence the book says (the tree's gold, below)
+        const tBook = w(5, "book");
+        tl.to(rows.filter((r) => BOOKS.has(key(r.s))).map((r) => r.gold), { opacity: 1 }, tBook, { dur: 0.35 });
+        tl.to([0, 1, 2].map((i) => rows[i].L), { opacity: 0.5 }, w(5, "Then") - 0.1, { dur: 0.3 });
+        // the three it never says, each as it is named; each ends at the fence
+        const tNew = [w(5, "Here"), w(5, "Down"), w(5, "Back")];
+        const tFenceW = [1, 2, 3].map((k) => w(5, "fence", k + 1));
+        rFences.forEach((ri, k) => {
+          lightRow(ri, tNew[k] - 0.1);
+          const tok = rows[ri].txt.children[rows[ri].s.words.indexOf("fence")];
+          pulse(tok, tFenceW[k], 1.18);
+        });
 
         // ============================================================ line 6
-        // third likeliest; three times "here comes the dog ."; because of the
-        // row for "the", and the row for "fence"
-        pulse(rows[rFence].rank, w(6, "third"), 1.35);
-        tl.to(rows[rFence].rank, { color: "var(--gold-2)" }, w(6, "third"), { dur: 0.25 });
+        // each fence sentence outranks "here comes the dog .": the dog's bar
+        // laid over theirs; then the counts behind it
         const tDog = w(6, "Here") - 0.1;
         lightRow(rDog, tDog);
-        // the dog's bar, laid along the fence's three times
         const dogW = (BAR_W * rows[rDog].s.p) / pMax;
-        const ghosts = [0, 1, 2].map((k) => {
+        const ghosts = rFences.map((ri, k) => {
           const g = K.el("div", { class: "ghost", style: { width: `${dogW}px` } }, list);
           K.set(g, { x: 540, y: rDog * ROW_H + 6, opacity: 0 });
-          const t = tDog + 0.6 + k * 0.3;
+          const t = W.wordEnd(6, "dog") + 0.1 + k * 0.3;
           tl.set(g, { opacity: 1 }, t);
-          tl.to(g, { x: 540 + k * dogW, y: rFence * ROW_H + 6 }, t, { dur: 0.55, ease: "in-out-cubic" });
+          tl.to(g, { y: ri * ROW_H + 6 }, t, { dur: 0.6, ease: "in-out-cubic" });
           return g;
         });
-        tl.to(ghosts, { opacity: 0 }, w(6, "counts"), { dur: 0.4 });
-        // the grid's corner, cropped: the row for "the", then the row for "fence"
-        const tWhy = w(6, "counts") + 0.1;
-        tl.to(list, { x: 820 }, tWhy, { dur: 0.8, ease: "in-out-cubic" });
-        const crop = K.el("div", { class: "crop", style: { width: "730px", height: "600px" } }, scene);
-        K.set(crop, { x: 50, y: 110, opacity: 0 });
-        const g2 = magpieGrid(crop, bg, { x: 0, y: 0 });
-        K.set(g2.cells.flat().flatMap((c) => c.strokes), { strokeDashoffset: 0 });
-        K.set(g2.el, { scale: 0.72 });
-        K.appear(tl, crop, tWhy + 0.4, { y: 16 });
-        const theFence = cellLit(g2, IDX("the"), IDX("fence"));
-        const fenceDot = cellLit(g2, IDX("fence"), IDX("."));
-        tl.to(g2.rowBands[IDX("the")], { opacity: 1 }, w(6, "follows") - 0.1, { dur: 0.3 });
-        tl.to(theFence, { opacity: 1 }, w(6, "most"), { dur: 0.3 });
-        pulse(g2.cells[IDX("the")][IDX("fence")].g, w(6, "most") + 0.1, 1.3);
-        tl.to(g2.rowBands[IDX("the")], { opacity: 0 }, w(6, "full") - 0.3, { dur: 0.3 });
-        tl.to(g2.rowBands[IDX("fence")], { opacity: 1 }, w(6, "full") - 0.2, { dur: 0.3 });
-        tl.to(fenceDot, { opacity: 1 }, w(6, "always"), { dur: 0.3 });
-        pulse(g2.cells[IDX("fence")][IDX(".")].g, w(6, "always") + 0.1, 1.3);
+        // the rows of counts: "the" (fence and dog four each), "fence" (a full
+        // stop every time), "dog" (a full stop three times in four)
+        const tWhy = w(6, "In");
+        tl.to(ghosts, { opacity: 0 }, tWhy, { dur: 0.4 });
+        tl.to(list, { x: 800 }, tWhy, { dur: 0.8, ease: "in-out-cubic" });
+        const opts = (word) => MG.rows[word].map(([o, count]) => ({ word: o, count }));
+        const LR = { x: 56, y: 130, gap: 170 };
+        const lifted = ["the", "fence", "dog"].map((word, k) =>
+          liftedRow(scene, word, opts(word), { x: LR.x, y: LR.y + k * LR.gap, headW: 126, boxW: 136, boxH: 124, gap: 12, size: 34 }),
+        );
+        lifted.forEach((lr) => K.set(lr.all.map((b) => b.el), { opacity: 0 }));
+        const box = (lr, word) => lr.boxes.find((b) => b.word === word);
+        const [lrThe, lrFence, lrDog] = lifted;
+        const showRow = (lr, t) => K.appear(tl, lr.all.map((b) => b.el), t, { y: 14, stagger: 0.05 });
+        const litBox = (b, t) => {
+          tl.to(b.lit, { opacity: 1 }, t, { dur: 0.3 });
+          pulse(b.el, t + 0.05, 1.06);
+        };
+        showRow(lrThe, tWhy + 0.4);
+        litBox(box(lrThe, "fence"), w(6, "fence"));
+        litBox(box(lrThe, "dog"), w(6, "dog", 2));
+        // the row for "fence"; the row for "the" steps back
+        tl.to(lrThe.all.map((b) => b.el), { opacity: 0.45 }, w(6, "full") - 0.3, { dur: 0.3 });
+        showRow(lrFence, w(6, "full") - 0.2);
+        litBox(box(lrFence, "."), w(6, "always"));
+        // the row for "dog"
+        tl.to(lrFence.all.map((b) => b.el), { opacity: 0.45 }, w(6, "dog", 3) - 0.3, { dur: 0.3 });
+        showRow(lrDog, w(6, "dog", 3) - 0.15);
+        litBox(box(lrDog, "."), w(6, "three"));
 
         // ============================================================ line 7
-        // the tree of all 79; the book's 7 turn one colour, the rest another
+        // the tree of every sentence; the book's turn one colour, the rest another
         const t7 = T.start(7) - 0.9;
-        tl.to([list, crop], { opacity: 0 }, t7, { dur: 0.5 });
+        tl.to([list, ...lifted.flatMap((lr) => lr.all.map((b) => b.el))], { opacity: 0 }, t7, { dur: 0.5 });
         tl.set(TA.el, { opacity: 1 }, tGrow[0] - 0.05);
         // word labels for the first three words, as the growth reaches them
         // (likeliest first; a label that would touch one already placed is left out)
@@ -360,16 +399,16 @@
         // a dot at every sentence's end
         const dotsSvg = K.svg("svg", { width: S.W, height: S.H, viewBox: `0 0 ${S.W} ${S.H}`, style: "position: absolute; left: 0; top: 0; overflow: visible" }, treeL);
         const byY = [...TA.ends].sort((a, b) => a.node.y - b.node.y);
-        const tDots = w(7, "Seventy-nine");
+        const tDots = w(7, "Sixty-two");
         const dots = byY.map((s, i) => {
           const d = K.svg("circle", { cx: s.node.x, cy: s.node.y, r: 5.5, style: "fill: #fff", opacity: 0 }, dotsSvg);
           tl.fromTo(d, { opacity: 0, scale: 0.2, transformOrigin: "50% 50%" }, { opacity: 1, scale: 1 }, tDots + i * (1.3 / byY.length), { dur: 0.25, ease: "out-back" });
           return { d, s };
         });
-        const tSeven = w(7, "Seven");
-        tl.to(TB.el, { opacity: 1 }, tSeven, { dur: 0.6 });
-        tl.to(dots.filter((o) => o.s.book).map((o) => o.d), { fill: css(BOOK), scale: 1.5 }, tSeven, { dur: 0.35 });
-        const tRest = w(7, "book") + 0.1;
+        const tEight = w(7, "Eight");
+        tl.to(TB.el, { opacity: 1 }, tEight, { dur: 0.6 });
+        tl.to(dots.filter((o) => o.s.book).map((o) => o.d), { fill: css(BOOK), scale: 1.5 }, tEight, { dur: 0.35 });
+        const tRest = w(7, "other");
         tl.to(TC.el, { opacity: 1 }, tRest, { dur: 0.6 });
         tl.to(dots.filter((o) => !o.s.book).map((o) => o.d), { fill: css(OTHER) }, tRest, { dur: 0.4 });
 
@@ -379,12 +418,11 @@
         const legend = K.layer(scene, 170, 784);
         const label = (text, y, colour) => {
           const e = K.el("div", { style: { position: "absolute", width: "360px", fontSize: "30px", color: colour }, text }, legend);
-          K.set(e, { y });
+          K.set(e, { y, opacity: 0 });
+          return e;
         };
-        label("in the book", 0, css(BOOK));
-        label("new combination", 42, css(OTHER));
-        K.set(legend, { opacity: 0 });
-        tl.to(legend, { opacity: 1 }, tSeven, { dur: 0.4 });
+        tl.to(label("in the book", 0, css(BOOK)), { opacity: 1 }, tEight, { dur: 0.4 });
+        tl.to(label("new combination", 42, css(OTHER)), { opacity: 1 }, tRest, { dur: 0.4 });
         const plausible = TA.ends.find((s) => s.words.join(" ") === "here comes the magpie .");
         const endLabel = tokenRow(treeL, plausible.words, "end-label");
         K.set(endLabel, { x: Math.min(plausible.node.x + 14, 1400), y: plausible.node.y - 18, opacity: 0 });
@@ -408,9 +446,9 @@
         tl.set(cover, { x: COVER_END.x, scaleX: 1 }, t10);
         tl.fromTo(cover, { opacity: 0, y: COVER_END.y + 14 }, { opacity: 1, y: COVER_END.y }, t10 + 0.7, { dur: 0.5, ease: "out-quart" });
         const yours = [
-          ["down", "comes", "the", "dog", ".", "swoop", "!"],
+          ["down", "swoops", "the", "dog", "."],
           ["it", "sits", "on", "the", "fence", "."],
-          ["here", "comes", "the", "magpie", "is", "back", "."],
+          ["here", "comes", "the", "postie", "and", "the", "magpie", "."],
         ];
         const tYours = w(10, "sentences") - 0.2;
         const qs = [];
