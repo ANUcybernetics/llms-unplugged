@@ -49,6 +49,20 @@ jobs:
         working-directory: website
         run: pnpm install --frozen-lockfile
 
+      # Static checks first, so a type, lint or format error fails before the
+      # build's image encoding.
+      - name: Typecheck
+        working-directory: website
+        run: pnpm run typecheck
+
+      - name: Lint
+        working-directory: website
+        run: pnpm run lint
+
+      - name: Format check
+        working-directory: website
+        run: pnpm run format:check
+
       # Image transforms (avif encodes especially) dominate cold build time;
       # the cache keeps rebuilds warm so only changed images re-encode.
       - name: Cache Astro image transforms
@@ -65,10 +79,14 @@ jobs:
         working-directory: website
         run: pnpm run build
 
-      # typecheck + lint + format:check + test (build.test reuses dist/)
-      - name: Check
+      # build.test reuses dist/
+      - name: Test
         working-directory: website
-        run: pnpm run check
+        run: pnpm run test
+
+      - name: Check decks
+        working-directory: website
+        run: pnpm run decks:check
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v5.0.0
