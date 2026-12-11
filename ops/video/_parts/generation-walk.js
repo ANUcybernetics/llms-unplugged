@@ -6,7 +6,7 @@
 // between these in each composition.
 //
 // Used by generation-grid and generation-ledger; generation-cutouts builds on
-// it too. The tree (./tree.js) and the recount (./converge.js) follow it.
+// it too. The tree (./tree.js) follows it.
 
 // the walk, as tokens: a sentence the book never says
 export const WALK = [".", "it", "sits", "on", "the", "dog", "."];
