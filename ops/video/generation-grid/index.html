@@ -15,9 +15,9 @@
   <body>
     <!-- A worked sentence, a four-way choice, then the classroom activity. -->
     <div id="stage" class="stage" data-tail="7" data-aspect="landscape" data-composition-id="generation-grid"
-         data-start="0" data-duration="154.66" data-width="1920" data-height="1080" data-fps="50">
-      <div id="scene" class="clip layer scene" data-start="0" data-duration="154.66" data-track-index="0"></div>
-      <audio id="voice" class="clip" src="assets/voice.wav" data-start="0" data-duration="147.66" data-track-index="1"></audio>
+         data-start="0" data-duration="158.12" data-width="1920" data-height="1080" data-fps="50">
+      <div id="scene" class="clip layer scene" data-start="0" data-duration="158.12" data-track-index="0"></div>
+      <audio id="voice" class="clip" src="assets/voice.wav" data-start="0" data-duration="151.12" data-track-index="1"></audio>
     </div>
     <script type="module">
       import { WALK, tenFaces, wordTimes, paperLine, splice, walkStyle } from "./parts/generation-walk.js";
@@ -115,19 +115,24 @@
         tl.to(grid.el, { opacity: 1 }, 0.1, { dur: 0.5 });
 
         // ============================================================ line 1
-        // a row is a word; its tallies are what came next, and how often
+        // a row is a word; its tallies say how often each column's word
+        // followed the row's word
         const rThe = IDX("the");
+        // the row for "the" sits above the veil, so its head and tallies stay clear
+        [grid.rowHead[rThe], ...cols("the").map((c) => grid.cells[rThe][c].g)].forEach((e) => grid.svg.appendChild(e));
         tl.to(grid.rowHead, { fill: "#be830e" }, w(1, "row"), { dur: 0.25 });
         tl.to(grid.rowHead, { fill: "#1a1a1a" }, w(1, "row") + 0.9, { dur: 0.4 });
         tl.to(grid.rowBands[rThe], { opacity: 1 }, w(1, "word"), { dur: 0.3 });
         tl.to(veil, { opacity: 0.72 }, w(1, "word"), { dur: 0.4 });
         const theLit = cols("the").map((c) => cellLit(rThe, c));
         tl.to(theLit, { opacity: 1 }, w(1, "tallies"), { dur: 0.25, stagger: 0.1 });
-        tl.to(cols("the").map((c) => grid.colHead[c]), { fill: "#be830e" }, w(1, "which"), { dur: 0.25, stagger: 0.1 });
-        pulse(cols("the").map((c) => grid.cells[rThe][c].g), w(1, "how"), 1.3);
+        pulse(cols("the").map((c) => grid.cells[rThe][c].g), w(1, "frequently"), 1.3);
+        tl.to(cols("the").map((c) => grid.colHead[c]), { fill: "#be830e" }, w(1, "columns"), { dur: 0.25, stagger: 0.1 });
+        tl.to(grid.rowHead[rThe], { fill: "#be830e" }, w(1, "row", 2), { dur: 0.25 });
+        pulse(grid.rowHead[rThe], w(1, "row", 2), 1.3);
         const tSame = w(1, "same");
         tl.to([veil, grid.rowBands[rThe], ...theLit], { opacity: 0 }, tSame - 0.4, { dur: 0.5 });
-        tl.to(cols("the").map((c) => grid.colHead[c]), { fill: "#1a1a1a" }, tSame - 0.4, { dur: 0.5 });
+        tl.to([...cols("the").map((c) => grid.colHead[c]), grid.rowHead[rThe]], { fill: "#1a1a1a" }, tSame - 0.4, { dur: 0.5 });
 
         // ============================================================ line 2
         // start at the row for full stop: it slides out, its boxes spread wide
@@ -136,8 +141,8 @@
         const tShrink = w(2, "row") - 0.1;
         tl.to(grid.el, GRID_SMALL, tShrink, { dur: 0.8, ease: "in-out-cubic" });
         liftOut(tl, lifted["."], grid, IDX("."), cols("."), GRID_FULL, tShrink);
-        [["it", "It"], ["here", "here"], ["down", "down"], ["swoop", "swoop"]].forEach(([next, said], i) => {
-          const t = w(2, said);
+        opts(".").forEach(({ word }, i) => {
+          const t = w(2, word);
           lightFor(lifted["."].boxes[i].lit, t, 0.8);
           pulse(lifted["."].boxes[i].el, t, 1.06);
         });
@@ -147,11 +152,11 @@
         const sDot = strips["."];
         K.appear(tl, sDot.el, w(3, "die"), { y: 16 });
         const dotStrokes = lifted["."].boxes.flatMap((b) => b.strokes);
-        tl.to(dotStrokes, { opacity: 0.25 }, w(3, "Seventeen"), { dur: 0.2, stagger: 0.04 });
-        tl.to(dotStrokes, { opacity: 1 }, w(3, "Seventeen") + 0.2, { dur: 0.2, stagger: 0.04 });
+        tl.to(dotStrokes, { opacity: 0.25 }, w(3, "Fifteen"), { dur: 0.2, stagger: 0.04 });
+        tl.to(dotStrokes, { opacity: 1 }, w(3, "Fifteen") + 0.2, { dur: 0.2, stagger: 0.04 });
         shadeBand(sDot, 0, w(3, "it"));
         lightFor(lifted["."].boxes[0].lit, w(3, "it"), 1.3);
-        const tOthers = w(3, "others");
+        const tOthers = w(3, "other");
         [1, 2, 3].forEach((i) => {
           shadeBand(sDot, i, tOthers + (i - 1) * 0.2);
           lightFor(lifted["."].boxes[i].lit, tOthers + (i - 1) * 0.2, 0.5);
@@ -173,39 +178,46 @@
         liftOut(tl, lifted.it, grid, IDX("it"), cols("it"), GRID_SMALL, tToIt + 0.25);
 
         // ============================================================ line 5
-        // ten tallies, a face each; roll a one: "sits"
+        // seven tallies spread evenly over the ten faces, falling between
+        // them; the bands round them onto whole faces, "sits" six; roll a
+        // one: "sits"
         const sIt = strips.it, lrIt = lifted.it;
         K.appear(tl, sIt.el, w(5, "has") - 0.2, { y: 16 });
-        pulse(lrIt.boxes.flatMap((b) => b.strokes), w(5, "ten"), 1.2);
-        const tDrop = w(5, "every");
-        let face = 0;
+        pulse(lrIt.boxes.flatMap((b) => b.strokes), w(5, "seven"), 1.2);
+        const tDrop = w(5, "tallies");
+        const nTallies = lrIt.boxes.reduce((s, b) => s + b.count, 0);
+        const f0 = sIt.faceAt(0), f1 = sIt.faceAt(1);
+        const tRound = w(5, "round");
+        let k7 = 0;
         lrIt.boxes.forEach((b) => {
-          for (let k = 0; k < b.count; k++, face++) {
+          for (let k = 0; k < b.count; k++, k7++) {
             const L = K.layer(scene, 0, 0);
             const sv = K.svg("svg", { width: 24, height: 52, viewBox: "0 0 24 52" }, L);
             const p = K.prepDraw([K.svg("path", { d: "M12 4 L12 48", class: "draw tally", style: "stroke-width: 3.5" }, sv)]);
             K.set(p, { strokeDashoffset: 0 });
             const from = { x: b.x + b.tallyAt(k).x - 12, y: b.y + b.tallyAt(k).y - 26 };
-            const to = sIt.faceAt(face);
-            const t = tDrop + face * 0.12;
+            // where the tally would sit if it had 10/7 of a face to itself
+            const at = ((k7 + 0.5) * 10) / nTallies - 0.5;
+            const to = { x: f0.x + at * (f1.x - f0.x), y: f0.y };
+            const t = tDrop + k7 * 0.1;
             K.set(L, { ...from, opacity: 0 });
             tl.set(L, { opacity: 1 }, t);
             K.raise(tl, L, t);
             tl.set(b.strokes[k], { opacity: 0.15 }, t);
             tl.to(L, { x: to.x - 12, y: to.y - 26 }, t, { dur: 0.5, ease: "in-out-cubic" });
-            tl.to(L, { opacity: 0 }, t + 0.75, { dur: 0.3 });
+            tl.to(L, { opacity: 0 }, tRound + 0.35, { dur: 0.3 });
           }
         });
-        // each word's band shades as its last tally lands
-        let acc = 0;
-        lrIt.boxes.forEach((b, i) => {
-          acc += b.count;
-          shadeBand(sIt, i, tDrop + (acc - 1) * 0.12 + 0.45);
-        });
+        // the rounded bands land under them, word by word
+        lrIt.boxes.forEach((b, i) => shadeBand(sIt, i, tRound + i * 0.15));
+        const iSits = bandIndex("it", "sits"), bSits = sIt.bands[iSits];
+        lightFor(lrIt.boxes[iSits].lit, w(5, "sits") - 0.1, 1.3);
+        tl.to(sIt.nums.slice(bSits.from, bSits.to + 1), { scale: 1.3, transformOrigin: "50% 50%" }, w(5, "six"), { dur: 0.2, stagger: 0.06, ease: "out-quad" });
+        tl.to(sIt.nums.slice(bSits.from, bSits.to + 1), { scale: 1 }, w(5, "six") + 0.22, { dur: 0.25, stagger: 0.06, ease: "in-out-quad" });
         K.land(tl, die, 1, w(5, "Roll") + 0.1);
-        lightFace(sIt, 1, w(5, "sits") - 0.3);
-        lightFor(lrIt.boxes[bandIndex("it", "sits")].lit, w(5, "sits") - 0.3, 1.2);
-        K.write(tl, paper.words[1], w(5, "sits"));
+        lightFace(sIt, 1, w(5, "sits", 2) - 0.3);
+        lightFor(lrIt.boxes[iSits].lit, w(5, "sits", 2) - 0.3, 1.2);
+        K.write(tl, paper.words[1], w(5, "sits", 2));
 
         // ============================================================ line 6
         // one option, no roll
@@ -228,7 +240,7 @@
 
         // ============================================================ line 7
         // the row for "the", four ways: roll a nine, "dog"; the row for "dog",
-        // five faces each: roll a three, full stop
+        // eight faces for a full stop and two for "and": roll a three, full stop
         const tThe = T.start(7) - 0.1;
         exitRow(lifted.on, tThe);
         rowOff("on", tThe);
@@ -253,10 +265,11 @@
         const sDog = strips.dog, lrDog = lifted.dog;
         K.appear(tl, sDog.el, w(7, "after") + 0.5, { y: 16 });
         shadeBand(sDog, 0, w(7, "full"));
-        lightFor(lrDog.boxes[0].lit, w(7, "full"), 0.6);
-        shadeBand(sDog, 1, w(7, "runs"));
-        lightFor(lrDog.boxes[1].lit, w(7, "runs"), 0.6);
-        pulse(sDog.blocks, w(7, "five"), 1.06);
+        lightFor(lrDog.boxes[0].lit, w(7, "full"), 1.2);
+        pulse(sDog.blocks[0], w(7, "eight"), 1.06);
+        // "And after "dog", ... and "and" gets two": the third "and"
+        shadeBand(sDog, 1, w(7, "and", 3));
+        lightFor(lrDog.boxes[1].lit, w(7, "and", 3), 0.9);
         K.land(tl, die, 3, w(7, "Roll", 2) + 0.15);
         lightFace(sDog, 3, w(7, "three"));
         lightFor(lrDog.boxes[0].lit, w(7, "three") + 0.2, 1.0);
@@ -282,10 +295,11 @@
         K.set(fork, { opacity: 0 });
         tl.to(fork, { opacity: 1 }, forkStart, { dur: 0.3 });
         const forkPaths = {};
-        const counts = [3, 3, 2, 2];
+        // a branch's width is its die faces on the row for "the"
+        const faces = Object.fromEntries(tenFaces(opts("the")).map((b) => [b.word, b.to - b.from + 1]));
         ["magpie", "fence", "postie", "dog"].forEach((word, i) => {
           const y = 170 + i * 170;
-          const path = K.svg("path", { d: `M 550 425 C 950 425, 950 ${y}, 1310 ${y}`, fill: "none", stroke: "var(--text)", "stroke-width": counts[i] * 3 }, forkSvg);
+          const path = K.svg("path", { d: `M 550 425 C 950 425, 950 ${y}, 1310 ${y}`, fill: "none", stroke: "var(--text)", "stroke-width": faces[word] * 3 }, forkSvg);
           const label = K.svg("text", { x: 1340, y: y + 20, fill: "var(--text)", "font-size": 58, "font-family": "var(--font-tok)" }, forkSvg);
           label.textContent = word;
           K.set([path, label], { opacity: 0 });
@@ -303,7 +317,7 @@
 
         // ============================================================ line 12
         // on your grid: start anywhere with a row; faces, roll, write; no row?
-        // pick again. The grid is one the room could fill: the book's last line.
+        // pick again. The grid is one the room could fill from a single line.
         const t12 = T.start(12) - 0.5;
         const endToks = K.split("it is spring , and the magpie is back .");
         const ebg = K.bigrams(endToks);

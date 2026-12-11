@@ -10,25 +10,25 @@
     "i": 1,
     "speaker": "USHINI",
     "tc": false,
-    "caption": "Each row is a word from a book, and the tallies say which words came next, and how often. It's the same kind of grid you just filled in.",
-    "tts": "Each row is a word from a book, and the tallies say which words came next, and how often. It's the same kind of grid you just filled in."
+    "caption": "Each row is a word from a book, and the tallies indicate how frequently the words in the columns followed the word in the row. It's the same kind of grid you just filled in.",
+    "tts": "Each row is a word from a book, and the tallies indicate how frequently the words in the columns followed the word in the row. It's the same kind of grid you just filled in."
   },
   {
     "i": 2,
     "speaker": "BEN",
     "tc": false,
-    "caption": "A story starts after a full stop, so start at the row for full stop. After a full stop, the book has \"it\" seven times, \"here\" four, \"down\" three, \"swoop\" three.",
-    "tts": "A story starts after a full stop, so start at the row for full stop. After a full stop, the book has \"it\" seven times, \"here\" four, \"down\" three, \"swoop\" three."
+    "caption": "A story starts after a full stop, so start at the row for full stop. After a full stop, the book has \"it\" six times, \"here\" three, \"down\" three, \"back\" three.",
+    "tts": "A story starts after a full stop, so start at the row for full stop. After a full stop, the book has \"it\" six times, \"here\" three, \"down\" three, \"back\" three."
   },
   {
     "i": 3,
     "speaker": "USHINI",
     "tc": false,
-    "caption": "Now pick the next word at random, with a ten-sided die. Seventeen tallies won't fit exactly onto ten faces. We'll approximate: \"it\" gets four faces, the others two each.",
-    "tts": "Now pick the next word at random, with a ten-sided die. Seventeen tallies won't fit exactly onto ten faces. We'll approximate: \"it\" gets four faces, the others two each.",
+    "caption": "Now pick the next word at random, using a ten-sided die. Fifteen tallies won't fit exactly onto ten faces, so we'll approximate: \"it\" gets four faces and the other words get two faces each.",
+    "tts": "Now pick the next word at random, using a ten-sided die. Fifteen tallies won't fit exactly onto ten faces, so we'll approximate: \"it\" gets four faces and the other words get two faces each.",
     "parts": [
-      "Now pick the next word at random, with a ten-sided die.",
-      "Seventeen tallies won't fit exactly onto ten faces. We'll approximate: \"it\" gets four faces, the others two each."
+      "Now pick the next word at random, using a ten-sided die.",
+      "Fifteen tallies won't fit exactly onto ten faces, so we'll approximate: \"it\" gets four faces and the other words get two faces each."
     ],
     "beats": [
       0.8,
@@ -55,10 +55,10 @@
     "i": 5,
     "speaker": "USHINI",
     "tc": false,
-    "caption": "The row for \"it\" has exactly ten tallies, so every tally gets one face. Roll a one: \"sits\".",
-    "tts": "The row for \"it\" has exactly ten tallies, so every tally gets one face. Roll a one: \"sits\".",
+    "caption": "The row for \"it\" has seven tallies, so we round again: \"sits\" gets six faces. Roll a one: \"sits\".",
+    "tts": "The row for \"it\" has seven tallies, so we round again: \"sits\" gets six faces. Roll a one: \"sits\".",
     "parts": [
-      "The row for \"it\" has exactly ten tallies, so every tally gets one face.",
+      "The row for \"it\" has seven tallies, so we round again: \"sits\" gets six faces.",
       "Roll a one: \"sits\"."
     ],
     "beats": [
@@ -76,12 +76,12 @@
     "i": 7,
     "speaker": "USHINI",
     "tc": false,
-    "caption": "The row for \"the\" shares its faces four ways. Roll a nine: \"dog\". And after \"dog\", a full stop or \"runs\", five faces each. Roll a three: full stop.",
-    "tts": "The row for \"the\" shares its faces four ways. Roll a nine: \"dog\". And after \"dog\", a full stop or \"runs\", five faces each. Roll a three: full stop.",
+    "caption": "The row for \"the\" shares its faces four ways. Roll a nine: \"dog\". And after \"dog\", a full stop gets eight faces and \"and\" gets two. Roll a three: full stop.",
+    "tts": "The row for \"the\" shares its faces four ways. Roll a nine: \"dog\". And after \"dog\", a full stop gets eight faces and \"and\" gets two. Roll a three: full stop.",
     "parts": [
       "The row for \"the\" shares its faces four ways.",
       "Roll a nine: \"dog\".",
-      "And after \"dog\", a full stop or \"runs\", five faces each.",
+      "And after \"dog\", a full stop gets eight faces and \"and\" gets two.",
       "Roll a three: full stop."
     ],
     "beats": [
@@ -107,11 +107,11 @@
     "i": 9,
     "speaker": "USHINI",
     "tc": false,
-    "caption": "After \"the\", we could pick \"magpie\", \"fence\", \"postie\" or \"dog\". These four branches show those choices; a thicker branch means more die faces.",
-    "tts": "After \"the\", we could pick \"magpie\", \"fence\", \"postie\" or \"dog\". These four branches show those choices; a thicker branch means more die faces.",
+    "caption": "After \"the\", we could generate \"magpie\", \"fence\", \"postie\" or \"dog\". These four branches show those choices; a thicker branch means more die faces are allocated.",
+    "tts": "After \"the\", we could generate \"magpie\", \"fence\", \"postie\" or \"dog\". These four branches show those choices; a thicker branch means more die faces are allocated.",
     "parts": [
-      "After \"the\", we could pick \"magpie\", \"fence\", \"postie\" or \"dog\".",
-      "These four branches show those choices; a thicker branch means more die faces."
+      "After \"the\", we could generate \"magpie\", \"fence\", \"postie\" or \"dog\".",
+      "These four branches show those choices; a thicker branch means more die faces are allocated."
     ],
     "beats": [
       0.8

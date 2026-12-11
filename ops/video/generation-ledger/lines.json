@@ -17,11 +17,11 @@
     "i": 2,
     "speaker": "BEN",
     "tc": false,
-    "caption": "Every box has a colour, always in the same order: red, blue, green, yellow. On this row, red means \"magpie\". On another row, red means something else.",
-    "tts": "Every box has a colour, always in the same order: red, blue, green, yellow. On this row, red means \"magpie\". On another row, red means something else.",
+    "caption": "Every box has a colour, always in the same order: red, blue, green, yellow. On this row, red means \"fence\". On another row, red means something else.",
+    "tts": "Every box has a colour, always in the same order: red, blue, green, yellow. On this row, red means \"fence\". On another row, red means something else.",
     "parts": [
       "Every box has a colour, always in the same order: red, blue, green, yellow.",
-      "On this row, red means \"magpie\".",
+      "On this row, red means \"fence\".",
       "On another row, red means something else."
     ],
     "beats": [
@@ -33,11 +33,11 @@
     "i": 3,
     "speaker": "USHINI",
     "tc": false,
-    "caption": "A story starts after a full stop, so find the row for full stop. Fill a cup with one counter for every mark: seven red for \"it\", four blue for \"here\", three green, three yellow.",
-    "tts": "A story starts after a full stop, so find the row for full stop. Fill a cup with one counter for every mark: seven red for \"it\", four blue for \"here\", three green, three yellow.",
+    "caption": "A story starts after a full stop, so find the row for full stop. Fill a cup with one counter for every mark: six red for \"it\", three blue for \"here\", three green, three yellow.",
+    "tts": "A story starts after a full stop, so find the row for full stop. Fill a cup with one counter for every mark: six red for \"it\", three blue for \"here\", three green, three yellow.",
     "parts": [
       "A story starts after a full stop, so find the row for full stop. Fill a cup with one counter for every mark:",
-      "seven red for \"it\", four blue for \"here\", three green, three yellow."
+      "six red for \"it\", three blue for \"here\", three green, three yellow."
     ],
     "beats": [
       0.8
@@ -47,10 +47,10 @@
     "i": 4,
     "speaker": "BEN",
     "tc": false,
-    "caption": "Seventeen counters. Which colour do you reckon we're most likely to draw? Now draw one without looking. Red: \"it\". Write the word down, empty the cup back into the tub, and go to the row for \"it\".",
-    "tts": "Seventeen counters. Which colour do you reckon we're most likely to draw? Now draw one without looking. Red: \"it\". Write the word down, empty the cup back into the tub, and go to the row for \"it\".",
+    "caption": "Fifteen counters. Which colour do you reckon we're most likely to draw? Now draw one without looking. Red: \"it\". Write the word down, empty the cup back into the tub, and go to the row for \"it\".",
+    "tts": "Fifteen counters. Which colour do you reckon we're most likely to draw? Now draw one without looking. Red: \"it\". Write the word down, empty the cup back into the tub, and go to the row for \"it\".",
     "parts": [
-      "Seventeen counters. Which colour do you reckon we're most likely to draw?",
+      "Fifteen counters. Which colour do you reckon we're most likely to draw?",
       "Now draw one without looking. Red: \"it\".",
       "Write the word down, empty the cup back into the tub, and go to the row for \"it\"."
     ],
@@ -63,11 +63,11 @@
     "i": 5,
     "speaker": "USHINI",
     "tc": false,
-    "caption": "The row for \"it\": three red, three blue, three green, one yellow. Red again: \"sits\".",
-    "tts": "The row for \"it\": three red, three blue, three green, one yellow. Red again: \"sits\".",
+    "caption": "The row for \"it\": one red, four blue, two green. Blue this time: \"sits\".",
+    "tts": "The row for \"it\": one red, four blue, two green. Blue this time: \"sits\".",
     "parts": [
-      "The row for \"it\": three red, three blue, three green, one yellow.",
-      "Red again: \"sits\"."
+      "The row for \"it\": one red, four blue, two green.",
+      "Blue this time: \"sits\"."
     ],
     "beats": [
       0.8
@@ -84,12 +84,12 @@
     "i": 7,
     "speaker": "USHINI",
     "tc": false,
-    "caption": "The row for \"the\" fills the cup with all four colours. Yellow: \"dog\". And after \"dog\", two red for a full stop, two blue for \"runs\". Red: full stop.",
-    "tts": "The row for \"the\" fills the cup with all four colours. Yellow: \"dog\". And after \"dog\", two red for a full stop, two blue for \"runs\". Red: full stop.",
+    "caption": "The row for \"the\" fills the cup with all four colours. Yellow: \"dog\". And after \"dog\", three red for a full stop, one blue for \"and\". Red: full stop.",
+    "tts": "The row for \"the\" fills the cup with all four colours. Yellow: \"dog\". And after \"dog\", three red for a full stop, one blue for \"and\". Red: full stop.",
     "parts": [
       "The row for \"the\" fills the cup with all four colours.",
       "Yellow: \"dog\".",
-      "And after \"dog\", two red for a full stop, two blue for \"runs\".",
+      "And after \"dog\", three red for a full stop, one blue for \"and\".",
       "Red: full stop."
     ],
     "beats": [
@@ -115,10 +115,10 @@
     "i": 9,
     "speaker": "USHINI",
     "tc": false,
-    "caption": "After \"the\", we could pick \"magpie\", \"fence\", \"postie\" or \"dog\". These four branches show those choices; a thicker branch means more counters.",
-    "tts": "After \"the\", we could pick \"magpie\", \"fence\", \"postie\" or \"dog\". These four branches show those choices; a thicker branch means more counters.",
+    "caption": "After \"the\", we could pick \"fence\", \"postie\", \"magpie\" or \"dog\". These four branches show those choices; a thicker branch means more counters.",
+    "tts": "After \"the\", we could pick \"fence\", \"postie\", \"magpie\" or \"dog\". These four branches show those choices; a thicker branch means more counters.",
     "parts": [
-      "After \"the\", we could pick \"magpie\", \"fence\", \"postie\" or \"dog\".",
+      "After \"the\", we could pick \"fence\", \"postie\", \"magpie\" or \"dog\".",
       "These four branches show those choices; a thicker branch means more counters."
     ],
     "beats": [

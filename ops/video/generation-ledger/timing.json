@@ -1,7 +1,7 @@
 {
   "slug": "generation-ledger",
   "audio": "assets/voice.wav",
-  "duration": 163.424,
+  "duration": 162.344,
   "lines": [
     {
       "i": 0,
@@ -299,11 +299,11 @@
         {
           "w": "works",
           "start": 18.2,
-          "end": 18.46
+          "end": 18.48
         },
         {
           "w": "the",
-          "start": 18.46,
+          "start": 18.48,
           "end": 18.7
         },
         {
@@ -327,9 +327,9 @@
       "i": 2,
       "speaker": "BEN",
       "tc": false,
-      "caption": "Every box has a colour, always in the same order: red, blue, green, yellow. On this row, red means \"magpie\". On another row, red means something else.",
+      "caption": "Every box has a colour, always in the same order: red, blue, green, yellow. On this row, red means \"fence\". On another row, red means something else.",
       "start": 21.05,
-      "end": 34.6,
+      "end": 34.46,
       "words": [
         {
           "w": "Every",
@@ -383,8 +383,8 @@
         },
         {
           "w": "red,",
-          "start": 24.1,
-          "end": 24.62
+          "start": 24.14,
+          "end": 24.66
         },
         {
           "w": "blue,",
@@ -403,68 +403,68 @@
         },
         {
           "w": "On",
-          "start": 27.72,
-          "end": 28.28
+          "start": 27.7,
+          "end": 28.26
         },
         {
           "w": "this",
-          "start": 28.28,
-          "end": 28.5
+          "start": 28.26,
+          "end": 28.48
         },
         {
           "w": "row,",
-          "start": 28.5,
-          "end": 28.8
+          "start": 28.48,
+          "end": 28.78
         },
         {
           "w": "red",
-          "start": 28.98,
-          "end": 29.48
+          "start": 28.96,
+          "end": 29.46
         },
         {
           "w": "means",
-          "start": 29.48,
-          "end": 29.76
+          "start": 29.46,
+          "end": 29.72
         },
         {
-          "w": "\"magpie\".",
-          "start": 29.76,
-          "end": 30.22
+          "w": "\"fence\".",
+          "start": 29.72,
+          "end": 30.1
         },
         {
           "w": "On",
-          "start": 31.72,
-          "end": 32.28
+          "start": 31.56,
+          "end": 32.12
         },
         {
           "w": "another",
-          "start": 32.28,
-          "end": 32.52
+          "start": 32.12,
+          "end": 32.38
         },
         {
           "w": "row,",
-          "start": 32.52,
-          "end": 32.8
+          "start": 32.38,
+          "end": 32.66
         },
         {
           "w": "red",
-          "start": 32.98,
-          "end": 33.5
+          "start": 32.84,
+          "end": 33.36
         },
         {
           "w": "means",
-          "start": 33.5,
-          "end": 33.76
+          "start": 33.36,
+          "end": 33.62
         },
         {
           "w": "something",
-          "start": 33.76,
-          "end": 34.06
+          "start": 33.62,
+          "end": 33.9
         },
         {
           "w": "else.",
-          "start": 34.06,
-          "end": 34.4
+          "start": 33.9,
+          "end": 34.26
         }
       ]
     },
@@ -472,184 +472,184 @@
       "i": 3,
       "speaker": "USHINI",
       "tc": false,
-      "caption": "A story starts after a full stop, so find the row for full stop. Fill a cup with one counter for every mark: seven red for \"it\", four blue for \"here\", three green, three yellow.",
-      "start": 35.47,
-      "end": 49.5,
+      "caption": "A story starts after a full stop, so find the row for full stop. Fill a cup with one counter for every mark: six red for \"it\", three blue for \"here\", three green, three yellow.",
+      "start": 35.31,
+      "end": 49.36,
       "words": [
         {
           "w": "A",
-          "start": 35.62,
-          "end": 35.8
+          "start": 35.46,
+          "end": 35.64
         },
         {
           "w": "story",
-          "start": 35.8,
-          "end": 36.06
+          "start": 35.64,
+          "end": 35.92
         },
         {
           "w": "starts",
-          "start": 36.06,
-          "end": 36.42
+          "start": 35.92,
+          "end": 36.28
         },
         {
           "w": "after",
-          "start": 36.42,
-          "end": 36.94
+          "start": 36.28,
+          "end": 36.8
         },
         {
           "w": "a",
-          "start": 36.94,
-          "end": 37.12
+          "start": 36.8,
+          "end": 36.98
         },
         {
           "w": "full",
-          "start": 37.12,
-          "end": 37.28
+          "start": 36.98,
+          "end": 37.14
         },
         {
           "w": "stop,",
-          "start": 37.28,
-          "end": 37.6
+          "start": 37.14,
+          "end": 37.46
         },
         {
           "w": "so",
-          "start": 37.8,
-          "end": 38.26
+          "start": 37.66,
+          "end": 38.12
         },
         {
           "w": "find",
-          "start": 38.26,
-          "end": 38.58
+          "start": 38.12,
+          "end": 38.44
         },
         {
           "w": "the",
-          "start": 38.58,
-          "end": 38.76
+          "start": 38.44,
+          "end": 38.62
         },
         {
           "w": "row",
-          "start": 38.76,
-          "end": 38.92
+          "start": 38.62,
+          "end": 38.78
         },
         {
           "w": "for",
-          "start": 38.92,
-          "end": 39.16
+          "start": 38.78,
+          "end": 39.02
         },
         {
           "w": "full",
-          "start": 39.16,
-          "end": 39.4
+          "start": 39.02,
+          "end": 39.26
         },
         {
           "w": "stop.",
-          "start": 39.4,
-          "end": 39.68
+          "start": 39.26,
+          "end": 39.54
         },
         {
           "w": "Fill",
-          "start": 40.4,
-          "end": 40.96
+          "start": 40.26,
+          "end": 40.82
         },
         {
           "w": "a",
-          "start": 40.96,
-          "end": 41.08
+          "start": 40.82,
+          "end": 40.94
         },
         {
           "w": "cup",
-          "start": 41.08,
-          "end": 41.26
+          "start": 40.94,
+          "end": 41.1
         },
         {
           "w": "with",
-          "start": 41.26,
-          "end": 41.52
+          "start": 41.1,
+          "end": 41.36
         },
         {
           "w": "one",
-          "start": 41.52,
-          "end": 41.72
+          "start": 41.36,
+          "end": 41.58
         },
         {
           "w": "counter",
-          "start": 41.72,
-          "end": 42.14
+          "start": 41.58,
+          "end": 41.98
         },
         {
           "w": "for",
-          "start": 42.14,
-          "end": 42.38
+          "start": 41.98,
+          "end": 42.24
         },
         {
           "w": "every",
-          "start": 42.38,
-          "end": 42.68
+          "start": 42.24,
+          "end": 42.54
         },
         {
           "w": "mark:",
-          "start": 42.68,
-          "end": 42.96
+          "start": 42.54,
+          "end": 42.82
         },
         {
-          "w": "seven",
-          "start": 44.76,
-          "end": 45.32
+          "w": "six",
+          "start": 44.54,
+          "end": 45.1
         },
         {
           "w": "red",
-          "start": 45.32,
-          "end": 45.54
+          "start": 45.1,
+          "end": 45.34
         },
         {
           "w": "for",
-          "start": 45.54,
-          "end": 45.74
+          "start": 45.34,
+          "end": 45.58
         },
         {
           "w": "\"it\",",
-          "start": 45.74,
-          "end": 46.02
+          "start": 45.58,
+          "end": 45.84
         },
         {
-          "w": "four",
-          "start": 46.16,
-          "end": 46.56
+          "w": "three",
+          "start": 46.0,
+          "end": 46.44
         },
         {
           "w": "blue",
-          "start": 46.56,
-          "end": 46.82
+          "start": 46.44,
+          "end": 46.72
         },
         {
           "w": "for",
-          "start": 46.82,
-          "end": 47.04
+          "start": 46.72,
+          "end": 46.94
         },
         {
           "w": "\"here\",",
-          "start": 47.04,
-          "end": 47.36
+          "start": 46.94,
+          "end": 47.26
         },
         {
           "w": "three",
-          "start": 47.6,
-          "end": 48.04
+          "start": 47.46,
+          "end": 47.92
         },
         {
           "w": "green,",
-          "start": 48.04,
-          "end": 48.5
+          "start": 47.92,
+          "end": 48.38
         },
         {
           "w": "three",
-          "start": 48.6,
-          "end": 48.98
+          "start": 48.46,
+          "end": 48.86
         },
         {
           "w": "yellow.",
-          "start": 48.98,
-          "end": 49.3
+          "start": 48.86,
+          "end": 49.16
         }
       ]
     },
@@ -657,194 +657,194 @@
       "i": 4,
       "speaker": "BEN",
       "tc": false,
-      "caption": "Seventeen counters. Which colour do you reckon we're most likely to draw? Now draw one without looking. Red: \"it\". Write the word down, empty the cup back into the tub, and go to the row for \"it\".",
-      "start": 50.99,
-      "end": 67.49,
+      "caption": "Fifteen counters. Which colour do you reckon we're most likely to draw? Now draw one without looking. Red: \"it\". Write the word down, empty the cup back into the tub, and go to the row for \"it\".",
+      "start": 50.77,
+      "end": 67.18,
       "words": [
         {
-          "w": "Seventeen",
-          "start": 51.14,
-          "end": 51.7
+          "w": "Fifteen",
+          "start": 50.92,
+          "end": 51.48
         },
         {
           "w": "counters.",
-          "start": 51.7,
-          "end": 52.1
+          "start": 51.48,
+          "end": 51.88
         },
         {
           "w": "Which",
-          "start": 52.56,
-          "end": 53.12
+          "start": 52.26,
+          "end": 52.82
         },
         {
           "w": "colour",
-          "start": 53.12,
-          "end": 53.46
+          "start": 52.82,
+          "end": 53.16
         },
         {
           "w": "do",
-          "start": 53.46,
-          "end": 53.68
+          "start": 53.16,
+          "end": 53.4
         },
         {
           "w": "you",
-          "start": 53.68,
-          "end": 53.84
+          "start": 53.4,
+          "end": 53.56
         },
         {
           "w": "reckon",
-          "start": 53.84,
-          "end": 54.12
+          "start": 53.56,
+          "end": 53.82
         },
         {
           "w": "we're",
-          "start": 54.14,
-          "end": 54.41
+          "start": 53.86,
+          "end": 54.11
         },
         {
           "w": "most",
-          "start": 54.44,
-          "end": 54.7
+          "start": 54.16,
+          "end": 54.4
         },
         {
           "w": "likely",
-          "start": 54.7,
-          "end": 55.06
+          "start": 54.4,
+          "end": 54.76
         },
         {
           "w": "to",
-          "start": 55.06,
-          "end": 55.3
+          "start": 54.76,
+          "end": 55.0
         },
         {
           "w": "draw?",
-          "start": 55.3,
-          "end": 55.5
+          "start": 55.0,
+          "end": 55.2
         },
         {
           "w": "Now",
-          "start": 57.81,
-          "end": 58.33
+          "start": 55.2,
+          "end": 56.26
         },
         {
           "w": "draw",
-          "start": 58.33,
-          "end": 58.69
+          "start": 58.02,
+          "end": 58.38
         },
         {
           "w": "one",
-          "start": 58.69,
-          "end": 58.97
+          "start": 58.38,
+          "end": 58.66
         },
         {
           "w": "without",
-          "start": 58.97,
-          "end": 59.35
+          "start": 58.66,
+          "end": 59.02
         },
         {
           "w": "looking.",
-          "start": 59.35,
-          "end": 59.75
+          "start": 59.02,
+          "end": 59.44
         },
         {
           "w": "Red:",
-          "start": 60.09,
-          "end": 60.61
+          "start": 59.76,
+          "end": 60.3
         },
         {
           "w": "\"it\".",
-          "start": 60.79,
-          "end": 61.15
+          "start": 60.48,
+          "end": 60.84
         },
         {
           "w": "Write",
-          "start": 62.79,
-          "end": 63.31
+          "start": 62.46,
+          "end": 63.0
         },
         {
           "w": "the",
-          "start": 63.31,
-          "end": 63.43
+          "start": 63.0,
+          "end": 63.12
         },
         {
           "w": "word",
-          "start": 63.43,
-          "end": 63.63
+          "start": 63.12,
+          "end": 63.32
         },
         {
           "w": "down,",
-          "start": 63.63,
-          "end": 63.93
+          "start": 63.32,
+          "end": 63.62
         },
         {
           "w": "empty",
-          "start": 64.07,
-          "end": 64.57
+          "start": 63.76,
+          "end": 64.26
         },
         {
           "w": "the",
-          "start": 64.57,
-          "end": 64.75
+          "start": 64.26,
+          "end": 64.44
         },
         {
           "w": "cup",
-          "start": 64.75,
-          "end": 64.97
+          "start": 64.44,
+          "end": 64.66
         },
         {
           "w": "back",
-          "start": 64.97,
-          "end": 65.17
+          "start": 64.66,
+          "end": 64.86
         },
         {
           "w": "into",
-          "start": 65.17,
-          "end": 65.39
+          "start": 64.86,
+          "end": 65.08
         },
         {
           "w": "the",
-          "start": 65.39,
-          "end": 65.53
+          "start": 65.08,
+          "end": 65.22
         },
         {
           "w": "tub,",
-          "start": 65.53,
-          "end": 65.81
+          "start": 65.22,
+          "end": 65.46
         },
         {
           "w": "and",
-          "start": 65.89,
-          "end": 66.29
+          "start": 65.58,
+          "end": 65.98
         },
         {
           "w": "go",
-          "start": 66.29,
-          "end": 66.45
+          "start": 65.98,
+          "end": 66.14
         },
         {
           "w": "to",
-          "start": 66.45,
-          "end": 66.59
+          "start": 66.14,
+          "end": 66.28
         },
         {
           "w": "the",
-          "start": 66.59,
-          "end": 66.71
+          "start": 66.28,
+          "end": 66.4
         },
         {
           "w": "row",
-          "start": 66.71,
-          "end": 66.87
+          "start": 66.4,
+          "end": 66.56
         },
         {
           "w": "for",
-          "start": 66.87,
-          "end": 67.07
+          "start": 66.56,
+          "end": 66.74
         },
         {
           "w": "\"it\".",
-          "start": 67.07,
-          "end": 67.29
+          "start": 66.74,
+          "end": 66.98
         }
       ]
     },
@@ -852,84 +852,79 @@
       "i": 5,
       "speaker": "USHINI",
       "tc": false,
-      "caption": "The row for \"it\": three red, three blue, three green, one yellow. Red again: \"sits\".",
-      "start": 68.58,
-      "end": 76.43,
+      "caption": "The row for \"it\": one red, four blue, two green. Blue this time: \"sits\".",
+      "start": 68.32,
+      "end": 75.32,
       "words": [
         {
           "w": "The",
-          "start": 68.73,
-          "end": 69.03
+          "start": 68.47,
+          "end": 68.74
         },
         {
           "w": "row",
-          "start": 69.03,
-          "end": 69.25
+          "start": 68.74,
+          "end": 68.94
         },
         {
           "w": "for",
-          "start": 69.25,
-          "end": 69.55
+          "start": 68.94,
+          "end": 69.22
         },
         {
           "w": "\"it\":",
-          "start": 69.55,
-          "end": 69.79
-        },
-        {
-          "w": "three",
-          "start": 69.85,
-          "end": 70.09
-        },
-        {
-          "w": "red,",
-          "start": 70.09,
-          "end": 70.37
-        },
-        {
-          "w": "three",
-          "start": 70.55,
-          "end": 71.01
-        },
-        {
-          "w": "blue,",
-          "start": 71.01,
-          "end": 71.29
-        },
-        {
-          "w": "three",
-          "start": 71.49,
-          "end": 71.89
-        },
-        {
-          "w": "green,",
-          "start": 71.89,
-          "end": 72.31
+          "start": 69.22,
+          "end": 69.54
         },
         {
           "w": "one",
-          "start": 72.39,
-          "end": 72.67
+          "start": 69.56,
+          "end": 69.76
         },
         {
-          "w": "yellow.",
-          "start": 72.67,
-          "end": 73.07
+          "w": "red,",
+          "start": 69.76,
+          "end": 70.1
         },
         {
-          "w": "Red",
-          "start": 74.79,
-          "end": 75.31
+          "w": "four",
+          "start": 70.28,
+          "end": 70.68
         },
         {
-          "w": "again:",
-          "start": 75.31,
-          "end": 75.51
+          "w": "blue,",
+          "start": 70.68,
+          "end": 70.96
+        },
+        {
+          "w": "two",
+          "start": 71.14,
+          "end": 71.42
+        },
+        {
+          "w": "green.",
+          "start": 71.42,
+          "end": 71.78
+        },
+        {
+          "w": "Blue",
+          "start": 73.44,
+          "end": 73.98
+        },
+        {
+          "w": "this",
+          "start": 73.98,
+          "end": 74.16
+        },
+        {
+          "w": "time:",
+          "start": 74.16,
+          "end": 74.5
         },
         {
           "w": "\"sits\".",
-          "start": 75.83,
-          "end": 76.23
+          "start": 74.7,
+          "end": 75.12
         }
       ]
     },
@@ -938,83 +933,83 @@
       "speaker": "BEN",
       "tc": false,
       "caption": "\"Sits\" is only ever followed by \"on\", and \"on\" by \"the\". One box, no cup.",
-      "start": 77.84,
-      "end": 83.97,
+      "start": 76.91,
+      "end": 82.88,
       "words": [
         {
           "w": "\"Sits\"",
-          "start": 77.99,
-          "end": 78.51
+          "start": 77.06,
+          "end": 77.42
         },
         {
           "w": "is",
-          "start": 78.51,
-          "end": 78.67
+          "start": 77.42,
+          "end": 77.58
         },
         {
           "w": "only",
-          "start": 78.67,
-          "end": 78.91
+          "start": 77.58,
+          "end": 77.84
         },
         {
           "w": "ever",
-          "start": 78.91,
-          "end": 79.21
+          "start": 77.84,
+          "end": 78.12
         },
         {
           "w": "followed",
-          "start": 79.21,
-          "end": 79.61
+          "start": 78.12,
+          "end": 78.5
         },
         {
           "w": "by",
-          "start": 79.61,
-          "end": 79.83
+          "start": 78.5,
+          "end": 78.72
         },
         {
           "w": "\"on\",",
-          "start": 79.83,
-          "end": 80.11
+          "start": 78.72,
+          "end": 79.02
         },
         {
           "w": "and",
-          "start": 80.21,
-          "end": 80.77
+          "start": 79.1,
+          "end": 79.66
         },
         {
           "w": "\"on\"",
-          "start": 80.77,
-          "end": 81.03
+          "start": 79.66,
+          "end": 79.94
         },
         {
           "w": "by",
-          "start": 81.03,
-          "end": 81.19
+          "start": 79.94,
+          "end": 80.1
         },
         {
           "w": "\"the\".",
-          "start": 81.65,
-          "end": 81.99
+          "start": 80.55,
+          "end": 80.9
         },
         {
           "w": "One",
-          "start": 82.27,
-          "end": 82.79
+          "start": 81.16,
+          "end": 81.7
         },
         {
           "w": "box,",
-          "start": 82.79,
-          "end": 83.01
+          "start": 81.7,
+          "end": 81.9
         },
         {
           "w": "no",
-          "start": 83.25,
-          "end": 83.51
+          "start": 82.14,
+          "end": 82.4
         },
         {
           "w": "cup.",
-          "start": 83.51,
-          "end": 83.77
+          "start": 82.4,
+          "end": 82.68
         }
       ]
     },
@@ -1022,154 +1017,154 @@
       "i": 7,
       "speaker": "USHINI",
       "tc": false,
-      "caption": "The row for \"the\" fills the cup with all four colours. Yellow: \"dog\". And after \"dog\", two red for a full stop, two blue for \"runs\". Red: full stop.",
-      "start": 84.78,
-      "end": 100.17,
+      "caption": "The row for \"the\" fills the cup with all four colours. Yellow: \"dog\". And after \"dog\", three red for a full stop, one blue for \"and\". Red: full stop.",
+      "start": 83.73,
+      "end": 99.06,
       "words": [
         {
           "w": "The",
-          "start": 84.93,
-          "end": 85.23
+          "start": 83.88,
+          "end": 84.18
         },
         {
           "w": "row",
-          "start": 85.23,
-          "end": 85.43
+          "start": 84.18,
+          "end": 84.34
         },
         {
           "w": "for",
-          "start": 85.43,
-          "end": 85.71
+          "start": 84.34,
+          "end": 84.62
         },
         {
           "w": "\"the\"",
-          "start": 85.71,
-          "end": 85.99
+          "start": 84.62,
+          "end": 84.88
         },
         {
           "w": "fills",
-          "start": 85.99,
-          "end": 86.19
+          "start": 84.88,
+          "end": 85.08
         },
         {
           "w": "the",
-          "start": 86.19,
-          "end": 86.49
+          "start": 85.08,
+          "end": 85.38
         },
         {
           "w": "cup",
-          "start": 86.49,
-          "end": 86.69
+          "start": 85.38,
+          "end": 85.62
         },
         {
           "w": "with",
-          "start": 86.69,
-          "end": 86.99
+          "start": 85.62,
+          "end": 85.88
         },
         {
           "w": "all",
-          "start": 87.27,
-          "end": 87.27
+          "start": 85.88,
+          "end": 86.08
         },
         {
           "w": "four",
-          "start": 87.27,
-          "end": 87.37
+          "start": 86.08,
+          "end": 86.34
         },
         {
           "w": "colours.",
-          "start": 87.37,
-          "end": 87.83
+          "start": 86.34,
+          "end": 86.72
         },
         {
           "w": "Yellow:",
-          "start": 89.61,
-          "end": 90.19
+          "start": 88.56,
+          "end": 89.1
         },
         {
           "w": "\"dog\".",
-          "start": 90.45,
-          "end": 90.83
+          "start": 89.36,
+          "end": 89.74
         },
         {
           "w": "And",
-          "start": 92.37,
-          "end": 92.95
+          "start": 91.3,
+          "end": 91.84
         },
         {
           "w": "after",
-          "start": 92.95,
-          "end": 93.29
+          "start": 91.84,
+          "end": 92.18
         },
         {
           "w": "\"dog\",",
-          "start": 93.29,
-          "end": 93.59
+          "start": 92.18,
+          "end": 92.5
         },
         {
-          "w": "two",
-          "start": 93.85,
-          "end": 94.15
+          "w": "three",
+          "start": 92.76,
+          "end": 93.26
         },
         {
           "w": "red",
-          "start": 94.15,
-          "end": 94.47
+          "start": 93.26,
+          "end": 93.52
         },
         {
           "w": "for",
-          "start": 94.47,
-          "end": 94.69
+          "start": 93.52,
+          "end": 93.72
         },
         {
           "w": "a",
-          "start": 94.69,
-          "end": 94.79
+          "start": 93.72,
+          "end": 93.82
         },
         {
           "w": "full",
-          "start": 94.79,
-          "end": 94.97
+          "start": 93.82,
+          "end": 94.02
         },
         {
           "w": "stop,",
-          "start": 94.97,
-          "end": 95.35
+          "start": 94.02,
+          "end": 94.34
         },
         {
-          "w": "two",
-          "start": 95.47,
-          "end": 95.81
+          "w": "one",
+          "start": 94.52,
+          "end": 94.9
         },
         {
           "w": "blue",
-          "start": 95.81,
-          "end": 96.11
+          "start": 94.9,
+          "end": 95.2
         },
         {
           "w": "for",
-          "start": 96.11,
-          "end": 96.31
+          "start": 95.17,
+          "end": 95.5
         },
         {
-          "w": "\"runs\".",
-          "start": 96.31,
-          "end": 96.69
+          "w": "\"and\".",
+          "start": 95.44,
+          "end": 95.8
         },
         {
           "w": "Red:",
-          "start": 98.57,
-          "end": 99.15
+          "start": 97.48,
+          "end": 98.02
         },
         {
           "w": "full",
-          "start": 99.31,
-          "end": 99.63
+          "start": 98.18,
+          "end": 98.52
         },
         {
           "w": "stop.",
-          "start": 99.63,
-          "end": 99.97
+          "start": 98.52,
+          "end": 98.86
         }
       ]
     },
@@ -1178,93 +1173,93 @@
       "speaker": "BEN",
       "tc": false,
       "caption": "The book says \"It sits on the fence\". We've ended up with \"It sits on the dog\".",
-      "start": 101.48,
-      "end": 106.55,
+      "start": 100.37,
+      "end": 105.4,
       "words": [
         {
           "w": "The",
-          "start": 101.63,
-          "end": 101.93
+          "start": 100.52,
+          "end": 100.82
         },
         {
           "w": "book",
-          "start": 101.93,
-          "end": 102.13
+          "start": 100.82,
+          "end": 101.02
         },
         {
           "w": "says",
-          "start": 102.13,
-          "end": 102.39
+          "start": 101.02,
+          "end": 101.26
         },
         {
           "w": "\"It",
-          "start": 102.39,
-          "end": 102.69
+          "start": 101.26,
+          "end": 101.56
         },
         {
           "w": "sits",
-          "start": 102.69,
-          "end": 102.83
+          "start": 101.56,
+          "end": 101.7
         },
         {
           "w": "on",
-          "start": 102.83,
-          "end": 103.11
+          "start": 101.7,
+          "end": 101.98
         },
         {
           "w": "the",
-          "start": 103.11,
-          "end": 103.21
+          "start": 101.98,
+          "end": 102.08
         },
         {
           "w": "fence\".",
-          "start": 103.21,
-          "end": 103.45
+          "start": 102.08,
+          "end": 102.3
         },
         {
           "w": "We've",
-          "start": 104.09,
-          "end": 104.67
+          "start": 103.0,
+          "end": 103.54
         },
         {
           "w": "ended",
-          "start": 104.67,
-          "end": 104.93
+          "start": 103.54,
+          "end": 103.78
         },
         {
           "w": "up",
-          "start": 104.93,
-          "end": 105.11
+          "start": 103.78,
+          "end": 103.98
         },
         {
           "w": "with",
-          "start": 105.11,
-          "end": 105.35
+          "start": 103.98,
+          "end": 104.22
         },
         {
           "w": "\"It",
-          "start": 105.35,
-          "end": 105.59
+          "start": 104.22,
+          "end": 104.44
         },
         {
           "w": "sits",
-          "start": 105.59,
-          "end": 105.73
+          "start": 104.44,
+          "end": 104.6
         },
         {
           "w": "on",
-          "start": 105.73,
-          "end": 106.01
+          "start": 104.6,
+          "end": 104.88
         },
         {
           "w": "the",
-          "start": 106.01,
-          "end": 106.11
+          "start": 104.88,
+          "end": 104.98
         },
         {
           "w": "dog\".",
-          "start": 106.11,
-          "end": 106.35
+          "start": 104.98,
+          "end": 105.2
         }
       ]
     },
@@ -1272,119 +1267,119 @@
       "i": 9,
       "speaker": "USHINI",
       "tc": false,
-      "caption": "After \"the\", we could pick \"magpie\", \"fence\", \"postie\" or \"dog\". These four branches show those choices; a thicker branch means more counters.",
-      "start": 107.68,
-      "end": 118.43,
+      "caption": "After \"the\", we could pick \"fence\", \"postie\", \"magpie\" or \"dog\". These four branches show those choices; a thicker branch means more counters.",
+      "start": 106.59,
+      "end": 117.28,
       "words": [
         {
           "w": "After",
-          "start": 107.83,
-          "end": 108.41
+          "start": 106.74,
+          "end": 107.28
         },
         {
           "w": "\"the\",",
-          "start": 108.41,
-          "end": 108.57
+          "start": 107.28,
+          "end": 107.44
         },
         {
           "w": "we",
-          "start": 108.73,
-          "end": 108.99
+          "start": 107.6,
+          "end": 107.86
         },
         {
           "w": "could",
-          "start": 108.99,
-          "end": 109.17
+          "start": 107.86,
+          "end": 108.04
         },
         {
           "w": "pick",
-          "start": 109.17,
-          "end": 109.37
-        },
-        {
-          "w": "\"magpie\",",
-          "start": 109.37,
-          "end": 109.89
+          "start": 108.04,
+          "end": 108.24
         },
         {
           "w": "\"fence\",",
-          "start": 110.07,
-          "end": 110.49
+          "start": 108.24,
+          "end": 108.7
         },
         {
-          "w": "\"postie\"",
-          "start": 110.67,
-          "end": 111.27
+          "w": "\"postie\",",
+          "start": 108.86,
+          "end": 109.36
+        },
+        {
+          "w": "\"magpie\"",
+          "start": 109.48,
+          "end": 110.04
         },
         {
           "w": "or",
-          "start": 111.27,
-          "end": 111.49
+          "start": 110.16,
+          "end": 110.4
         },
         {
           "w": "\"dog\".",
-          "start": 111.49,
-          "end": 111.85
+          "start": 110.4,
+          "end": 110.78
         },
         {
           "w": "These",
-          "start": 113.45,
-          "end": 114.03
+          "start": 112.4,
+          "end": 112.94
         },
         {
           "w": "four",
-          "start": 114.03,
-          "end": 114.25
+          "start": 112.94,
+          "end": 113.18
         },
         {
           "w": "branches",
-          "start": 114.25,
-          "end": 114.69
+          "start": 113.18,
+          "end": 113.62
         },
         {
           "w": "show",
-          "start": 114.69,
-          "end": 115.01
+          "start": 113.62,
+          "end": 113.94
         },
         {
           "w": "those",
-          "start": 115.01,
-          "end": 115.29
+          "start": 113.94,
+          "end": 114.22
         },
         {
           "w": "choices;",
-          "start": 115.29,
-          "end": 115.65
+          "start": 114.22,
+          "end": 114.58
         },
         {
           "w": "a",
-          "start": 116.0,
-          "end": 116.096
+          "start": 114.93,
+          "end": 114.999
         },
         {
           "w": "thicker",
-          "start": 116.096,
-          "end": 116.771
+          "start": 114.999,
+          "end": 115.485
         },
         {
           "w": "branch",
-          "start": 116.771,
-          "end": 117.35
+          "start": 115.485,
+          "end": 115.901
         },
         {
           "w": "means",
-          "start": 117.35,
-          "end": 117.41
+          "start": 115.901,
+          "end": 116.248
         },
         {
           "w": "more",
-          "start": 117.41,
-          "end": 117.81
+          "start": 116.248,
+          "end": 116.525
         },
         {
           "w": "counters.",
-          "start": 117.81,
-          "end": 118.23
+          "start": 116.525,
+          "end": 117.08
         }
       ]
     },
@@ -1393,123 +1388,123 @@
       "speaker": "BEN",
       "tc": false,
       "caption": "Run it again and you might get a different sentence, or the same one. That's fine: likely words just come up more often.",
-      "start": 119.92,
-      "end": 127.03,
+      "start": 118.85,
+      "end": 125.96,
       "words": [
         {
           "w": "Run",
-          "start": 120.07,
-          "end": 120.37
+          "start": 119.0,
+          "end": 119.3
         },
         {
           "w": "it",
-          "start": 120.37,
-          "end": 120.51
+          "start": 119.3,
+          "end": 119.42
         },
         {
           "w": "again",
-          "start": 120.51,
-          "end": 120.67
+          "start": 119.42,
+          "end": 119.6
         },
         {
           "w": "and",
-          "start": 120.85,
-          "end": 121.07
+          "start": 119.6,
+          "end": 119.9
         },
         {
           "w": "you",
-          "start": 121.07,
-          "end": 121.15
+          "start": 119.9,
+          "end": 120.08
         },
         {
           "w": "might",
-          "start": 121.15,
-          "end": 121.35
+          "start": 120.08,
+          "end": 120.28
         },
         {
           "w": "get",
-          "start": 121.35,
-          "end": 121.55
+          "start": 120.28,
+          "end": 120.46
         },
         {
           "w": "a",
-          "start": 121.55,
-          "end": 121.67
+          "start": 120.46,
+          "end": 120.6
         },
         {
           "w": "different",
-          "start": 121.67,
-          "end": 121.87
+          "start": 120.6,
+          "end": 120.82
         },
         {
           "w": "sentence,",
-          "start": 121.87,
-          "end": 122.37
+          "start": 120.82,
+          "end": 121.28
         },
         {
           "w": "or",
-          "start": 122.47,
-          "end": 122.79
+          "start": 121.4,
+          "end": 121.72
         },
         {
           "w": "the",
-          "start": 122.79,
-          "end": 122.91
+          "start": 121.72,
+          "end": 121.82
         },
         {
           "w": "same",
-          "start": 122.91,
-          "end": 123.13
+          "start": 121.82,
+          "end": 122.06
         },
         {
           "w": "one.",
-          "start": 123.13,
-          "end": 123.35
+          "start": 122.06,
+          "end": 122.28
         },
         {
           "w": "That's",
-          "start": 123.67,
-          "end": 124.15
+          "start": 122.6,
+          "end": 123.08
         },
         {
           "w": "fine:",
-          "start": 124.15,
-          "end": 124.45
+          "start": 123.08,
+          "end": 123.36
         },
         {
           "w": "likely",
-          "start": 124.89,
-          "end": 125.37
+          "start": 123.8,
+          "end": 124.28
         },
         {
           "w": "words",
-          "start": 125.37,
-          "end": 125.61
+          "start": 124.28,
+          "end": 124.52
         },
         {
           "w": "just",
-          "start": 125.61,
-          "end": 125.97
+          "start": 124.52,
+          "end": 124.88
         },
         {
           "w": "come",
-          "start": 125.97,
-          "end": 126.19
+          "start": 124.88,
+          "end": 125.12
         },
         {
           "w": "up",
-          "start": 126.19,
-          "end": 126.37
+          "start": 125.12,
+          "end": 125.3
         },
         {
           "w": "more",
-          "start": 126.37,
-          "end": 126.53
+          "start": 125.3,
+          "end": 125.44
         },
         {
           "w": "often.",
-          "start": 126.53,
-          "end": 126.83
+          "start": 125.44,
+          "end": 125.76
         }
       ]
     },
@@ -1518,163 +1513,163 @@
       "speaker": "USHINI",
       "tc": false,
       "caption": "Claude and ChatGPT write this way too, one piece at a time. They just look at far more than the last word, and they learn their numbers rather than counting them.",
-      "start": 127.88,
-      "end": 138.15,
+      "start": 126.81,
+      "end": 137.06,
       "words": [
         {
           "w": "Claude",
-          "start": 128.03,
-          "end": 128.51
+          "start": 126.96,
+          "end": 127.44
         },
         {
           "w": "and",
-          "start": 128.51,
-          "end": 128.65
+          "start": 127.44,
+          "end": 127.58
         },
         {
           "w": "ChatGPT",
-          "start": 128.65,
-          "end": 129.55
+          "start": 127.58,
+          "end": 128.46
         },
         {
           "w": "write",
-          "start": 129.55,
-          "end": 129.83
+          "start": 128.46,
+          "end": 128.74
         },
         {
           "w": "this",
-          "start": 129.83,
-          "end": 130.07
+          "start": 128.74,
+          "end": 129.0
         },
         {
           "w": "way",
-          "start": 130.07,
-          "end": 130.29
+          "start": 129.0,
+          "end": 129.22
         },
         {
           "w": "too,",
-          "start": 130.29,
-          "end": 130.61
+          "start": 129.22,
+          "end": 129.54
         },
         {
           "w": "one",
-          "start": 130.77,
-          "end": 131.21
+          "start": 129.68,
+          "end": 130.14
         },
         {
           "w": "piece",
-          "start": 131.21,
-          "end": 131.49
+          "start": 130.14,
+          "end": 130.42
         },
         {
           "w": "at",
-          "start": 131.49,
-          "end": 131.71
+          "start": 130.42,
+          "end": 130.62
         },
         {
           "w": "a",
-          "start": 131.71,
-          "end": 131.81
+          "start": 130.62,
+          "end": 130.74
         },
         {
           "w": "time.",
-          "start": 131.81,
-          "end": 132.11
+          "start": 130.74,
+          "end": 131.04
         },
         {
           "w": "They",
-          "start": 132.83,
-          "end": 133.31
+          "start": 131.74,
+          "end": 132.22
         },
         {
           "w": "just",
-          "start": 133.31,
-          "end": 133.49
+          "start": 132.22,
+          "end": 132.42
         },
         {
           "w": "look",
-          "start": 133.49,
-          "end": 133.77
+          "start": 132.42,
+          "end": 132.68
         },
         {
           "w": "at",
-          "start": 133.77,
-          "end": 133.91
+          "start": 132.68,
+          "end": 132.82
         },
         {
           "w": "far",
-          "start": 133.91,
-          "end": 134.09
+          "start": 132.82,
+          "end": 133.02
         },
         {
           "w": "more",
-          "start": 134.09,
-          "end": 134.33
+          "start": 133.02,
+          "end": 133.26
         },
         {
           "w": "than",
-          "start": 134.33,
-          "end": 134.51
+          "start": 133.26,
+          "end": 133.44
         },
         {
           "w": "the",
-          "start": 134.51,
-          "end": 134.63
+          "start": 133.44,
+          "end": 133.56
         },
         {
           "w": "last",
-          "start": 134.63,
-          "end": 134.83
+          "start": 133.56,
+          "end": 133.78
         },
         {
           "w": "word,",
-          "start": 134.83,
-          "end": 135.27
+          "start": 133.78,
+          "end": 134.2
         },
         {
           "w": "and",
-          "start": 135.43,
-          "end": 135.87
+          "start": 134.34,
+          "end": 134.8
         },
         {
           "w": "they",
-          "start": 135.87,
-          "end": 135.99
+          "start": 134.8,
+          "end": 134.92
         },
         {
           "w": "learn",
-          "start": 135.99,
-          "end": 136.29
+          "start": 134.92,
+          "end": 135.22
         },
         {
           "w": "their",
-          "start": 136.29,
-          "end": 136.47
+          "start": 135.22,
+          "end": 135.4
         },
         {
           "w": "numbers",
-          "start": 136.47,
-          "end": 136.77
+          "start": 135.4,
+          "end": 135.7
         },
         {
           "w": "rather",
-          "start": 136.77,
-          "end": 137.07
+          "start": 135.7,
+          "end": 135.98
         },
         {
           "w": "than",
-          "start": 137.07,
-          "end": 137.35
+          "start": 135.98,
+          "end": 136.26
         },
         {
           "w": "counting",
-          "start": 137.35,
-          "end": 137.67
+          "start": 136.26,
+          "end": 136.58
         },
         {
           "w": "them.",
-          "start": 137.67,
-          "end": 137.95
+          "start": 136.58,
+          "end": 136.86
         }
       ]
     },
@@ -1683,213 +1678,213 @@
       "speaker": "BEN",
       "tc": false,
       "caption": "Four jobs in your group. A reader finds the row. A filler puts one counter per mark in the cup. A drawer pulls one out. And a writer writes the word down. Empty the cup back into the tub every time.",
-      "start": 139.34,
-      "end": 156.13,
+      "start": 138.27,
+      "end": 155.08,
       "words": [
         {
           "w": "Four",
-          "start": 139.49,
-          "end": 139.97
+          "start": 138.42,
+          "end": 138.9
         },
         {
           "w": "jobs",
-          "start": 139.97,
-          "end": 140.27
+          "start": 138.9,
+          "end": 139.2
         },
         {
           "w": "in",
-          "start": 140.27,
-          "end": 140.63
+          "start": 139.2,
+          "end": 139.56
         },
         {
           "w": "your",
-          "start": 140.63,
-          "end": 140.79
+          "start": 139.56,
+          "end": 139.7
         },
         {
           "w": "group.",
-          "start": 140.79,
-          "end": 141.07
+          "start": 139.7,
+          "end": 140.0
         },
         {
           "w": "A",
-          "start": 142.17,
-          "end": 142.65
+          "start": 141.04,
+          "end": 141.52
         },
         {
           "w": "reader",
-          "start": 142.65,
-          "end": 142.85
+          "start": 141.52,
+          "end": 141.8
         },
         {
           "w": "finds",
-          "start": 142.85,
-          "end": 143.29
+          "start": 141.8,
+          "end": 142.18
         },
         {
           "w": "the",
-          "start": 143.29,
-          "end": 143.57
+          "start": 142.18,
+          "end": 142.5
         },
         {
           "w": "row.",
-          "start": 143.57,
-          "end": 143.69
+          "start": 142.5,
+          "end": 142.62
         },
         {
           "w": "A",
-          "start": 144.89,
-          "end": 145.37
+          "start": 143.8,
+          "end": 144.28
         },
         {
           "w": "filler",
-          "start": 145.37,
-          "end": 145.57
+          "start": 144.28,
+          "end": 144.52
         },
         {
           "w": "puts",
-          "start": 145.57,
-          "end": 145.83
+          "start": 144.52,
+          "end": 144.76
         },
         {
           "w": "one",
-          "start": 145.83,
-          "end": 146.15
+          "start": 144.76,
+          "end": 145.06
         },
         {
           "w": "counter",
-          "start": 146.15,
-          "end": 146.51
+          "start": 145.06,
+          "end": 145.44
         },
         {
           "w": "per",
-          "start": 146.51,
-          "end": 146.67
+          "start": 145.44,
+          "end": 145.6
         },
         {
           "w": "mark",
-          "start": 146.67,
-          "end": 146.93
+          "start": 145.6,
+          "end": 145.86
         },
         {
           "w": "in",
-          "start": 146.93,
-          "end": 147.13
+          "start": 145.86,
+          "end": 146.04
         },
         {
           "w": "the",
-          "start": 147.13,
-          "end": 147.17
+          "start": 146.04,
+          "end": 146.12
         },
         {
           "w": "cup.",
-          "start": 147.2,
-          "end": 147.42
+          "start": 146.12,
+          "end": 146.28
         },
         {
           "w": "A",
-          "start": 147.27,
-          "end": 147.67
+          "start": 147.28,
+          "end": 147.8
         },
         {
           "w": "drawer",
-          "start": 147.67,
-          "end": 149.13
+          "start": 147.8,
+          "end": 148.06
         },
         {
           "w": "pulls",
-          "start": 149.13,
-          "end": 149.41
+          "start": 148.06,
+          "end": 148.36
         },
         {
           "w": "one",
-          "start": 149.41,
-          "end": 149.79
+          "start": 148.36,
+          "end": 148.7
         },
         {
           "w": "out.",
-          "start": 149.79,
-          "end": 150.11
+          "start": 148.7,
+          "end": 149.02
         },
         {
           "w": "And",
-          "start": 151.03,
-          "end": 151.59
+          "start": 149.08,
+          "end": 150.5
         },
         {
           "w": "a",
-          "start": 151.59,
-          "end": 151.69
+          "start": 150.5,
+          "end": 150.62
         },
         {
           "w": "writer",
-          "start": 151.69,
-          "end": 151.97
+          "start": 150.62,
+          "end": 150.9
         },
         {
           "w": "writes",
-          "start": 151.97,
-          "end": 152.31
+          "start": 150.9,
+          "end": 151.24
         },
         {
           "w": "the",
-          "start": 152.31,
-          "end": 152.51
+          "start": 151.24,
+          "end": 151.44
         },
         {
           "w": "word",
-          "start": 152.51,
-          "end": 152.71
+          "start": 151.44,
+          "end": 151.62
         },
         {
           "w": "down.",
-          "start": 152.71,
-          "end": 153.01
+          "start": 151.62,
+          "end": 151.92
         },
         {
           "w": "Empty",
-          "start": 153.33,
-          "end": 153.89
+          "start": 152.3,
+          "end": 152.82
         },
         {
           "w": "the",
-          "start": 153.89,
-          "end": 154.05
+          "start": 152.82,
+          "end": 152.98
         },
         {
           "w": "cup",
-          "start": 154.05,
-          "end": 154.27
+          "start": 152.98,
+          "end": 153.18
         },
         {
           "w": "back",
-          "start": 154.27,
-          "end": 154.51
+          "start": 153.18,
+          "end": 153.42
         },
         {
           "w": "into",
-          "start": 154.51,
-          "end": 154.75
+          "start": 153.42,
+          "end": 153.68
         },
         {
           "w": "the",
-          "start": 154.75,
-          "end": 154.93
+          "start": 153.68,
+          "end": 153.82
         },
         {
           "w": "tub",
-          "start": 154.93,
-          "end": 155.19
+          "start": 153.82,
+          "end": 154.1
         },
         {
           "w": "every",
-          "start": 155.19,
-          "end": 155.51
+          "start": 154.1,
+          "end": 154.48
         },
         {
           "w": "time.",
-          "start": 155.51,
-          "end": 155.93
+          "start": 154.48,
+          "end": 154.88
         }
       ]
     },
@@ -1898,63 +1893,63 @@
       "speaker": "USHINI",
       "tc": true,
       "caption": "Reader, find the full stop. Let's see what your book says.",
-      "start": 157.04,
-      "end": 161.41,
+      "start": 156.01,
+      "end": 160.34,
       "words": [
         {
           "w": "Reader,",
-          "start": 157.19,
-          "end": 157.75
+          "start": 156.16,
+          "end": 156.68
         },
         {
           "w": "find",
-          "start": 157.75,
-          "end": 158.23
+          "start": 156.68,
+          "end": 157.16
         },
         {
           "w": "the",
-          "start": 158.23,
-          "end": 158.41
+          "start": 157.16,
+          "end": 157.34
         },
         {
           "w": "full",
-          "start": 158.41,
-          "end": 158.59
+          "start": 157.34,
+          "end": 157.52
         },
         {
           "w": "stop.",
-          "start": 158.59,
-          "end": 158.87
+          "start": 157.52,
+          "end": 157.8
         },
         {
           "w": "Let's",
-          "start": 159.75,
-          "end": 160.31
+          "start": 158.72,
+          "end": 159.24
         },
         {
           "w": "see",
-          "start": 160.31,
-          "end": 160.35
+          "start": 159.24,
+          "end": 159.28
         },
         {
           "w": "what",
-          "start": 160.35,
-          "end": 160.57
+          "start": 159.28,
+          "end": 159.5
         },
         {
           "w": "your",
-          "start": 160.57,
-          "end": 160.77
+          "start": 159.5,
+          "end": 159.7
         },
         {
           "w": "book",
-          "start": 160.77,
-          "end": 160.97
+          "start": 159.7,
+          "end": 159.88
         },
         {
           "w": "says.",
-          "start": 160.97,
-          "end": 161.21
+          "start": 159.88,
+          "end": 160.14
         }
       ]
     }

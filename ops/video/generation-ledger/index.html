@@ -15,9 +15,9 @@
   <body>
     <!-- A worked sentence, a four-way choice, then the classroom activity. -->
     <div id="stage" class="stage" data-tail="7" data-aspect="landscape" data-composition-id="generation-ledger"
-         data-start="0" data-duration="170.43" data-width="1920" data-height="1080" data-fps="50">
-      <div id="scene" class="clip layer scene" data-start="0" data-duration="170.43" data-track-index="0"></div>
-      <audio id="voice" class="clip" src="assets/voice.wav" data-start="0" data-duration="163.43" data-track-index="1"></audio>
+         data-start="0" data-duration="169.35" data-width="1920" data-height="1080" data-fps="50">
+      <div id="scene" class="clip layer scene" data-start="0" data-duration="169.35" data-track-index="0"></div>
+      <audio id="voice" class="clip" src="assets/voice.wav" data-start="0" data-duration="162.35" data-track-index="1"></audio>
     </div>
     <script type="module">
       import { WALK, wordTimes, paperLine, splice, walkStyle } from "./parts/generation-walk.js";
@@ -69,6 +69,8 @@
           focus[word] = r;
         }
         const colOf = (word, next) => where(word).entry.followers.findIndex((f) => f?.text.toLowerCase() === next);
+        // a row's marks, one counter each
+        const marks = (word) => where(word).entry.followers.reduce((s, f) => s + (f?.count ?? 0), 0);
         // where a row's k-th mark in box c sits on the desk (the row in its slot)
         const markAt = (row, c, k, at = { x: FX, y: FY }) => {
           const b = row.cells[c].strokes[k].getBBox();
@@ -192,7 +194,7 @@
         K.set(rc, { x: -100 });
         K.raise(tl, rc, w(2, "red", 2) - 0.2);
         tl.to(rc, { opacity: 1, x: 78 - CR - 4 }, w(2, "red", 2) - 0.2, { dur: 0.45, ease: "out-cubic" });
-        lightFor(fThe.cells[0].lit, w(2, "magpie"), 1.4);
+        lightFor(fThe.cells[0].lit, w(2, "fence"), 1.4);
         tl.fromTo(fIt.el, { x: FX, y: IT_Y + 40, opacity: 0 }, { y: IT_Y, opacity: 1 }, w(2, "another"), { dur: 0.45, ease: "out-cubic" });
         K.raise(tl, rc, w(2, "red", 3) - 0.2);
         tl.to(rc, { y: IT_Y + 60 - CR - 4 }, w(2, "red", 3) - 0.2, { dur: 0.55, ease: "in-out-cubic" });
@@ -219,15 +221,15 @@
         K.appear(tl, [cup.el, tubL], w(3, "cup") - 0.2, { y: 20, stagger: 0.1 });
         pulse(fDot.cells[0].strokes[0], w(3, "every"), 1.5);
         fill(fDot, [
-          { c: 0, t: w(3, "seven"), dur: 0.9 },
-          { c: 1, t: w(3, "four"), dur: 0.45 },
-          { c: 2, t: w(3, "three"), dur: 0.3 },
-          { c: 3, t: w(3, "three", 2), dur: 0.3 },
-        ], 17);
+          { c: 0, t: w(3, "six"), dur: 0.9 },
+          { c: 1, t: w(3, "three"), dur: 0.45 },
+          { c: 2, t: w(3, "three", 2), dur: 0.3 },
+          { c: 3, t: w(3, "three", 3), dur: 0.3 },
+        ], marks("."));
 
         // ============================================================ line 4
         // draw one: red, "it"; write it; the cup goes back; the row for "it"
-        pulse(cup.el, w(4, "Seventeen"), 1.04);
+        pulse(cup.el, w(4, "Fifteen"), 1.04);
         draw(fDot, 0, w(4, "Red") - 0.3);
         K.appear(tl, paper.el, w(4, "Red") + 0.2, { y: 20 });
         K.write(tl, paper.words[0], w(4, "Write"));
@@ -237,14 +239,14 @@
         enterRow(fIt, tToIt + 0.2);
 
         // ============================================================ line 5
-        // ten counters for the row for "it"; red again: "sits"
+        // seven counters for the row for "it"; blue this time: "sits"
         fill(fIt, [
-          { c: 0, t: w(5, "three"), dur: 0.25 },
-          { c: 1, t: w(5, "three", 2), dur: 0.25 },
-          { c: 2, t: w(5, "three", 3), dur: 0.25 },
-          { c: 3, t: w(5, "one"), dur: 0 },
-        ], 10);
-        draw(fIt, colOf("it", "sits"), w(5, "Red") - 0.1);
+          { c: 0, t: w(5, "one"), dur: 0 },
+          { c: 1, t: w(5, "four"), dur: 0.35 },
+          { c: 2, t: w(5, "two"), dur: 0.2 },
+        ], marks("it"));
+        // "Blue this time": the second "blue" in the line
+        draw(fIt, colOf("it", "sits"), w(5, "blue", 2) - 0.1);
         K.write(tl, paper.words[1], w(5, "sits"));
 
         // ============================================================ line 6
@@ -263,8 +265,8 @@
         tl.to(cup.el, { opacity: 0.3 }, w(6, "no"), { dur: 0.3 });
 
         // ============================================================ line 7
-        // all four colours for "the": yellow, "dog"; two and two for "dog":
-        // red, full stop
+        // all four colours for "the": yellow, "dog"; three red and one blue
+        // for "dog": red, full stop
         const fTheW = focus.the;
         const t7 = T.start(7) - 0.1;
         exitRow(focus.on, t7);
@@ -272,7 +274,7 @@
         enterRow(fTheW, t7 + 0.15);
         tl.to(cup.el, { opacity: 1 }, t7 + 0.3, { dur: 0.3 });
         const tFill = w(7, "fills");
-        fill(fTheW, [0, 1, 2, 3].map((c) => ({ c, t: tFill + c * 0.5, dur: 0.4 })), 19);
+        fill(fTheW, [0, 1, 2, 3].map((c) => ({ c, t: tFill + c * 0.5, dur: 0.4 })), marks("the"));
         draw(fTheW, colOf("the", "dog"), w(7, "Yellow") - 0.2);
         K.write(tl, paper.words[4], w(7, "dog"));
         const tDog = w(7, "after") - 0.3;
@@ -280,9 +282,9 @@
         exitRow(fTheW, tDog);
         enterRow(focus.dog, tDog + 0.15);
         fill(focus.dog, [
-          { c: 0, t: w(7, "red"), dur: 0.2 },
-          { c: 1, t: w(7, "blue"), dur: 0.2 },
-        ], 4);
+          { c: 0, t: w(7, "three"), dur: 0.5 },
+          { c: 1, t: w(7, "one"), dur: 0 },
+        ], marks("dog"));
         draw(focus.dog, colOf("dog", "."), w(7, "red", 2) - 0.2);
         K.write(tl, paper.words[5], w(7, "full", 2));
 
@@ -307,10 +309,10 @@
         K.set(fork, { opacity: 0 });
         tl.to(fork, { opacity: 1 }, forkStart, { dur: 0.3 });
         const forkPaths = {};
-        const counts = [5, 6, 4, 4];
-        ["magpie", "fence", "postie", "dog"].forEach((word, i) => {
+        // the branches in the row's order; a branch's width is its counters
+        where("the").entry.followers.forEach(({ text: word, count }, i) => {
           const y = 170 + i * 170;
-          const path = K.svg("path", { d: `M 550 425 C 950 425, 950 ${y}, 1310 ${y}`, fill: "none", stroke: "var(--text)", "stroke-width": counts[i] * 3 }, forkSvg);
+          const path = K.svg("path", { d: `M 550 425 C 950 425, 950 ${y}, 1310 ${y}`, fill: "none", stroke: "var(--text)", "stroke-width": count * 3 }, forkSvg);
           const label = K.svg("text", { x: 1340, y: y + 20, fill: "var(--text)", "font-size": 58, "font-family": "var(--font-tok)" }, forkSvg);
           label.textContent = word;
           K.set([path, label], { opacity: 0 });
@@ -402,8 +404,8 @@
 
         // ---- glints: the cup's rim and the tub as they arrive (line 3), and
         // again on the held desk at the close
-        K.glint(tl, cup.rim, { from: w(3, "cup") + 0.3, to: w(3, "seven") });
-        K.glint(tl, tubLine, { kind: "gap", phase: 0.8, from: w(3, "cup") + 0.3, to: w(3, "seven") });
+        K.glint(tl, cup.rim, { from: w(3, "cup") + 0.3, to: w(3, "six") });
+        K.glint(tl, tubLine, { kind: "gap", phase: 0.8, from: w(3, "cup") + 0.3, to: w(3, "six") });
         K.glint(tl, cup.rim, { from: t12 + 0.9, to: w(12, "reader") - 0.3, lap: 2.4 });
         K.glint(tl, tubLine, { kind: "gap", from: w(13, "stop") + 0.4, to: T.duration, lap: 2.4 });
       };
