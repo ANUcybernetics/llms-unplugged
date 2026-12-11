@@ -1,14 +1,12 @@
-#!/usr/bin/env npx tsx
+#!/usr/bin/env node
 import { exec } from "node:child_process";
 import { readdir, stat, unlink } from "node:fs/promises";
-import { basename, dirname, extname, join } from "node:path";
-import { fileURLToPath } from "node:url";
+import { basename, extname, join } from "node:path";
 import { promisify } from "node:util";
 
 const execAsync = promisify(exec);
 
-const __dirname = dirname(fileURLToPath(import.meta.url));
-const IMAGES_DIR = join(__dirname, "..", "src/assets/images");
+const IMAGES_DIR = join(import.meta.dirname, "..", "src/assets/images");
 const AVIF_QUALITY = 60;
 
 async function convertToAvif(inputPath: string): Promise<boolean> {

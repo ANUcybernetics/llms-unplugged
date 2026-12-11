@@ -1,10 +1,8 @@
 import { copyFileSync, existsSync, mkdirSync } from "node:fs";
-import { dirname, resolve } from "node:path";
-import { fileURLToPath } from "node:url";
+import { resolve } from "node:path";
 
-const __dirname = dirname(fileURLToPath(import.meta.url));
-const cliDir = resolve(__dirname, "../../cli");
-const destDir = resolve(__dirname, "../src/templates");
+const cliDir = resolve(import.meta.dirname, "../../cli");
+const destDir = resolve(import.meta.dirname, "../src/templates");
 
 // The .typ templates plus every file they reference by relative path, so the
 // browser compiler resolves the same files the CLI does. book.typ imports

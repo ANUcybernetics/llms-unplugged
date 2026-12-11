@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { execSync } from "node:child_process";
+import { execFileSync } from "node:child_process";
 import { mkdtempSync, readFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -9,7 +9,7 @@ describe("generate-logo-svgs", () => {
   // Generate into a temp dir so the test never overwrites the checked-in
   // files in public/.
   const outDir = mkdtempSync(join(tmpdir(), "logo-svgs-"));
-  execSync("pnpm tsx scripts/generate-logo-svgs.ts", {
+  execFileSync(process.execPath, ["scripts/generate-logo-svgs.ts"], {
     cwd: import.meta.dirname + "/..",
     env: { ...process.env, LOGO_OUT_DIR: outDir },
   });

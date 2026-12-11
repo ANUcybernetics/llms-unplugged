@@ -1,4 +1,4 @@
-#!/usr/bin/env npx tsx
+#!/usr/bin/env node
 // Generate a single hero-style image using nano_banana and reference images.
 //
 // `nano_banana` is an external CLI, not part of this repo --- it must already
@@ -6,24 +6,22 @@
 // this script fails at the exec call below.
 //
 // Examples:
-//   npx tsx scripts/generate-image.ts "dice-based text generation in a classroom" src/assets/images/hero-intro.avif
-//   npx tsx scripts/generate-image.ts cutouts-training src/assets/images/hero-cutouts-training
+//   node scripts/generate-image.ts "dice-based text generation in a classroom" src/assets/images/hero-intro.avif
+//   node scripts/generate-image.ts cutouts-training src/assets/images/hero-cutouts-training
 //   npm run generate:image -- "grid of tokens with dice and cutouts" src/assets/images/hero-grid-training.jpg
 import { exec } from "node:child_process";
 import { access, mkdir, unlink } from "node:fs/promises";
 import { basename, dirname, extname, join } from "node:path";
-import { fileURLToPath } from "node:url";
 import { promisify } from "node:util";
 
 const execAsync = promisify(exec);
 
-const __dirname = dirname(fileURLToPath(import.meta.url));
 const EXAMPLE_IMAGES = [
-  join(__dirname, "assets", "references", "reference-intro.jpg"),
-  join(__dirname, "assets", "references", "reference-sampling.jpg"),
-  join(__dirname, "assets", "references", "reference-pretrained-generation.jpg"),
-  join(__dirname, "assets", "references", "reference-cutouts-training.jpg"),
-  join(__dirname, "assets", "references", "reference-grid-trigram.jpg"),
+  join(import.meta.dirname, "assets", "references", "reference-intro.jpg"),
+  join(import.meta.dirname, "assets", "references", "reference-sampling.jpg"),
+  join(import.meta.dirname, "assets", "references", "reference-pretrained-generation.jpg"),
+  join(import.meta.dirname, "assets", "references", "reference-cutouts-training.jpg"),
+  join(import.meta.dirname, "assets", "references", "reference-grid-trigram.jpg"),
 ];
 
 const BASE_PROMPT = `Task: create an illustrative image---with NO TEXT---for a teaching resource called LLMs Unplugged. Use these images for color & line style reference only. Do not include any pictures of computers.`;

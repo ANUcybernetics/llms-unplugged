@@ -1,10 +1,8 @@
-#!/usr/bin/env npx tsx
+#!/usr/bin/env node
 import { existsSync, writeFileSync } from "node:fs";
-import { dirname, join } from "node:path";
-import { fileURLToPath } from "node:url";
+import { join } from "node:path";
 
-const __dirname = dirname(fileURLToPath(import.meta.url));
-const newsDir = join(__dirname, "../src/content/news");
+const newsDir = join(import.meta.dirname, "../src/content/news");
 
 function slugify(text: string): string {
   return text
