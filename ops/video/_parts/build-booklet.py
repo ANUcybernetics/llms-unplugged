@@ -31,6 +31,7 @@ import html
 import json
 import re
 import subprocess
+from collections.abc import Sequence
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[3]
@@ -48,7 +49,7 @@ PAGE_DPI = 300
 PATCH_DPI = 1000
 
 
-def run(cmd: list[str | Path]) -> str:
+def run(cmd: Sequence[object]) -> str:
     """stdout of a command; poppler's stderr noise on Typst PDFs is dropped."""
     return subprocess.run(
         [str(c) for c in cmd],
@@ -119,9 +120,10 @@ def first_use_order(txt: Path, vocab: list[str]) -> list[str]:
 
 def words_bbox(pdf: Path, page: int) -> tuple[float, float, list]:
     src = run(["pdftotext", "-f", page, "-l", page, "-bbox", pdf, "-"])
-    w, h = map(
-        float, re.search(r'<page width="([\d.]+)" height="([\d.]+)"', src).groups()
-    )
+    size = re.search(r'<page width="([\d.]+)" height="([\d.]+)"', src)
+    if not size:
+        raise RuntimeError(f"pdftotext: no page size for page {page} of {pdf}")
+    w, h = map(float, size.groups())
     words = [
         [html.unescape(t), *(round(float(v), 2) for v in (x0, y0, x1, y1))]
         for x0, y0, x1, y1, t in re.findall(
@@ -222,7 +224,10 @@ def paterson() -> dict:
 
     # which page each walk entry is printed on: its headword followed by its
     # dice diamonds (or, for a single-follower entry like float, by that follower)
-    n_pages = int(re.search(r"Pages:\s+(\d+)", run(["pdfinfo", pdf]))[1])
+    pages_line = re.search(r"Pages:\s+(\d+)", run(["pdfinfo", pdf]))
+    if not pages_line:
+        raise RuntimeError(f"pdfinfo: no page count for {pdf}")
+    n_pages = int(pages_line[1])
     page_of: dict[str, int] = {}
     boxes: dict[int, tuple] = {}
     for p in range(1, n_pages + 1):
@@ -242,7 +247,10 @@ def paterson() -> dict:
         for word, wp in page_of.items():
             if wp != p:
                 continue
-            box = entry_box(entry_words(ws, word))
+            entry = entry_words(ws, word)
+            if entry is None:
+                raise RuntimeError(f"no printed entry for {word!r} on page {p}")
+            box = entry_box(entry)
             cx, cy = box[0] + box[2] / 2, box[1] + box[3] / 2
             x0, y0 = max(0, cx - 150), max(0, cy - 75)
             region = [

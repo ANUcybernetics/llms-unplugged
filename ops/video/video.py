@@ -237,6 +237,8 @@ def upload(slug: str) -> None:
     spec = importlib.util.spec_from_file_location(
         "bucket_sync", ROOT / "ops" / "bucket-sync.py"
     )
+    if spec is None or spec.loader is None:
+        raise RuntimeError("cannot load ops/bucket-sync.py")
     bucket_sync = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(bucket_sync)
     s3, bucket = bucket_sync.client(), bucket_sync.bucket_name()

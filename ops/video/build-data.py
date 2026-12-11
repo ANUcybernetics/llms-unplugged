@@ -343,6 +343,8 @@ def read_brand() -> dict:
     if not m:
         raise RuntimeError(f"brand: no wordmark group in {LOCKUP.relative_to(ROOT)}")
     view = re.search(r'viewBox="0 0 ([\d.]+) ([\d.]+)"', svg)
+    if not view:
+        raise RuntimeError(f"brand: no viewBox in {LOCKUP.relative_to(ROOT)}")
     return {
         "wordmark": {"transform": m.group(1), "d": m.group(2)},
         "lockupW": float(view.group(1)),

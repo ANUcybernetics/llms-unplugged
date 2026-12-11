@@ -147,8 +147,8 @@ def align_words(
         lo, hi = matched_idx[gi], matched_idx[gi + 1]
         if hi - lo <= 1:
             continue
-        lo_start, lo_end = resolved[lo]
-        hi_start, hi_end = resolved[hi]
+        lo_start, lo_end = matched[lo]
+        hi_start, hi_end = matched[hi]
         span = hi - lo
         for k in range(1, span):
             frac = k / span
@@ -158,7 +158,7 @@ def align_words(
             )
 
     first = matched_idx[0]
-    base_start, base_end = resolved[first]
+    base_start, base_end = matched[first]
     for i in range(first - 1, -1, -1):
         steps = first - i
         resolved[i] = (
@@ -167,7 +167,7 @@ def align_words(
         )
 
     last = matched_idx[-1]
-    base_start, base_end = resolved[last]
+    base_start, base_end = matched[last]
     for i in range(last + 1, n):
         steps = i - last
         resolved[i] = (
@@ -176,7 +176,12 @@ def align_words(
         )
 
     match_ratio = len(matched) / len(script_norm) if script_norm else 0.0
-    return spread_collapsed(script_words, resolved), match_ratio
+    complete: list[tuple[float, float]] = []
+    for t in resolved:
+        if t is None:
+            raise RuntimeError("alignment: a script word was left without a time")
+        complete.append(t)
+    return spread_collapsed(script_words, complete), match_ratio
 
 
 def spread_collapsed(
@@ -255,12 +260,14 @@ def line_boundaries(
     lines: list[dict], word_line_of: list[int], resolved: list[tuple[float, float]]
 ) -> tuple[list[float], list[float]]:
     n = len(lines)
-    first_idx = [None] * n
-    last_idx = [None] * n
+    first_idx: dict[int, int] = {}
+    last_idx: dict[int, int] = {}
     for word_idx, li in enumerate(word_line_of):
-        if first_idx[li] is None:
-            first_idx[li] = word_idx
+        first_idx.setdefault(li, word_idx)
         last_idx[li] = word_idx
+    empty = [i for i in range(n) if i not in first_idx]
+    if empty:
+        raise RuntimeError(f"alignment: script lines with no words: {empty}")
 
     raw_starts = [resolved[first_idx[i]][0] - START_PAD for i in range(n)]
     raw_ends = [resolved[last_idx[i]][1] + END_PAD for i in range(n)]

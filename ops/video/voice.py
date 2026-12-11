@@ -355,7 +355,10 @@ def reading() -> None:
     videos = []
     for slug in SLUGS:
         md = script_path(slug).read_text()
-        title = re.search(r"^# (.+)$", md, re.MULTILINE).group(1)
+        heading = re.search(r"^# (.+)$", md, re.MULTILINE)
+        if not heading:
+            raise RuntimeError(f"{slug}: script has no '# title' heading")
+        title = heading.group(1)
         lines = []
         for line in parse_script(md, slug):
             # the TTS parts, which read as the caption does: the spoken lines

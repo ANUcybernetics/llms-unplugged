@@ -59,6 +59,8 @@ SPLIT = [["the"], ["mag", "pie"], ["swo", "oped"], ["unexpectedly"]]
 def frankenstein_tokenise():
     """build-frankenstein.py's port of the CLI tokeniser (cli/src/text.rs)."""
     spec = importlib.util.spec_from_file_location("bf", HERE / "build-frankenstein.py")
+    if spec is None or spec.loader is None:
+        raise RuntimeError("cannot load build-frankenstein.py")
     bf = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(bf)
     return bf
@@ -91,6 +93,7 @@ def longest_copied(sample: list[str], book: list[str]) -> int:
 
 def samples(book: list[str]) -> list[dict]:
     out = []
+    runs: list[int] = []
     for n, seed in RUNS:
         args = ["sample", "-i", BOOK.relative_to(ROOT), "-n", str(n), "-p", PROMPT]
         args += ["-t", str(TOKENS), "--seed", str(seed)]
@@ -98,6 +101,8 @@ def samples(book: list[str]) -> list[dict]:
         prompt, text = toks[: len(PROMPT.split())], toks[len(PROMPT.split()) :]
         if " ".join(prompt).lower() != PROMPT.lower() or len(text) != TOKENS:
             raise SystemExit(f"unexpected sample output for n={n}: {toks}")
+        run = longest_copied(text, book)
+        runs.append(run)
         out.append(
             {
                 "n": n,
@@ -107,10 +112,9 @@ def samples(book: list[str]) -> list[dict]:
                 + " ".join(f'"{a}"' if " " in str(a) else str(a) for a in args),
                 "prompt": prompt,
                 "text": text,
-                "run": longest_copied(text, book),
+                "run": run,
             }
         )
-    runs = [s["run"] for s in out]
     if runs[-1] != TOKENS:
         raise SystemExit(f"the five-word sample doesn't copy the book whole: {out[-1]}")
     if not runs[0] < runs[1] < runs[2]:
