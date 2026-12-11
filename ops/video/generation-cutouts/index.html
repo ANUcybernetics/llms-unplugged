@@ -282,7 +282,7 @@
         });
         tl.to(els(all), { opacity: 1 }, t10 + 0.35, { dur: 0.3 });
         all.forEach((o) => tl.to(o.el, END[o.k], w(10, "Spread") + K.jitter(o.k * 3 + 17) * 0.4, { dur: 0.8, ease: "out-cubic" }));
-        const endPaper = paperLine(scene, ["the", "postie", "runs"], { x: 610, y: 752, w: 700, h: 108, size: 56 });
+        const endPaper = paperLine(scene, ["the", "postie", "and"], { x: 610, y: 752, w: 700, h: 108, size: 56 });
         K.set(endPaper.el, { opacity: 0 });
         K.appear(tl, endPaper.el, w(10, "Write") - 0.2, { y: 20 });
         K.write(tl, endPaper.words[0], w(10, "starting"));
@@ -313,7 +313,7 @@
 
         // ============================================================ line 11
         // (TC) start chaining: one lifts, its next word is written
-        const e2 = of("postie", "runs")[0];
+        const e2 = of("postie", "and")[0];
         light(ePosties.filter((o) => o !== e2), w(11, "Start"), false);
         fly(e2, at(e2, ELIFT.cx, ELIFT.cy, ELIFT.scale), w(11, "Start") - 0.1, { dur: 0.5, ease: "out-cubic" });
         K.write(tl, endPaper.words[2], w(11, "chaining"));
