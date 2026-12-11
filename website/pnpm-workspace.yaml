@@ -13,3 +13,8 @@ overrides:
   # (via @e18e/eslint-plugin, eslint-plugin-perfectionist) pin minimatch ^10;
   # GHSA-g3hv-75wg-m249 is patched in >=11.0.1. Drop once they allow >=11.0.1.
   minimatch: ^11.0.1
+
+# astro-theme-university declares astromotion (a git dependency of this site)
+# as a peer; pnpm 12 reports the peer, resolved to the site's own pin, as an
+# exotic subdependency. The family pins are the only exotic sources.
+blockExoticSubdeps: false
