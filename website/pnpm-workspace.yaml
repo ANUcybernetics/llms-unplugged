@@ -9,6 +9,10 @@ minimumReleaseAgeExclude:
   - "@astrojs/*"
 
 overrides:
+  # svgo 4.1 (via astro) pins css-what ^7 directly and through css-select 6
+  # (GHSA-2xp8-p559-r942, GHSA-9j36-46c5-8qff, GHSA-4x64-245j-54h4, fixed in
+  # 8.1.0). 8.x is 7.x made ESM-only. Drop once svgo allows >=8.1.0.
+  css-what: ^8.1.0
   # eslint, @eslint/config-array and @typescript-eslint/typescript-estree
   # (via @e18e/eslint-plugin, eslint-plugin-perfectionist) pin minimatch ^10;
   # GHSA-g3hv-75wg-m249 is patched in >=11.0.1. Drop once they allow >=11.0.1.
