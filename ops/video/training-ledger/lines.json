@@ -10,10 +10,10 @@
     "i": 1,
     "speaker": "BEN",
     "tc": false,
-    "caption": "Treat capitals and lowercase as the same word, even on printed sheets. \"The\" and \"the\" go in the same row. Full stops and exclamation marks count as words too.",
-    "tts": "Treat capitals and lowercase as the same word, even on printed sheets. \"The\" and \"the\" go in the same row. Full stops and exclamation marks count as words too.",
+    "caption": "Treat capitals and lowercase as the same word. This book never writes a word both ways, but most books do: \"The\" and \"the\" go in the same row. Full stops and exclamation marks count as words too.",
+    "tts": "Treat capitals and lowercase as the same word. This book never writes a word both ways, but most books do: \"The\" and \"the\" go in the same row. Full stops and exclamation marks count as words too.",
     "parts": [
-      "Treat capitals and lowercase as the same word, even on printed sheets. \"The\" and \"the\" go in the same row.",
+      "Treat capitals and lowercase as the same word. This book never writes a word both ways, but most books do: \"The\" and \"the\" go in the same row.",
       "Full stops and exclamation marks count as words too."
     ],
     "beats": [
@@ -42,11 +42,11 @@
     "i": 3,
     "speaker": "BEN",
     "tc": false,
-    "caption": "When a different word follows \"the\", it takes the next empty box. And when a pair comes round again, it gets another mark. By the end, \"the fence\" has six marks, and \"the magpie\" five.",
-    "tts": "When a different word follows \"the\", it takes the next empty box. And when a pair comes round again, it gets another mark. By the end, \"the fence\" has six marks, and \"the magpie\" five.",
+    "caption": "When a different word follows \"the\", it takes the next empty box. And when a pair comes round again, it gets another mark. By the end, \"the magpie\" has six marks, and \"the fence\" four.",
+    "tts": "When a different word follows \"the\", it takes the next empty box. And when a pair comes round again, it gets another mark. By the end, \"the magpie\" has six marks, and \"the fence\" four.",
     "parts": [
       "When a different word follows \"the\", it takes the next empty box.",
-      "And when a pair comes round again, it gets another mark. By the end, \"the fence\" has six marks, and \"the magpie\" five."
+      "And when a pair comes round again, it gets another mark. By the end, \"the magpie\" has six marks, and \"the fence\" four."
     ],
     "beats": [
       0.8
@@ -77,8 +77,8 @@
     "i": 6,
     "speaker": "USHINI",
     "tc": false,
-    "caption": "And a row of marks is just a row of numbers. The row for \"the\" says five, six, four, four.",
-    "tts": "And a row of marks is just a row of numbers. The row for \"the\" says five, six, four, four."
+    "caption": "And a row of marks is just a row of numbers. The row for \"the\" says four, four, six, four.",
+    "tts": "And a row of marks is just a row of numbers. The row for \"the\" says four, four, six, four."
   },
   {
     "i": 7,

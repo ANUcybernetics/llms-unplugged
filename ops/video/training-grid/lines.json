@@ -10,10 +10,10 @@
     "i": 1,
     "speaker": "BEN",
     "tc": false,
-    "caption": "Treat capitals and lowercase as the same word, even on printed sheets. \"The\" and \"the\" go in the same row. Full stops and exclamation marks count as words too.",
-    "tts": "Treat capitals and lowercase as the same word, even on printed sheets. \"The\" and \"the\" go in the same row. Full stops and exclamation marks count as words too.",
+    "caption": "Treat capitals and lowercase as the same word, even on printed sheets. \"It\" and \"it\" go in the same row. Full stops and exclamation marks count as words too.",
+    "tts": "Treat capitals and lowercase as the same word, even on printed sheets. \"It\" and \"it\" go in the same row. Full stops and exclamation marks count as words too.",
     "parts": [
-      "Treat capitals and lowercase as the same word, even on printed sheets. \"The\" and \"the\" go in the same row.",
+      "Treat capitals and lowercase as the same word, even on printed sheets. \"It\" and \"it\" go in the same row.",
       "Full stops and exclamation marks count as words too."
     ],
     "beats": [
@@ -24,14 +24,14 @@
     "i": 2,
     "speaker": "USHINI",
     "tc": false,
-    "caption": "Now read it two words at a time. Add each new word to both edges of the grid. The first word gets a row. The second gets a column. Put a tally where they cross. Then slide along by one, and do it again.",
-    "tts": "Now read it two words at a time. Add each new word to both edges of the grid. The first word gets a row. The second gets a column. Put a tally where they cross. Then slide along by one, and do it again.",
+    "caption": "Now read the book two words at a time. Add each new word you encounter to the column and row headers of the grid. Locate the first word within the rows. Then locate the second word within the columns. Put a tally where they cross. Then slide along by one word, and do it again.",
+    "tts": "Now read the book two words at a time. Add each new word you encounter to the column and row headers of the grid. Locate the first word within the rows. Then locate the second word within the columns. Put a tally where they cross. Then slide along by one word, and do it again.",
     "parts": [
-      "Now read it two words at a time. Add each new word to both edges of the grid.",
-      "The first word gets a row.",
-      "The second gets a column.",
+      "Now read the book two words at a time. Add each new word you encounter to the column and row headers of the grid.",
+      "Locate the first word within the rows.",
+      "Then locate the second word within the columns.",
       "Put a tally where they cross.",
-      "Then slide along by one,",
+      "Then slide along by one word,",
       "and do it again."
     ],
     "beats": [
@@ -46,15 +46,15 @@
     "i": 3,
     "speaker": "BEN",
     "tc": false,
-    "caption": "Keep going, and the same pairs come round again. By the end of the book, \"the magpie\" has five tallies. \"The fence\" has six.",
-    "tts": "Keep going, and the same pairs come round again. By the end of the book, \"the magpie\" has five tallies. \"The fence\" has six."
+    "caption": "Keep going, and the same pairs come round again. By the end of the book, \"the magpie\" has six tallies. \"The fence\" has four.",
+    "tts": "Keep going, and the same pairs come round again. By the end of the book, \"the magpie\" has six tallies. \"The fence\" has four."
   },
   {
     "i": 4,
     "speaker": "USHINI",
     "tc": false,
-    "caption": "For our model, training means counting pairs. Here's the rest of the book, counted by a computer.",
-    "tts": "For our model, training means counting pairs. Here's the rest of the book, counted by a computer."
+    "caption": "The process of training our language model involves counting how frequently one word follows another in the book. Here's the rest of the book, counted by a computer.",
+    "tts": "The process of training our language model involves counting how frequently one word follows another in the book. Here's the rest of the book, counted by a computer."
   },
   {
     "i": 5,
@@ -74,8 +74,8 @@
     "i": 6,
     "speaker": "USHINI",
     "tc": false,
-    "caption": "And a tally is just a number. The row for \"the\" says five, six, four, four. Every box on the grid is a number, and most of them are zero.",
-    "tts": "And a tally is just a number. The row for \"the\" says five, six, four, four. Every box on the grid is a number, and most of them are zero."
+    "caption": "The tallies in our grid are just numbers. The row for \"the\" has boxes containing four, four, six, and four. Most of the boxes in our grid are zero.",
+    "tts": "The tallies in our grid are just numbers. The row for \"the\" has boxes containing four, four, six, and four. Most of the boxes in our grid are zero."
   },
   {
     "i": 7,
@@ -102,8 +102,8 @@
     "i": 10,
     "speaker": "USHINI",
     "tc": false,
-    "caption": "A few tips. Start on any page you like. A full stop is followed by whatever comes next, even over the page. Skip the speech marks. And a new word always gets a new row and a new column.",
-    "tts": "A few tips. Start on any page you like. A full stop is followed by whatever comes next, even over the page. Skip the speech marks. And a new word always gets a new row and a new column."
+    "caption": "A few tips. Start on any page you like. A full stop is followed by whatever comes next, even if it's over the page. Skip the speech marks. And a new word always gets a new row and a new column.",
+    "tts": "A few tips. Start on any page you like. A full stop is followed by whatever comes next, even if it's over the page. Skip the speech marks. And a new word always gets a new row and a new column."
   },
   {
     "i": 11,
