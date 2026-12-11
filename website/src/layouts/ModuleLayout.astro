@@ -55,9 +55,8 @@ const usedInHtml = new Intl.ListFormat("en-AU", { type: "conjunction" }).format(
   logo={themeLogo}
   logoDark={themeLogo}
   {...siteConfig}
+  {...(ogImage && { socialImage: ogImage, socialImageAlt: undefined })}
   meta={footerMeta(Astro.url.pathname)}
-  socialImage={ogImage ?? siteConfig.socialImage}
-  socialImageAlt={ogImage ? undefined : siteConfig.socialImageAlt}
   socialType="article"
 >
   <Fragment slot="head">

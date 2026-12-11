@@ -44,9 +44,8 @@ const fullTitle = title === "LLMs Unplugged" ? title : `${title} | LLMs Unplugge
   logoDark={themeLogo}
   mainAttrs={noindex ? {} : { "data-pagefind-body": "" }}
   {...siteConfig}
+  {...(ogImage && { socialImage: ogImage, socialImageAlt: undefined })}
   meta={footerMeta(Astro.url.pathname)}
-  socialImage={ogImage ?? siteConfig.socialImage}
-  socialImageAlt={ogImage ? undefined : siteConfig.socialImageAlt}
   socialType={ogType}
 >
   <Fragment slot="head">
