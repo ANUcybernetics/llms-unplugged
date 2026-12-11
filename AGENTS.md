@@ -33,7 +33,6 @@ guessing flags.
 cd cli && cargo build --release   # build the CLI
 cd cli && cargo test              # CLI tests
 cd handouts && make               # build handout PDFs
-make pack-<lesson-slug>           # zip a lesson's printouts and deck PDFs into out/packs/
 cd website && pnpm run dev        # website dev server
 # website tests --- build first: test/build.test.ts reads dist/
 cd website && pnpm run build && pnpm test

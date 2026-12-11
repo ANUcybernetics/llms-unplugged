@@ -91,9 +91,8 @@ Each lesson deck is published as two PDFs, `slides.pdf` and
 Tigris bucket behind `pdf.llmsunplugged.org`, as are all published PDFs (see
 `../ops/bucket-sync.py`). `LessonLayout` and the `UsingTheSlides` component link
 them, gated on the committed manifest `src/data/pdf-manifest.json`, and the
-lesson's pack zip carries copies. After editing a deck, rebuild them and the
-pack from the repo root with `make pack-<lesson-slug>` (or `make deck-pdfs-<deck>`
-for the PDFs alone); the root `Makefile`'s header has the upload commands.
+lesson's pack zip carries copies. After editing a deck, rebuild and upload them
+as the root `Makefile`'s header describes.
 
 The `/tools/` page compiles the CLI's own Typst templates in the browser
 (`src/lib/typstCompiler.ts`) against JSON the wasm bundle builds, so a printed
