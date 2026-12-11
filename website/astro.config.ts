@@ -3,7 +3,7 @@ import { defineConfig, fontProviders } from "astro/config";
 import sitemap from "@astrojs/sitemap";
 import svelte from "@astrojs/svelte";
 import universityTheme from "astro-theme-university";
-import { astromotion, deckRemarkPlugins } from "astromotion";
+import * as astromotion from "astromotion";
 import { DECK_REDIRECTS } from "./src/lib/deckRedirects";
 import plausible from "./src/plausible";
 
@@ -122,22 +122,31 @@ export default defineConfig({
   ],
   integrations: [
     svelte(),
+    astromotion.astromotion({
+      theme: "./src/decks/theme.css",
+      favicon: "/favicon.svg",
+      head: "./src/components/DeckHeadExtra.astro",
+    }),
     universityTheme({
       name: "LLMs Unplugged",
       // CITATION.cff sits at the repo root, one level above the Astro project
       citation: "../CITATION.cff",
       llmsTxt: true,
       // ANU brand palette from the branding package — loads the gold palette
-      // and the legacy --anu-* aliases that the site's own CSS (deck theme,
-      // widgets, components) references, on every page including decks.
+      // and the --anu-* aliases that the site's own CSS (deck theme, widgets,
+      // components) references, on every page including decks.
       brandCss: "astro-theme-anu/anu.css",
       // The axe/JSDOM accessibility scan adds ~8 min to a build, so keep it out
       // of the every-push deploy. It runs opt-in via CHECK_A11Y=true — in the
       // weekly a11y-audit workflow and locally via `pnpm run build:a11y`.
       checkA11y: process.env.CHECK_A11Y === "true",
+      // The site registers astromotion itself, ahead of the theme: its
+      // build:done hook copies the deck assets, which the theme's link check
+      // needs in dist. `decks` puts the decks in the llms outputs.
+      decks: { astromotion },
       // Deck plugins run through the theme's markdown processor; the plain
       // mdx() the theme auto-registers inherits them.
-      extraRemarkPlugins: deckRemarkPlugins,
+      extraRemarkPlugins: astromotion.deckRemarkPlugins,
     }),
     sitemap({
       // Decks are interactive Reveal.js presentations, not indexable pages;
@@ -148,11 +157,6 @@ export default defineConfig({
         !unlistedPaths.some((p) => page.endsWith(p)),
     }),
     plausible("llmsunplugged.org"),
-    astromotion({
-      theme: "./src/decks/theme.css",
-      favicon: "/favicon.svg",
-      head: "./src/components/DeckHeadExtra.astro",
-    }),
     {
       name: "deck-redirects",
       hooks: {

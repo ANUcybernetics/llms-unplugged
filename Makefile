@@ -38,7 +38,7 @@ OUT := out
 PACKS := $(OUT)/packs
 DECK_PDFS := $(OUT)/pdfs/decks
 
-# The deck exports share one preview-server port, so nothing here runs in
+# Each deck export builds the site into website/dist, so nothing here runs in
 # parallel.
 .NOTPARALLEL:
 
@@ -76,23 +76,19 @@ endef
 
 # A deck as two PDFs in $(DECK_PDFS)/<deck>/: slides.pdf to project, and
 # presenter-guide.pdf, each slide followed by its speaker-notes page. One run
-# emits both, sharing the site build and preview server; the captures are
-# separate, and decktape's per-slide pauses are most of the time, so this is
-# the slow part of a pack. --no-sandbox because the export drives headless
-# Chrome, which will not start as root or in a container without it.
+# emits both, sharing the site build and preview server; the two captures are
+# separate and are most of the time, so this is the slow part of a pack.
+# --no-sandbox because the export drives headless Chrome, which will not start
+# as root or in a container without it.
 #
 # A capture that never goes network-idle can print a one-page presenter guide
 # without failing, so a guide no longer than its slides fails the build here.
-#
-# DECK_PORT is the preview server's port: `make ... DECK_PORT=4331` when another
-# dev server holds 4321.
-DECK_PORT ?= 4321
 
 deck-pdfs-%:
 	@echo "slides and presenter guide: $*"
 	@mkdir -p $(DECK_PDFS)/$*
 	@cd website && ASTROMOTION_CHROME_ARGS=--no-sandbox pnpm exec astromotion-pdf $* \
-		--port=$(DECK_PORT) --slides=$(abspath $(DECK_PDFS))/$*/slides.pdf \
+		--slides=$(abspath $(DECK_PDFS))/$*/slides.pdf \
 		--notes=$(abspath $(DECK_PDFS))/$*/presenter-guide.pdf >/dev/null
 	@s=$$(qpdf --show-npages $(DECK_PDFS)/$*/slides.pdf); \
 	g=$$(qpdf --show-npages $(DECK_PDFS)/$*/presenter-guide.pdf); \
