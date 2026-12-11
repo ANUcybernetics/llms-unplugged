@@ -45,7 +45,7 @@
     "astro": "^7.4.13",
     "astro-theme-anu": "git+https://gitlab.anu.edu.au/u2548636/astro-theme-anu.git#astro-theme-anu@v0.11.0&path:/packages/astro-theme-anu",
     "astro-theme-university": "github:ANUcybernetics/astro-theme-university#v0.26.0",
-    "astromotion": "github:ANUcybernetics/astromotion#v0.40.0",
+    "astromotion": "github:ANUcybernetics/astromotion#v0.41.0",
     "lightningcss": "^1.33.0",
     "mammoth": "^1.13.0",
     "pdfjs-dist": "^6.5.438",

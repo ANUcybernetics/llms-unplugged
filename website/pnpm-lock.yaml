@@ -45,8 +45,8 @@ importers:
         specifier: github:ANUcybernetics/astro-theme-university#v0.26.0
         version: https://codeload.github.com/ANUcybernetics/astro-theme-university/tar.gz/34809804ad033dc5d83836e3ea8c9a78920d26fc(@astrojs/markdown-satteri@0.4.10)(@iconify-json/iconoir@1.2.12)(@napi-rs/canvas@1.1.1)(astro@7.4.13(@astrojs/markdown-remark@7.4.0)(@types/node@26.6.6)(yaml@2.9.1))(lightningcss@1.33.0)(pagefind@1.6.0)
       astromotion:
-        specifier: github:ANUcybernetics/astromotion#v0.40.0
-        version: https://codeload.github.com/ANUcybernetics/astromotion/tar.gz/b3ab20d6980a337dc479a90a479de7d8e5dfd837(@astrojs/mdx@8.1.6(@astrojs/markdown-remark@7.4.0)(@astrojs/markdown-satteri@0.4.10)(astro@7.4.13(@astrojs/markdown-remark@7.4.0)(@types/node@26.6.6)(yaml@2.9.1)))(astro@7.4.13(@astrojs/markdown-remark@7.4.0)(@types/node@26.6.6)(yaml@2.9.1))(puppeteer-core@25.18.1)
+        specifier: github:ANUcybernetics/astromotion#v0.41.0
+        version: https://codeload.github.com/ANUcybernetics/astromotion/tar.gz/73b8ae17b0f903ccdfd9a2ff60adba79084cb871(@astrojs/mdx@8.1.6(@astrojs/markdown-remark@7.4.0)(@astrojs/markdown-satteri@0.4.10)(astro@7.4.13(@astrojs/markdown-remark@7.4.0)(@types/node@26.6.6)(yaml@2.9.1)))(astro@7.4.13(@astrojs/markdown-remark@7.4.0)(@types/node@26.6.6)(yaml@2.9.1))(puppeteer-core@25.18.1)
       lightningcss:
         specifier: ^1.33.0
         version: 1.33.0
@@ -1704,9 +1704,9 @@ packages:
       '@astrojs/markdown-remark':
         optional: true
 
-  astromotion@https://codeload.github.com/ANUcybernetics/astromotion/tar.gz/b3ab20d6980a337dc479a90a479de7d8e5dfd837:
-    resolution: {gitHosted: true, integrity: sha512-DuH6TkRs/EX4GEDdZdyAxrrbmlU/oBj/73rOXsPjDcRzXb16zXvEUt6NDr1VxVL9z/5jZvMf1GSh7fbWONyZ3A==, tarball: https://codeload.github.com/ANUcybernetics/astromotion/tar.gz/b3ab20d6980a337dc479a90a479de7d8e5dfd837}
-    version: 0.40.0
+  astromotion@https://codeload.github.com/ANUcybernetics/astromotion/tar.gz/73b8ae17b0f903ccdfd9a2ff60adba79084cb871:
+    resolution: {gitHosted: true, integrity: sha512-S5D8lvR79NGznsHViViBe6jynXr1s4zknY/wh/kMOefqyX20L/s9LNUWpqtVeWe4PKKR7bxzrwrXyhqzwNU/FA==, tarball: https://codeload.github.com/ANUcybernetics/astromotion/tar.gz/73b8ae17b0f903ccdfd9a2ff60adba79084cb871}
+    version: 0.41.0
     engines: {node: '>=24', pnpm: '>=11'}
     hasBin: true
     peerDependencies:
@@ -2595,9 +2595,6 @@ packages:
 
   mdast-util-to-hast@13.2.2:
     resolution: {integrity: sha512-l2pnmOuqs+SGLVpTVXnRLQu5v1AzvDe181404fbXzzqObVxrAnnVxapAP27pUwzLBL/ABIkgUhGlPVU7QSvIFg==}
-
-  mdast-util-to-markdown@2.1.2:
-    resolution: {integrity: sha512-xj68wMTvGXVOKonmog6LwyJKrYXZPvlwabaryTjLh9LuvovB/KAH+kvi8Gjj+7rJjsFi23nkUxRQv1KqSroMqA==}
 
   mdast-util-to-markdown@2.2.6:
     resolution: {integrity: sha512-GDbyC4afP2aT/HEji0xCZw2EC3rx38tYMXPPM9nMPEVd9VF1876GjqxxIgne6IwrmywDRbMv4p1+uBNrmmAROA==}
@@ -5226,7 +5223,7 @@ snapshots:
       - uploadthing
       - yaml
 
-  astromotion@https://codeload.github.com/ANUcybernetics/astromotion/tar.gz/b3ab20d6980a337dc479a90a479de7d8e5dfd837(@astrojs/mdx@8.1.6(@astrojs/markdown-remark@7.4.0)(@astrojs/markdown-satteri@0.4.10)(astro@7.4.13(@astrojs/markdown-remark@7.4.0)(@types/node@26.6.6)(yaml@2.9.1)))(astro@7.4.13(@astrojs/markdown-remark@7.4.0)(@types/node@26.6.6)(yaml@2.9.1))(puppeteer-core@25.18.1):
+  astromotion@https://codeload.github.com/ANUcybernetics/astromotion/tar.gz/73b8ae17b0f903ccdfd9a2ff60adba79084cb871(@astrojs/mdx@8.1.6(@astrojs/markdown-remark@7.4.0)(@astrojs/markdown-satteri@0.4.10)(astro@7.4.13(@astrojs/markdown-remark@7.4.0)(@types/node@26.6.6)(yaml@2.9.1)))(astro@7.4.13(@astrojs/markdown-remark@7.4.0)(@types/node@26.6.6)(yaml@2.9.1))(puppeteer-core@25.18.1):
     dependencies:
       '@astrojs/mdx': 8.1.6(@astrojs/markdown-remark@7.4.0)(@astrojs/markdown-satteri@0.4.10)(astro@7.4.13(@astrojs/markdown-remark@7.4.0)(@types/node@26.6.6)(yaml@2.9.1))
       '@qrgrid/core': 0.2.4
@@ -5238,7 +5235,7 @@ snapshots:
       remark-gfm: 4.0.1
       remark-mdx: 3.1.1
       remark-parse: 11.0.0
-      remark-smartypants: 3.0.3
+      remark-smartypants: 3.1.0
       remark-stringify: 11.0.0
       reveal.js: 6.0.2
       unified: 11.0.5
@@ -6183,7 +6180,7 @@ snapshots:
       devlop: 1.1.0
       escape-string-regexp: 5.0.0
       mdast-util-from-markdown: 2.0.3
-      mdast-util-to-markdown: 2.1.2
+      mdast-util-to-markdown: 2.2.6
       micromark-extension-frontmatter: 2.0.0
     transitivePeerDependencies:
       - supports-color
@@ -6201,7 +6198,7 @@ snapshots:
       '@types/mdast': 4.0.4
       devlop: 1.1.0
       mdast-util-from-markdown: 2.0.3
-      mdast-util-to-markdown: 2.1.2
+      mdast-util-to-markdown: 2.2.6
       micromark-util-normalize-identifier: 2.0.1
     transitivePeerDependencies:
       - supports-color
@@ -6210,7 +6207,7 @@ snapshots:
     dependencies:
       '@types/mdast': 4.0.4
       mdast-util-from-markdown: 2.0.3
-      mdast-util-to-markdown: 2.1.2
+      mdast-util-to-markdown: 2.2.6
     transitivePeerDependencies:
       - supports-color
 
@@ -6220,7 +6217,7 @@ snapshots:
       devlop: 1.1.0
       markdown-table: 3.0.4
       mdast-util-from-markdown: 2.0.3
-      mdast-util-to-markdown: 2.1.2
+      mdast-util-to-markdown: 2.2.6
     transitivePeerDependencies:
       - supports-color
 
@@ -6229,7 +6226,7 @@ snapshots:
       '@types/mdast': 4.0.4
       devlop: 1.1.0
       mdast-util-from-markdown: 2.0.3
-      mdast-util-to-markdown: 2.1.2
+      mdast-util-to-markdown: 2.2.6
     transitivePeerDependencies:
       - supports-color
 
@@ -6241,7 +6238,7 @@ snapshots:
       mdast-util-gfm-strikethrough: 2.0.0
       mdast-util-gfm-table: 2.0.0
       mdast-util-gfm-task-list-item: 2.0.0
-      mdast-util-to-markdown: 2.1.2
+      mdast-util-to-markdown: 2.2.6
     transitivePeerDependencies:
       - supports-color
 
@@ -6252,7 +6249,7 @@ snapshots:
       '@types/mdast': 4.0.4
       devlop: 1.1.0
       mdast-util-from-markdown: 2.0.3
-      mdast-util-to-markdown: 2.1.2
+      mdast-util-to-markdown: 2.2.6
     transitivePeerDependencies:
       - supports-color
 
@@ -6265,7 +6262,7 @@ snapshots:
       ccount: 2.0.1
       devlop: 1.1.0
       mdast-util-from-markdown: 2.0.3
-      mdast-util-to-markdown: 2.1.2
+      mdast-util-to-markdown: 2.2.6
       parse-entities: 4.0.2
       stringify-entities: 4.0.4
       unist-util-stringify-position: 4.0.0
@@ -6279,7 +6276,7 @@ snapshots:
       mdast-util-mdx-expression: 2.0.1
       mdast-util-mdx-jsx: 3.2.0
       mdast-util-mdxjs-esm: 2.0.1
-      mdast-util-to-markdown: 2.1.2
+      mdast-util-to-markdown: 2.2.6
     transitivePeerDependencies:
       - supports-color
 
@@ -6290,7 +6287,7 @@ snapshots:
       '@types/mdast': 4.0.4
       devlop: 1.1.0
       mdast-util-from-markdown: 2.0.3
-      mdast-util-to-markdown: 2.1.2
+      mdast-util-to-markdown: 2.2.6
     transitivePeerDependencies:
       - supports-color
 
@@ -6310,18 +6307,6 @@ snapshots:
       unist-util-position: 5.0.0
       unist-util-visit: 5.2.0
       vfile: 6.0.3
-
-  mdast-util-to-markdown@2.1.2:
-    dependencies:
-      '@types/mdast': 4.0.4
-      '@types/unist': 3.0.3
-      longest-streak: 3.1.0
-      mdast-util-phrasing: 4.1.0
-      mdast-util-to-string: 4.0.0
-      micromark-util-classify-character: 2.0.1
-      micromark-util-decode-string: 2.0.1
-      unist-util-visit: 5.2.0
-      zwitch: 2.0.4
 
   mdast-util-to-markdown@2.2.6:
     dependencies:
@@ -7064,7 +7049,7 @@ snapshots:
   remark-stringify@11.0.0:
     dependencies:
       '@types/mdast': 4.0.4
-      mdast-util-to-markdown: 2.1.2
+      mdast-util-to-markdown: 2.2.6
       unified: 11.0.5
 
   request-light@0.5.8: {}
