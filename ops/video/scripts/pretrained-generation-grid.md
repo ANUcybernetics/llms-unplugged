@@ -165,5 +165,5 @@ make learned parameters available; 3. running a downloaded model also needs
 software and suitable hardware.
 
 **USHINI (TC):** Grab your booklet and start rolling. And if you'd like to make
-your own booklet from any text you like, you can find the tool's to do that at
+your own booklet from any text you like, you can find the tool to do that at
 llmsunplugged.org/tools.

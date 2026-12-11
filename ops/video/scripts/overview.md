@@ -87,7 +87,7 @@ _Reads:_ 1. the counts determine which branches are possible; 2. the draw picks
 one path through the displayed continuations.
 
 **USHINI:** Our model generates its next word based on the last word it
-produced. Claude or ChatGPT uses much more its previous text to generate its
+produced. Claude or ChatGPT uses much more of its previous text to generate its
 next word, and learns to predict by adjusting numbers during the training
 process. Choosing what word comes next is the part of text generation our models
 have in common with Claude and ChatGPT.
