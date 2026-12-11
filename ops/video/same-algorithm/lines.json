@@ -41,10 +41,10 @@
     "i": 3,
     "speaker": "BEN",
     "tc": false,
-    "caption": "And the numbers are chances. \"Fence\" has six of the nineteen, about a third. \"Dog\" has four, about a fifth.",
-    "tts": "And the numbers are chances. \"Fence\" has six of the nineteen, about a third. \"Dog\" has four, about a fifth.",
+    "caption": "And the numbers are chances. \"Magpie\" has six of the eighteen, exactly a third. \"Dog\" has four, about a fifth.",
+    "tts": "And the numbers are chances. \"Magpie\" has six of the eighteen, exactly a third. \"Dog\" has four, about a fifth.",
     "parts": [
-      "And the numbers are chances. \"Fence\" has six of the nineteen, about a third.",
+      "And the numbers are chances. \"Magpie\" has six of the eighteen, exactly a third.",
       "\"Dog\" has four, about a fifth."
     ],
     "beats": [
@@ -55,10 +55,10 @@
     "i": 4,
     "speaker": "USHINI",
     "tc": false,
-    "caption": "Watch one sentence use all three kits. Start after a full stop, with a cup: seventeen counters. Draw red: \"it\".",
-    "tts": "Watch one sentence use all three kits. Start after a full stop, with a cup: seventeen counters. Draw red: \"it\".",
+    "caption": "Watch one sentence use all three kits. Start after a full stop, with a cup: fifteen counters. Draw red: \"it\".",
+    "tts": "Watch one sentence use all three kits. Start after a full stop, with a cup: fifteen counters. Draw red: \"it\".",
     "parts": [
-      "Watch one sentence use all three kits. Start after a full stop, with a cup: seventeen counters.",
+      "Watch one sentence use all three kits. Start after a full stop, with a cup: fifteen counters.",
       "Draw red: \"it\"."
     ],
     "beats": [
@@ -69,10 +69,10 @@
     "i": 5,
     "speaker": "BEN",
     "tc": false,
-    "caption": "The row for \"it\" has ten marks, so give each mark a face of a ten-sided die. Roll a one: \"sits\". Then \"on\", and \"the\": only one way to go.",
-    "tts": "The row for \"it\" has ten marks, so give each mark a face of a ten-sided die. Roll a one: \"sits\". Then \"on\", and \"the\": only one way to go.",
+    "caption": "The row for \"it\" has seven marks, so give them the faces of a ten-sided die, rounding as we go. Roll a one: \"sits\". Then \"on\", and \"the\": only one way to go.",
+    "tts": "The row for \"it\" has seven marks, so give them the faces of a ten-sided die, rounding as we go. Roll a one: \"sits\". Then \"on\", and \"the\": only one way to go.",
     "parts": [
-      "The row for \"it\" has ten marks, so give each mark a face of a ten-sided die.",
+      "The row for \"it\" has seven marks, so give them the faces of a ten-sided die, rounding as we go.",
       "Roll a one: \"sits\".",
       "Then \"on\", and \"the\": only one way to go."
     ],
@@ -85,12 +85,12 @@
     "i": 6,
     "speaker": "USHINI",
     "tc": false,
-    "caption": "The row for \"the\", as nineteen slips. Shuffle, pull one out: \"dog\". Put it back. Now the four \"dog\" slips: two say \"runs\", two have a full stop. Shuffle and draw: full stop.",
-    "tts": "The row for \"the\", as nineteen slips. Shuffle, pull one out: \"dog\". Put it back. Now the four \"dog\" slips: two say \"runs\", two have a full stop. Shuffle and draw: full stop.",
+    "caption": "The row for \"the\", as eighteen slips. Shuffle, pull one out: \"dog\". Put it back. Now the four \"dog\" slips: three have a full stop, one says \"and\". Shuffle and draw: full stop.",
+    "tts": "The row for \"the\", as eighteen slips. Shuffle, pull one out: \"dog\". Put it back. Now the four \"dog\" slips: three have a full stop, one says \"and\". Shuffle and draw: full stop.",
     "parts": [
-      "The row for \"the\", as nineteen slips.",
+      "The row for \"the\", as eighteen slips.",
       "Shuffle, pull one out: \"dog\".",
-      "Put it back. Now the four \"dog\" slips: two say \"runs\", two have a full stop.",
+      "Put it back. Now the four \"dog\" slips: three have a full stop, one says \"and\".",
       "Shuffle and draw: full stop."
     ],
     "beats": [

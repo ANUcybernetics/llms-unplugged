@@ -449,7 +449,7 @@ const STEPS = {
 };
 
 // Straight from marks to slips, skipping the counters (the walk's "the" row
-// as nineteen slips): each mark's slip rises from it and goes to its pile.
+// as slips): each mark's slip rises from it and goes to its pile.
 export function slipsFromMarks(tl, R, t, { pace: p = 1, form = "ledger" } = {}) {
   R.marks.forEach((m, c) => tl.to(m.g, { opacity: 0 }, t + c * 0.12 * p, { dur: 0.25 * p }));
   R.slips.forEach((pile, c) =>

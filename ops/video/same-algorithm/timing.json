@@ -1,7 +1,7 @@
 {
   "slug": "same-algorithm",
   "audio": "assets/voice.wav",
-  "duration": 131.392,
+  "duration": 132.448,
   "lines": [
     {
       "i": 0,
@@ -437,9 +437,9 @@
       "i": 3,
       "speaker": "BEN",
       "tc": false,
-      "caption": "And the numbers are chances. \"Fence\" has six of the nineteen, about a third. \"Dog\" has four, about a fifth.",
+      "caption": "And the numbers are chances. \"Magpie\" has six of the eighteen, exactly a third. \"Dog\" has four, about a fifth.",
       "start": 38.97,
-      "end": 47.28,
+      "end": 47.62,
       "words": [
         {
           "w": "And",
@@ -467,79 +467,79 @@
           "end": 40.42
         },
         {
-          "w": "\"Fence\"",
-          "start": 40.94,
-          "end": 41.54
+          "w": "\"Magpie\"",
+          "start": 40.92,
+          "end": 41.52
         },
         {
           "w": "has",
-          "start": 41.54,
-          "end": 41.76
+          "start": 41.52,
+          "end": 41.9
         },
         {
           "w": "six",
-          "start": 41.76,
-          "end": 42.08
-        },
-        {
-          "w": "of",
-          "start": 42.08,
+          "start": 41.9,
           "end": 42.22
         },
         {
-          "w": "the",
+          "w": "of",
           "start": 42.22,
-          "end": 42.3
+          "end": 42.34
         },
         {
-          "w": "nineteen,",
-          "start": 42.3,
-          "end": 42.6
+          "w": "the",
+          "start": 42.34,
+          "end": 42.42
         },
         {
-          "w": "about",
-          "start": 42.9,
-          "end": 43.36
+          "w": "eighteen,",
+          "start": 42.42,
+          "end": 42.72
+        },
+        {
+          "w": "exactly",
+          "start": 43.0,
+          "end": 43.66
         },
         {
           "w": "a",
-          "start": 43.36,
-          "end": 43.54
+          "start": 43.66,
+          "end": 43.9
         },
         {
           "w": "third.",
-          "start": 43.54,
-          "end": 43.74
+          "start": 43.9,
+          "end": 44.1
         },
         {
           "w": "\"Dog\"",
-          "start": 44.88,
-          "end": 45.48
+          "start": 45.22,
+          "end": 45.82
         },
         {
           "w": "has",
-          "start": 45.48,
-          "end": 45.72
+          "start": 45.82,
+          "end": 46.06
         },
         {
           "w": "four,",
-          "start": 45.72,
-          "end": 46.1
+          "start": 46.06,
+          "end": 46.44
         },
         {
           "w": "about",
-          "start": 46.28,
-          "end": 46.72
+          "start": 46.62,
+          "end": 47.06
         },
         {
           "w": "a",
-          "start": 46.72,
-          "end": 46.88
+          "start": 47.06,
+          "end": 47.22
         },
         {
           "w": "fifth.",
-          "start": 46.88,
-          "end": 47.08
+          "start": 47.22,
+          "end": 47.42
         }
       ]
     },
@@ -547,109 +547,109 @@
       "i": 4,
       "speaker": "USHINI",
       "tc": false,
-      "caption": "Watch one sentence use all three kits. Start after a full stop, with a cup: seventeen counters. Draw red: \"it\".",
-      "start": 48.03,
-      "end": 58.54,
+      "caption": "Watch one sentence use all three kits. Start after a full stop, with a cup: fifteen counters. Draw red: \"it\".",
+      "start": 48.37,
+      "end": 58.72,
       "words": [
         {
           "w": "Watch",
-          "start": 48.18,
-          "end": 48.78
+          "start": 48.52,
+          "end": 49.12
         },
         {
           "w": "one",
-          "start": 48.78,
-          "end": 48.98
+          "start": 49.12,
+          "end": 49.32
         },
         {
           "w": "sentence",
-          "start": 48.98,
-          "end": 49.44
+          "start": 49.32,
+          "end": 49.78
         },
         {
           "w": "use",
-          "start": 49.44,
-          "end": 49.76
+          "start": 49.78,
+          "end": 50.1
         },
         {
           "w": "all",
-          "start": 49.76,
-          "end": 50.04
+          "start": 50.1,
+          "end": 50.38
         },
         {
           "w": "three",
-          "start": 50.04,
-          "end": 50.34
+          "start": 50.38,
+          "end": 50.68
         },
         {
           "w": "kits.",
-          "start": 50.34,
-          "end": 50.62
+          "start": 50.68,
+          "end": 50.98
         },
         {
           "w": "Start",
-          "start": 51.6,
-          "end": 52.2
-        },
-        {
-          "w": "after",
-          "start": 52.2,
+          "start": 51.94,
           "end": 52.54
         },
         {
-          "w": "a",
+          "w": "after",
           "start": 52.54,
-          "end": 52.7
+          "end": 52.88
+        },
+        {
+          "w": "a",
+          "start": 52.88,
+          "end": 53.02
         },
         {
           "w": "full",
-          "start": 52.7,
-          "end": 52.86
+          "start": 53.02,
+          "end": 53.18
         },
         {
           "w": "stop,",
-          "start": 52.86,
-          "end": 53.2
+          "start": 53.18,
+          "end": 53.5
         },
         {
           "w": "with",
-          "start": 53.38,
-          "end": 53.64
+          "start": 53.68,
+          "end": 53.94
         },
         {
           "w": "a",
-          "start": 53.64,
-          "end": 53.74
+          "start": 53.94,
+          "end": 54.04
         },
         {
           "w": "cup:",
-          "start": 53.74,
-          "end": 54.1
+          "start": 54.04,
+          "end": 54.4
         },
         {
-          "w": "seventeen",
-          "start": 54.18,
-          "end": 54.7
+          "w": "fifteen",
+          "start": 54.48,
+          "end": 54.94
         },
         {
           "w": "counters.",
-          "start": 54.7,
-          "end": 55.26
+          "start": 54.94,
+          "end": 55.44
         },
         {
           "w": "Draw",
-          "start": 57.1,
-          "end": 57.6
+          "start": 57.28,
+          "end": 57.76
         },
         {
           "w": "red:",
-          "start": 57.6,
-          "end": 57.94
+          "start": 57.76,
+          "end": 58.1
         },
         {
           "w": "\"it\".",
-          "start": 58.12,
-          "end": 58.34
+          "start": 58.3,
+          "end": 58.52
         }
       ]
     },
@@ -657,159 +657,174 @@
       "i": 5,
       "speaker": "BEN",
       "tc": false,
-      "caption": "The row for \"it\" has ten marks, so give each mark a face of a ten-sided die. Roll a one: \"sits\". Then \"on\", and \"the\": only one way to go.",
-      "start": 59.79,
-      "end": 71.94,
+      "caption": "The row for \"it\" has seven marks, so give them the faces of a ten-sided die, rounding as we go. Roll a one: \"sits\". Then \"on\", and \"the\": only one way to go.",
+      "start": 59.97,
+      "end": 73.14,
       "words": [
         {
           "w": "The",
-          "start": 59.94,
-          "end": 60.24
+          "start": 60.12,
+          "end": 60.42
         },
         {
           "w": "row",
-          "start": 60.24,
-          "end": 60.38
+          "start": 60.42,
+          "end": 60.54
         },
         {
           "w": "for",
-          "start": 60.38,
-          "end": 60.58
+          "start": 60.54,
+          "end": 60.74
         },
         {
           "w": "\"it\"",
-          "start": 60.58,
-          "end": 60.8
-        },
-        {
-          "w": "has",
-          "start": 60.8,
+          "start": 60.74,
           "end": 60.98
         },
         {
-          "w": "ten",
+          "w": "has",
           "start": 60.98,
-          "end": 61.28
+          "end": 61.14
+        },
+        {
+          "w": "seven",
+          "start": 61.14,
+          "end": 61.5
         },
         {
           "w": "marks,",
-          "start": 61.28,
-          "end": 61.62
+          "start": 61.5,
+          "end": 61.84
         },
         {
           "w": "so",
-          "start": 61.82,
-          "end": 62.28
+          "start": 62.0,
+          "end": 62.48
         },
         {
           "w": "give",
-          "start": 62.28,
-          "end": 62.46
+          "start": 62.48,
+          "end": 62.66
         },
         {
-          "w": "each",
-          "start": 62.46,
-          "end": 62.68
+          "w": "them",
+          "start": 62.66,
+          "end": 62.82
         },
         {
-          "w": "mark",
-          "start": 62.68,
-          "end": 62.92
+          "w": "the",
+          "start": 62.82,
+          "end": 62.94
         },
         {
-          "w": "a",
-          "start": 62.92,
-          "end": 63.06
-        },
-        {
-          "w": "face",
-          "start": 63.06,
-          "end": 63.32
+          "w": "faces",
+          "start": 62.94,
+          "end": 63.26
         },
         {
           "w": "of",
-          "start": 63.32,
-          "end": 63.52
+          "start": 63.26,
+          "end": 63.48
         },
         {
           "w": "a",
-          "start": 63.52,
-          "end": 63.6
+          "start": 63.48,
+          "end": 63.56
         },
         {
           "w": "ten-sided",
-          "start": 63.83,
-          "end": 63.98
+          "start": 63.79,
+          "end": 63.94
         },
         {
-          "w": "die.",
-          "start": 64.14,
-          "end": 64.36
+          "w": "die,",
+          "start": 64.1,
+          "end": 64.32
         },
         {
-          "w": "Roll",
-          "start": 65.58,
-          "end": 66.08
+          "w": "rounding",
+          "start": 64.48,
+          "end": 65.06
         },
         {
-          "w": "a",
-          "start": 66.08,
-          "end": 66.16
+          "w": "as",
+          "start": 65.06,
+          "end": 65.28
         },
         {
-          "w": "one:",
-          "start": 66.16,
-          "end": 66.34
-        },
-        {
-          "w": "\"sits\".",
-          "start": 66.56,
-          "end": 67.02
-        },
-        {
-          "w": "Then",
-          "start": 68.76,
-          "end": 69.26
-        },
-        {
-          "w": "\"on\",",
-          "start": 69.26,
-          "end": 69.48
-        },
-        {
-          "w": "and",
-          "start": 69.66,
-          "end": 70.14
-        },
-        {
-          "w": "\"the\":",
-          "start": 70.14,
-          "end": 70.24
-        },
-        {
-          "w": "only",
-          "start": 70.38,
-          "end": 70.9
-        },
-        {
-          "w": "one",
-          "start": 70.9,
-          "end": 71.18
-        },
-        {
-          "w": "way",
-          "start": 71.18,
-          "end": 71.42
-        },
-        {
-          "w": "to",
-          "start": 71.42,
-          "end": 71.56
+          "w": "we",
+          "start": 65.28,
+          "end": 65.36
         },
         {
           "w": "go.",
-          "start": 71.56,
-          "end": 71.74
+          "start": 65.36,
+          "end": 65.56
+        },
+        {
+          "w": "Roll",
+          "start": 66.8,
+          "end": 67.28
+        },
+        {
+          "w": "a",
+          "start": 67.28,
+          "end": 67.36
+        },
+        {
+          "w": "one:",
+          "start": 67.36,
+          "end": 67.52
+        },
+        {
+          "w": "\"sits\".",
+          "start": 67.76,
+          "end": 68.22
+        },
+        {
+          "w": "Then",
+          "start": 69.96,
+          "end": 70.44
+        },
+        {
+          "w": "\"on\",",
+          "start": 70.44,
+          "end": 70.68
+        },
+        {
+          "w": "and",
+          "start": 70.84,
+          "end": 71.34
+        },
+        {
+          "w": "\"the\":",
+          "start": 71.34,
+          "end": 71.44
+        },
+        {
+          "w": "only",
+          "start": 71.58,
+          "end": 72.1
+        },
+        {
+          "w": "one",
+          "start": 72.1,
+          "end": 72.38
+        },
+        {
+          "w": "way",
+          "start": 72.38,
+          "end": 72.62
+        },
+        {
+          "w": "to",
+          "start": 72.62,
+          "end": 72.76
+        },
+        {
+          "w": "go.",
+          "start": 72.76,
+          "end": 72.94
         }
       ]
     },
@@ -817,174 +832,174 @@
       "i": 6,
       "speaker": "USHINI",
       "tc": false,
-      "caption": "The row for \"the\", as nineteen slips. Shuffle, pull one out: \"dog\". Put it back. Now the four \"dog\" slips: two say \"runs\", two have a full stop. Shuffle and draw: full stop.",
-      "start": 72.83,
-      "end": 91.08,
+      "caption": "The row for \"the\", as eighteen slips. Shuffle, pull one out: \"dog\". Put it back. Now the four \"dog\" slips: three have a full stop, one says \"and\". Shuffle and draw: full stop.",
+      "start": 73.99,
+      "end": 92.14,
       "words": [
         {
           "w": "The",
-          "start": 72.98,
-          "end": 73.28
+          "start": 74.14,
+          "end": 74.44
         },
         {
           "w": "row",
-          "start": 73.28,
-          "end": 73.44
+          "start": 74.44,
+          "end": 74.66
         },
         {
           "w": "for",
-          "start": 73.44,
-          "end": 73.74
+          "start": 74.66,
+          "end": 74.94
         },
         {
           "w": "\"the\",",
-          "start": 73.74,
-          "end": 74.0
+          "start": 74.94,
+          "end": 75.18
         },
         {
           "w": "as",
-          "start": 74.16,
-          "end": 74.48
+          "start": 75.34,
+          "end": 75.68
         },
         {
-          "w": "nineteen",
-          "start": 74.48,
-          "end": 74.92
+          "w": "eighteen",
+          "start": 75.68,
+          "end": 76.08
         },
         {
           "w": "slips.",
-          "start": 74.92,
-          "end": 75.32
+          "start": 76.08,
+          "end": 76.38
         },
         {
           "w": "Shuffle,",
-          "start": 77.32,
-          "end": 77.82
+          "start": 78.44,
+          "end": 78.92
         },
         {
           "w": "pull",
-          "start": 77.98,
-          "end": 78.26
-        },
-        {
-          "w": "one",
-          "start": 78.26,
-          "end": 78.5
-        },
-        {
-          "w": "out:",
-          "start": 78.5,
-          "end": 78.82
-        },
-        {
-          "w": "\"dog\".",
-          "start": 79.0,
+          "start": 79.08,
           "end": 79.36
         },
         {
+          "w": "one",
+          "start": 79.36,
+          "end": 79.6
+        },
+        {
+          "w": "out:",
+          "start": 79.6,
+          "end": 79.92
+        },
+        {
+          "w": "\"dog\".",
+          "start": 80.1,
+          "end": 80.46
+        },
+        {
           "w": "Put",
-          "start": 81.02,
-          "end": 81.52
+          "start": 82.14,
+          "end": 82.62
         },
         {
           "w": "it",
-          "start": 81.52,
-          "end": 81.64
+          "start": 82.62,
+          "end": 82.76
         },
         {
           "w": "back.",
-          "start": 81.64,
-          "end": 81.84
+          "start": 82.76,
+          "end": 82.94
         },
         {
           "w": "Now",
-          "start": 82.64,
-          "end": 83.14
+          "start": 83.78,
+          "end": 84.26
         },
         {
           "w": "the",
-          "start": 83.14,
-          "end": 83.28
+          "start": 84.26,
+          "end": 84.4
         },
         {
           "w": "four",
-          "start": 83.28,
-          "end": 83.5
+          "start": 84.4,
+          "end": 84.62
         },
         {
           "w": "\"dog\"",
-          "start": 83.5,
-          "end": 83.8
+          "start": 84.62,
+          "end": 84.9
         },
         {
           "w": "slips:",
-          "start": 83.8,
-          "end": 84.18
+          "start": 84.9,
+          "end": 85.3
         },
         {
-          "w": "two",
-          "start": 84.56,
-          "end": 85.0
-        },
-        {
-          "w": "say",
-          "start": 85.0,
-          "end": 85.24
-        },
-        {
-          "w": "\"runs\",",
-          "start": 85.24,
-          "end": 85.58
-        },
-        {
-          "w": "two",
-          "start": 86.16,
-          "end": 86.32
+          "w": "three",
+          "start": 85.3,
+          "end": 85.82
         },
         {
           "w": "have",
-          "start": 86.32,
-          "end": 86.52
+          "start": 85.82,
+          "end": 86.34
         },
         {
           "w": "a",
-          "start": 86.52,
-          "end": 86.66
+          "start": 86.34,
+          "end": 86.48
         },
         {
           "w": "full",
-          "start": 86.66,
-          "end": 86.86
+          "start": 86.48,
+          "end": 86.7
         },
         {
-          "w": "stop.",
-          "start": 86.86,
-          "end": 87.12
+          "w": "stop,",
+          "start": 86.7,
+          "end": 87.02
+        },
+        {
+          "w": "one",
+          "start": 87.2,
+          "end": 87.52
+        },
+        {
+          "w": "says",
+          "start": 87.52,
+          "end": 87.84
+        },
+        {
+          "w": "\"and\".",
+          "start": 88.02,
+          "end": 88.24
         },
         {
           "w": "Shuffle",
-          "start": 88.94,
-          "end": 89.46
+          "start": 90.0,
+          "end": 90.52
         },
         {
           "w": "and",
-          "start": 89.46,
-          "end": 89.68
+          "start": 90.52,
+          "end": 90.72
         },
         {
           "w": "draw:",
-          "start": 89.68,
-          "end": 89.92
+          "start": 90.72,
+          "end": 90.98
         },
         {
           "w": "full",
-          "start": 90.16,
-          "end": 90.58
+          "start": 91.24,
+          "end": 91.66
         },
         {
           "w": "stop.",
-          "start": 90.58,
-          "end": 90.88
+          "start": 91.66,
+          "end": 91.94
         }
       ]
     },
@@ -993,153 +1008,153 @@
       "speaker": "BEN",
       "tc": false,
       "caption": "Cup, die or slips, we use the same counts to choose the next word. Ten die faces sometimes need rounding; counters and reusable slips can match the counts exactly.",
-      "start": 92.61,
-      "end": 102.44,
+      "start": 93.67,
+      "end": 103.5,
       "words": [
         {
           "w": "Cup,",
-          "start": 92.76,
-          "end": 93.06
+          "start": 93.82,
+          "end": 94.12
         },
         {
           "w": "die",
-          "start": 93.06,
-          "end": 93.3
+          "start": 94.12,
+          "end": 94.38
         },
         {
           "w": "or",
-          "start": 93.3,
-          "end": 93.56
+          "start": 94.38,
+          "end": 94.62
         },
         {
           "w": "slips,",
-          "start": 93.56,
-          "end": 93.88
+          "start": 94.62,
+          "end": 94.94
         },
         {
           "w": "we",
-          "start": 94.12,
-          "end": 94.5
+          "start": 95.14,
+          "end": 95.58
         },
         {
           "w": "use",
-          "start": 94.5,
-          "end": 94.7
+          "start": 95.58,
+          "end": 95.76
         },
         {
           "w": "the",
-          "start": 94.7,
-          "end": 94.86
+          "start": 95.76,
+          "end": 95.92
         },
         {
           "w": "same",
-          "start": 94.86,
-          "end": 95.08
+          "start": 95.92,
+          "end": 96.14
         },
         {
           "w": "counts",
-          "start": 95.08,
-          "end": 95.36
+          "start": 96.14,
+          "end": 96.42
         },
         {
           "w": "to",
-          "start": 95.36,
-          "end": 95.56
+          "start": 96.42,
+          "end": 96.6
         },
         {
           "w": "choose",
-          "start": 95.56,
-          "end": 95.8
+          "start": 96.6,
+          "end": 96.86
         },
         {
           "w": "the",
-          "start": 95.8,
-          "end": 95.96
+          "start": 96.86,
+          "end": 97.02
         },
         {
           "w": "next",
-          "start": 95.96,
-          "end": 96.1
+          "start": 97.02,
+          "end": 97.16
         },
         {
           "w": "word.",
-          "start": 96.1,
-          "end": 96.38
+          "start": 97.16,
+          "end": 97.44
         },
         {
           "w": "Ten",
-          "start": 96.78,
-          "end": 97.18
+          "start": 97.92,
+          "end": 98.24
         },
         {
           "w": "die",
-          "start": 97.18,
-          "end": 97.4
+          "start": 98.24,
+          "end": 98.46
         },
         {
           "w": "faces",
-          "start": 97.4,
-          "end": 97.72
+          "start": 98.46,
+          "end": 98.78
         },
         {
           "w": "sometimes",
-          "start": 97.72,
-          "end": 98.22
+          "start": 98.78,
+          "end": 99.26
         },
         {
           "w": "need",
-          "start": 98.22,
-          "end": 98.62
+          "start": 99.26,
+          "end": 99.68
         },
         {
           "w": "rounding;",
-          "start": 98.62,
-          "end": 98.92
+          "start": 99.68,
+          "end": 99.98
         },
         {
           "w": "counters",
-          "start": 99.38,
-          "end": 99.9
+          "start": 100.46,
+          "end": 100.98
         },
         {
           "w": "and",
-          "start": 99.9,
-          "end": 100.1
+          "start": 100.98,
+          "end": 101.16
         },
         {
           "w": "reusable",
-          "start": 100.1,
-          "end": 100.48
+          "start": 101.16,
+          "end": 101.54
         },
         {
           "w": "slips",
-          "start": 100.48,
-          "end": 100.92
+          "start": 101.54,
+          "end": 101.98
         },
         {
           "w": "can",
-          "start": 100.92,
-          "end": 101.24
+          "start": 101.98,
+          "end": 102.28
         },
         {
           "w": "match",
-          "start": 101.24,
-          "end": 101.48
+          "start": 102.28,
+          "end": 102.54
         },
         {
           "w": "the",
-          "start": 101.48,
-          "end": 101.68
+          "start": 102.54,
+          "end": 102.72
         },
         {
           "w": "counts",
-          "start": 101.68,
-          "end": 101.92
+          "start": 102.72,
+          "end": 102.96
         },
         {
           "w": "exactly.",
-          "start": 101.92,
-          "end": 102.24
+          "start": 102.96,
+          "end": 103.3
         }
       ]
     },
@@ -1148,268 +1163,268 @@
       "speaker": "USHINI",
       "tc": false,
       "caption": "So pick the kit that suits your room. A grid and a die for working in pairs. A ledger and a cup for a group sharing the jobs. Slips when you'd rather cut than count. Two rooms on different kits have built the same kind of model, and they can compare stories.",
-      "start": 103.55,
-      "end": 121.22,
+      "start": 104.63,
+      "end": 122.24,
       "words": [
         {
           "w": "So",
-          "start": 103.7,
-          "end": 103.94
-        },
-        {
-          "w": "pick",
-          "start": 103.94,
-          "end": 104.18
-        },
-        {
-          "w": "the",
-          "start": 104.18,
-          "end": 104.32
-        },
-        {
-          "w": "kit",
-          "start": 104.32,
-          "end": 104.58
-        },
-        {
-          "w": "that",
-          "start": 104.58,
-          "end": 104.82
-        },
-        {
-          "w": "suits",
-          "start": 104.82,
+          "start": 104.78,
           "end": 105.02
         },
         {
-          "w": "your",
+          "w": "pick",
           "start": 105.02,
-          "end": 105.34
+          "end": 105.22
+        },
+        {
+          "w": "the",
+          "start": 105.22,
+          "end": 105.38
+        },
+        {
+          "w": "kit",
+          "start": 105.38,
+          "end": 105.64
+        },
+        {
+          "w": "that",
+          "start": 105.64,
+          "end": 105.88
+        },
+        {
+          "w": "suits",
+          "start": 105.88,
+          "end": 106.06
+        },
+        {
+          "w": "your",
+          "start": 106.06,
+          "end": 106.38
         },
         {
           "w": "room.",
-          "start": 105.34,
-          "end": 105.6
+          "start": 106.38,
+          "end": 106.64
         },
         {
           "w": "A",
-          "start": 106.22,
-          "end": 106.74
+          "start": 107.3,
+          "end": 107.82
         },
         {
           "w": "grid",
-          "start": 106.74,
-          "end": 106.98
+          "start": 107.82,
+          "end": 108.02
         },
         {
           "w": "and",
-          "start": 106.98,
-          "end": 107.24
+          "start": 108.02,
+          "end": 108.3
         },
         {
           "w": "a",
-          "start": 107.24,
-          "end": 107.36
+          "start": 108.3,
+          "end": 108.42
         },
         {
           "w": "die",
-          "start": 107.36,
-          "end": 107.54
+          "start": 108.42,
+          "end": 108.6
         },
         {
           "w": "for",
-          "start": 107.54,
-          "end": 107.8
+          "start": 108.6,
+          "end": 108.86
         },
         {
           "w": "working",
-          "start": 107.8,
-          "end": 108.18
+          "start": 108.86,
+          "end": 109.24
         },
         {
           "w": "in",
-          "start": 108.18,
-          "end": 108.4
+          "start": 109.24,
+          "end": 109.44
         },
         {
           "w": "pairs.",
-          "start": 108.4,
-          "end": 108.62
+          "start": 109.44,
+          "end": 109.68
         },
         {
           "w": "A",
-          "start": 109.44,
-          "end": 109.96
+          "start": 110.48,
+          "end": 111.0
         },
         {
           "w": "ledger",
-          "start": 109.96,
-          "end": 110.32
+          "start": 111.0,
+          "end": 111.38
         },
         {
           "w": "and",
-          "start": 110.32,
-          "end": 110.54
+          "start": 111.38,
+          "end": 111.6
         },
         {
           "w": "a",
-          "start": 110.54,
-          "end": 110.64
+          "start": 111.6,
+          "end": 111.7
         },
         {
           "w": "cup",
-          "start": 110.64,
-          "end": 110.88
+          "start": 111.7,
+          "end": 111.94
         },
         {
           "w": "for",
-          "start": 110.88,
-          "end": 111.14
+          "start": 111.94,
+          "end": 112.2
         },
         {
           "w": "a",
-          "start": 111.14,
-          "end": 111.24
+          "start": 112.2,
+          "end": 112.3
         },
         {
           "w": "group",
-          "start": 111.24,
-          "end": 111.46
+          "start": 112.3,
+          "end": 112.52
         },
         {
           "w": "sharing",
-          "start": 111.46,
-          "end": 111.78
+          "start": 112.52,
+          "end": 112.84
         },
         {
           "w": "the",
-          "start": 111.78,
-          "end": 112.02
+          "start": 112.84,
+          "end": 113.08
         },
         {
           "w": "jobs.",
-          "start": 112.02,
-          "end": 112.34
+          "start": 113.08,
+          "end": 113.36
         },
         {
           "w": "Slips",
-          "start": 113.38,
-          "end": 113.9
+          "start": 114.42,
+          "end": 114.94
         },
         {
           "w": "when",
-          "start": 113.9,
-          "end": 114.04
+          "start": 114.86,
+          "end": 115.15
         },
         {
           "w": "you'd",
-          "start": 114.04,
-          "end": 114.3
+          "start": 115.3,
+          "end": 115.36
         },
         {
           "w": "rather",
-          "start": 114.3,
-          "end": 114.5
+          "start": 115.36,
+          "end": 115.56
         },
         {
           "w": "cut",
-          "start": 114.5,
-          "end": 114.86
+          "start": 115.56,
+          "end": 115.9
         },
         {
           "w": "than",
-          "start": 114.86,
-          "end": 115.1
+          "start": 115.9,
+          "end": 116.12
         },
         {
           "w": "count.",
-          "start": 115.1,
-          "end": 115.44
+          "start": 116.12,
+          "end": 116.5
         },
         {
           "w": "Two",
-          "start": 116.26,
-          "end": 116.74
+          "start": 117.24,
+          "end": 117.72
         },
         {
           "w": "rooms",
-          "start": 116.74,
-          "end": 117.04
-        },
-        {
-          "w": "on",
-          "start": 117.04,
-          "end": 117.26
-        },
-        {
-          "w": "different",
-          "start": 117.26,
-          "end": 117.52
-        },
-        {
-          "w": "kits",
-          "start": 117.52,
-          "end": 117.84
-        },
-        {
-          "w": "have",
-          "start": 117.84,
+          "start": 117.72,
           "end": 118.1
         },
         {
-          "w": "built",
+          "w": "on",
           "start": 118.1,
-          "end": 118.4
+          "end": 118.32
+        },
+        {
+          "w": "different",
+          "start": 118.32,
+          "end": 118.58
+        },
+        {
+          "w": "kits",
+          "start": 118.58,
+          "end": 118.88
+        },
+        {
+          "w": "have",
+          "start": 118.88,
+          "end": 119.16
+        },
+        {
+          "w": "built",
+          "start": 119.16,
+          "end": 119.46
         },
         {
           "w": "the",
-          "start": 118.4,
-          "end": 118.54
+          "start": 119.46,
+          "end": 119.6
         },
         {
           "w": "same",
-          "start": 118.54,
-          "end": 118.76
+          "start": 119.6,
+          "end": 119.82
         },
         {
           "w": "kind",
-          "start": 118.76,
-          "end": 119.04
+          "start": 119.82,
+          "end": 120.06
         },
         {
           "w": "of",
-          "start": 119.04,
-          "end": 119.28
+          "start": 120.06,
+          "end": 120.34
         },
         {
           "w": "model,",
-          "start": 119.28,
-          "end": 119.54
+          "start": 120.34,
+          "end": 120.6
         },
         {
           "w": "and",
-          "start": 119.66,
-          "end": 120.1
+          "start": 120.72,
+          "end": 121.16
         },
         {
           "w": "they",
-          "start": 120.1,
-          "end": 120.22
+          "start": 121.16,
+          "end": 121.28
         },
         {
           "w": "can",
-          "start": 120.22,
-          "end": 120.38
+          "start": 121.28,
+          "end": 121.42
         },
         {
           "w": "compare",
-          "start": 120.38,
-          "end": 120.7
+          "start": 121.42,
+          "end": 121.76
         },
         {
           "w": "stories.",
-          "start": 120.7,
-          "end": 121.02
+          "start": 121.76,
+          "end": 122.04
         }
       ]
     },
@@ -1418,123 +1433,123 @@
       "speaker": "BEN",
       "tc": true,
       "caption": "Whatever holds the counts, it's the same model. Swap kits with the room next door, keep the book, and compare what you write.",
-      "start": 122.79,
-      "end": 129.98,
+      "start": 123.85,
+      "end": 131.04,
       "words": [
         {
           "w": "Whatever",
-          "start": 122.94,
-          "end": 123.42
+          "start": 124.0,
+          "end": 124.48
         },
         {
           "w": "holds",
-          "start": 123.42,
-          "end": 123.78
-        },
-        {
-          "w": "the",
-          "start": 123.78,
-          "end": 123.94
-        },
-        {
-          "w": "counts,",
-          "start": 123.94,
-          "end": 124.24
-        },
-        {
-          "w": "it's",
-          "start": 124.38,
+          "start": 124.48,
           "end": 124.84
         },
         {
           "w": "the",
           "start": 124.84,
-          "end": 124.92
+          "end": 125.0
+        },
+        {
+          "w": "counts,",
+          "start": 125.0,
+          "end": 125.3
+        },
+        {
+          "w": "it's",
+          "start": 125.44,
+          "end": 125.9
+        },
+        {
+          "w": "the",
+          "start": 125.9,
+          "end": 125.98
         },
         {
           "w": "same",
-          "start": 124.92,
-          "end": 125.2
+          "start": 125.98,
+          "end": 126.26
         },
         {
           "w": "model.",
-          "start": 125.2,
-          "end": 125.46
+          "start": 126.26,
+          "end": 126.54
         },
         {
           "w": "Swap",
-          "start": 125.94,
-          "end": 126.42
+          "start": 127.0,
+          "end": 127.48
         },
         {
           "w": "kits",
-          "start": 126.42,
-          "end": 126.6
+          "start": 127.48,
+          "end": 127.66
         },
         {
           "w": "with",
-          "start": 126.6,
-          "end": 126.8
+          "start": 127.66,
+          "end": 127.86
         },
         {
           "w": "the",
-          "start": 126.8,
-          "end": 126.86
+          "start": 127.86,
+          "end": 127.92
         },
         {
           "w": "room",
-          "start": 126.86,
-          "end": 127.06
+          "start": 127.92,
+          "end": 128.12
         },
         {
           "w": "next",
-          "start": 127.06,
-          "end": 127.28
+          "start": 128.12,
+          "end": 128.34
         },
         {
           "w": "door,",
-          "start": 127.28,
-          "end": 127.52
+          "start": 128.34,
+          "end": 128.58
         },
         {
           "w": "keep",
-          "start": 127.7,
-          "end": 128.1
+          "start": 128.76,
+          "end": 129.16
         },
         {
           "w": "the",
-          "start": 128.1,
-          "end": 128.3
+          "start": 129.16,
+          "end": 129.36
         },
         {
           "w": "book,",
-          "start": 128.3,
-          "end": 128.52
+          "start": 129.36,
+          "end": 129.58
         },
         {
           "w": "and",
-          "start": 128.64,
-          "end": 128.96
+          "start": 129.7,
+          "end": 130.02
         },
         {
           "w": "compare",
-          "start": 128.96,
-          "end": 129.28
+          "start": 130.02,
+          "end": 130.34
         },
         {
           "w": "what",
-          "start": 129.28,
-          "end": 129.52
+          "start": 130.34,
+          "end": 130.56
         },
         {
           "w": "you",
-          "start": 129.52,
-          "end": 129.62
+          "start": 130.56,
+          "end": 130.68
         },
         {
           "w": "write.",
-          "start": 129.62,
-          "end": 129.78
+          "start": 130.68,
+          "end": 130.84
         }
       ]
     }

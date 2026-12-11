@@ -10,8 +10,8 @@
     "i": 1,
     "speaker": "USHINI",
     "tc": false,
-    "caption": "Every slip is a pair of words from a book: the word in the box, and the word that came next. A pair the book says six times gets six slips.",
-    "tts": "Every slip is a pair of words from a book: the word in the box, and the word that came next. A pair the book says six times gets six slips."
+    "caption": "Every slip is a pair of words from a book: the word in the box, and the word that came next. A pair the book says four times gets four slips.",
+    "tts": "Every slip is a pair of words from a book: the word in the box, and the word that came next. A pair the book says four times gets four slips."
   },
   {
     "i": 2,
@@ -31,11 +31,11 @@
     "i": 3,
     "speaker": "USHINI",
     "tc": false,
-    "caption": "Now find every slip with \"it\" in the box. There are ten. Three say \"sits\", three \"watches\", three \"goes\", and one says \"is\". Shuffle the matching slips. Pick one without looking: \"sits\". Write it down, then put the slip back. You might need it again.",
-    "tts": "Now find every slip with \"it\" in the box. There are ten. Three say \"sits\", three \"watches\", three \"goes\", and one says \"is\". Shuffle the matching slips. Pick one without looking: \"sits\". Write it down, then put the slip back. You might need it again.",
+    "caption": "Now find every slip with \"it\" in the box. There are seven. Four say \"sits\", two \"watches\", and one says \"is\". Shuffle the matching slips. Pick one without looking: \"sits\". Write it down, then put the slip back. You might need it again.",
+    "tts": "Now find every slip with \"it\" in the box. There are seven. Four say \"sits\", two \"watches\", and one says \"is\". Shuffle the matching slips. Pick one without looking: \"sits\". Write it down, then put the slip back. You might need it again.",
     "parts": [
-      "Now find every slip with \"it\" in the box. There are ten.",
-      "Three say \"sits\", three \"watches\", three \"goes\", and one says \"is\".",
+      "Now find every slip with \"it\" in the box. There are seven.",
+      "Four say \"sits\", two \"watches\", and one says \"is\".",
       "Shuffle the matching slips. Pick one without looking: \"sits\". Write it down, then put the slip back. You might need it again."
     ],
     "beats": [
@@ -61,12 +61,12 @@
     "i": 5,
     "speaker": "USHINI",
     "tc": false,
-    "caption": "\"The\" has nineteen slips. Pick one: \"dog\". And \"dog\" has four: two full stops, two \"runs\". Pick one: full stop.",
-    "tts": "\"The\" has nineteen slips. Pick one: \"dog\". And \"dog\" has four: two full stops, two \"runs\". Pick one: full stop.",
+    "caption": "\"The\" has eighteen slips. Pick one: \"dog\". And \"dog\" has four: three full stops, one \"and\". Pick one: full stop.",
+    "tts": "\"The\" has eighteen slips. Pick one: \"dog\". And \"dog\" has four: three full stops, one \"and\". Pick one: full stop.",
     "parts": [
-      "\"The\" has nineteen slips.",
+      "\"The\" has eighteen slips.",
       "Pick one: \"dog\".",
-      "And \"dog\" has four: two full stops, two \"runs\".",
+      "And \"dog\" has four: three full stops, one \"and\".",
       "Pick one: full stop."
     ],
     "beats": [

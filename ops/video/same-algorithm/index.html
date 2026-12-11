@@ -26,12 +26,13 @@
          booklet (parts/build-same-booklet.py). Every beat lands on a word of
          the voice track. -->
     <div id="stage" class="stage" data-tail="7" data-aspect="landscape" data-composition-id="same-algorithm"
-         data-start="0" data-duration="138.40" data-width="1920" data-height="1080" data-fps="50">
-      <div id="scene" class="clip layer scene" data-start="0" data-duration="138.40" data-track-index="0"></div>
-      <audio id="voice" class="clip" src="assets/voice.wav" data-start="0" data-duration="131.40" data-track-index="1"></audio>
+         data-start="0" data-duration="139.45" data-width="1920" data-height="1080" data-fps="50">
+      <div id="scene" class="clip layer scene" data-start="0" data-duration="139.45" data-track-index="0"></div>
+      <audio id="voice" class="clip" src="assets/voice.wav" data-start="0" data-duration="132.45" data-track-index="1"></audio>
     </div>
     <script type="module">
       import { row, morph, jump, slip, slipsFromMarks } from "./parts/morph.js";
+      import { tenFaces } from "./parts/generation-walk.js";
       import * as C from "./kit/motion/canvas.js";
       import { ease } from "./kit/motion/motion.js";
 
@@ -109,6 +110,8 @@
         const grid = K.grid(qGrid, bg, { x: 150, y: 6, cell: 60, head: 130 });
         K.set(grid.el, { scale: G_SCALE });
         const gridStrokes = grid.cells.flat().flatMap((c) => c.strokes);
+        // at this size the headers are texture: long neighbours ("swoops", "magpie") touch
+        grid.colHead.forEach((h) => h.setAttribute("data-layout-allow-overlap", ""));
         const qDie = K.die(qGrid, { x: 590, y: 120, size: 150, face: 7 });
         K.set(qDie.el, { opacity: 0 });
 
@@ -120,15 +123,18 @@
           sh.rows.forEach((r) => r.cells.forEach((c) => K.drawOn(tl, c.strokes, 0, 0.01, 0)));
           return sh;
         };
-        const fan = [[0, 20, 40, -8], [2, 170, 60, 3], [4, 320, 30, 10]].map(([idx, x, y, rot]) => {
+        // the sheet holding the row for "the" lies on top of two others
+        const theSheet = LM.sheets.findIndex((s) => s.pages[0].some((e) => e.prefix.join(" ") === "the"));
+        const theRow = LM.sheets[theSheet].pages[0].findIndex((e) => e.prefix.join(" ") === "the");
+        const under = LM.sheets.map((_, i) => i).filter((i) => i !== theSheet);
+        const fan = [[under[0], 20, 40, -8], [under[Math.floor(under.length / 2)], 170, 60, 3], [theSheet, 320, 30, 10]].map(([idx, x, y, rot]) => {
           const sh = mkSheet(idx);
           K.set(sh.el, { x, y, scale: 0.2, rotation: rot, transformOrigin: "0 0", opacity: 0 });
           return sh;
         });
         // the fanned sheets lie over each other on purpose
         qLedger.querySelectorAll("text").forEach((t) => t.setAttribute("data-layout-allow-overlap", ""));
-        const sheetThe = fan[2]; // "the → watches": its first row is the row for "the"
-        if (LM.sheets[4].pages[0][0].prefix.join(" ") !== "the") throw new Error("sheet 5 doesn't start at the");
+        const sheetThe = fan[2];
         const qCup = fullCup(qLedger, ".", { x: 0, y: 0, r: 140 });
         K.set(qCup.el, { x: 690, y: 20, scale: 0.52, opacity: 0 });
         const qTub = makeTub(qLedger);
@@ -163,7 +169,7 @@
         K.set(bkRing, { x: bx0 - 6, y: by0 - 5, opacity: 0 });
 
         // -- the book itself, for "the same model"
-        const book = K.bookPage(scene, ["The magpie is back.", "It sits on the fence."], { x: A.cx - 230, y: A.cy - 70, w: 460, h: 140, size: 36, pad: 28 });
+        const book = K.bookPage(scene, ["It is spring.", "It sits on the fence."], { x: A.cx - 230, y: A.cy - 70, w: 460, h: 140, size: 36, pad: 28 });
         K.set(book.el, { opacity: 0 });
         book.lines.forEach((l) => l.setAttribute("data-layout-allow-overlap", "")); // it lies over the kits' inner corners
 
@@ -198,7 +204,7 @@
         tl.to(Object.values(QUARTERS), { opacity: 1 }, tSame - 0.1, { dur: 0.3 });
         const rThe = bg.idx.get("the");
         tl.to(grid.rowBands[rThe], { opacity: 1 }, tSame, { dur: 0.3 });
-        tl.to(sheetThe.rows[0].lit, { opacity: 1 }, tSame + 0.1, { dur: 0.3 });
+        tl.to(sheetThe.rows[theRow].lit, { opacity: 1 }, tSame + 0.1, { dur: 0.3 });
         // the slips for "the" lift off the table, ringed
         const theSlips = spread.filter((o) => o.prev === "the");
         tl.to(theSlips.map((o) => o.ring), { opacity: 1 }, tSame + 0.2, { dur: 0.3 });
@@ -225,7 +231,7 @@
         Object.entries(QUARTERS).forEach(([k, L]) =>
           tl.to(L, { x: QPOS[k][0] + QOUT[k][0], y: QPOS[k][1] + QOUT[k][1], opacity: 0 }, tLift + 0.1, { dur: 0.7, ease: "in-cubic" }));
         // the lit highlights go out while the kits are away, ready for their return
-        tl.set([grid.rowBands[rThe], sheetThe.rows[0].lit, bkRing, ...spread.map((o) => o.ring)], { opacity: 0 }, tLift + 1);
+        tl.set([grid.rowBands[rThe], sheetThe.rows[theRow].lit, bkRing, ...spread.map((o) => o.ring)], { opacity: 0 }, tLift + 1);
 
         // "from a picture book called The magpie": the book comes back under the row
         const tPic = T.word(1, "picture");
@@ -262,7 +268,7 @@
           const nm = K.el("div", { class: "bar-num", text: String(n), style: { position: "absolute", left: "20px", top: "78px", fontSize: "52px", color: ink } }, L);
           K.set(L, { opacity: 0 });
           K.set(seg, { scaleX: 0.2, transformOrigin: "0 50%" });
-          segs.push({ L, seg, wd, nm, x0, w: sw, c });
+          segs.push({ L, seg, wd, nm, x0, w: sw, c, word: w });
         });
         // the row gives way to the bar: each number rises into its share
         tl.to([R.svg], { opacity: 0 }, tBar - 0.1, { dur: 0.4 });
@@ -274,7 +280,7 @@
           tl.to(s.L, { opacity: 1 }, t + 0.1, { dur: 0.2 });
           tl.to(s.seg, { scaleX: 1 }, t + 0.1, { dur: 0.5, ease: "out-cubic" });
         });
-        // the whole bar is the row's nineteen: a bracket under it
+        // the whole bar is the row's total: a bracket under it
         const brk = K.layer(scene, BX, BY + BH + 16);
         const brkSvg = K.svg("svg", { width: BW, height: 70, viewBox: `0 0 ${BW} 70`, style: "overflow: visible" }, brk);
         K.svg("path", { d: `M2 0 L2 14 L${BW - 2} 14 L${BW - 2} 0`, fill: "none", stroke: "var(--text-2)", "stroke-width": 3 }, brkSvg);
@@ -289,16 +295,17 @@
           K.set(L, { opacity: 0 });
           return L;
         };
-        const sFence = segs[1], sDog = segs[3];
-        const gThird = ghost(sFence, 1 / 3, "⅓"), gFifth = ghost(sDog, 1 / 5, "⅕");
-        const tFence = T.word(3, "fence");
-        tl.to(segs.filter((s) => s !== sFence).map((s) => s.L), { opacity: 0.3 }, tFence, { dur: 0.35 });
-        tl.to(sFence.L, { y: BY - 14 }, tFence, { dur: 0.35, ease: "out-cubic" });
-        tl.to(brk, { opacity: 1 }, T.word(3, "nineteen"), { dur: 0.35 });
+        const segOf = (w) => segs.find((s) => s.word === w);
+        const sMagpie = segOf("magpie"), sDog = segOf("dog");
+        const gThird = ghost(sMagpie, 1 / 3, "⅓"), gFifth = ghost(sDog, 1 / 5, "⅕");
+        const tMagpie = T.word(3, "magpie");
+        tl.to(segs.filter((s) => s !== sMagpie).map((s) => s.L), { opacity: 0.3 }, tMagpie, { dur: 0.35 });
+        tl.to(sMagpie.L, { y: BY - 14 }, tMagpie, { dur: 0.35, ease: "out-cubic" });
+        tl.to(brk, { opacity: 1 }, T.word(3, "eighteen"), { dur: 0.35 });
         tl.to(gThird, { opacity: 1 }, T.word(3, "third"), { dur: 0.35 });
         const tDog = T.word(3, "dog");
-        tl.to([sFence.L, gThird], { opacity: 0.3 }, tDog, { dur: 0.35 });
-        tl.to(sFence.L, { y: BY }, tDog, { dur: 0.35 });
+        tl.to([sMagpie.L, gThird], { opacity: 0.3 }, tDog, { dur: 0.35 });
+        tl.to(sMagpie.L, { y: BY }, tDog, { dur: 0.35 });
         tl.to(sDog.L, { opacity: 1, y: BY - 14 }, tDog, { dur: 0.35, ease: "out-cubic" });
         tl.to(gThird, { opacity: 0 }, tDog, { dur: 0.3 });
         tl.to(gFifth, { opacity: 1 }, T.word(3, "fifth"), { dur: 0.35 });
@@ -327,20 +334,21 @@
         cup.svg.style.overflow = "visible";
         K.set(cup.el, { opacity: 0 });
         K.appear(tl, cup.el, T.word(4, "cup") - 0.1, { y: 20 });
-        // seventeen counters: each follower's marks drop in as its colour
-        const tSeventeen = T.word(4, "seventeen");
+        // the row's counters (fifteen): each follower's marks drop in as its colour
+        const DOT_N = MG.rows["."].reduce((s, [, n]) => s + n, 0);
+        const tCount = T.word(4, "fifteen");
         let ci = 0;
         MG.rows["."].forEach(([, n], c) => {
           const cell = rowDot.cells[c];
           for (let k = 0; k < n; k++) {
-            const item = cup.add(PAL[c].name, ci, 17);
-            const t = tSeventeen + ci * 0.07;
+            const item = cup.add(PAL[c].name, ci, DOT_N);
+            const t = tCount + ci * 0.07;
             tl.fromTo(item.el, { x: LR_X + cell.cx - CUP_X, y: LR_Y + cell.cy - CUP_Y, opacity: 0 }, { x: item.x, y: item.y, opacity: 1 }, t, { dur: 0.45, ease: "in-out-cubic" });
             ci++;
           }
         });
         // "Draw red": a red counter comes out of the cup onto the strip, and it's "it"
-        const redSlot = cup.slot(3, 17);
+        const redSlot = cup.slot(3, DOT_N); // counter 3 is one of the red ("it") ones
         const drawn = K.counter(scene, "red", { r: cup.cr + 2 });
         const dr = cup.cr + 6;
         K.set(drawn.el, { x: CUP_X + redSlot.x - dr, y: CUP_Y + redSlot.y - dr, opacity: 0 });
@@ -356,42 +364,52 @@
         K.write(tl, strip.words[1], T.word(4, "it"));
 
         // ============================================================ line 5
-        // the row for "it" as a grid row; its ten marks become the die's ten faces
+        // the row for "it" as a grid row; its seven marks share out the die's
+        // ten faces, band by band, rounded as the slides' dice bands are
         const t5 = T.start(5) - 0.3;
         K.vanish(tl, [rowDot.el, cup.el], t5, { dur: 0.35 });
-        const itRow = gridOrder("it"); // is 1, sits 3, watches 3, goes 3
+        const itRow = gridOrder("it"); // is 1, sits 4, watches 2
         const R5 = row(scene, "it", itRow, { x: 120, y: 60 });
         tl.to(R5.el, { opacity: 1 }, T.word(5, "row") - 0.1, { dur: 0.35 });
-        R5.drawMarks(tl, T.word(5, "ten"), 0.25, 0.05);
-        // the strip's bands: each mark one face, in grid column order
-        let face = 0;
-        const bands = itRow.map(([word, count]) => { const b = { word, count, from: face, to: face + count - 1 }; face += count; return b; });
-        if (face !== 10) throw new Error("the row for it doesn't have ten marks");
+        R5.drawMarks(tl, T.word(5, "seven"), 0.25, 0.05);
+        // the strip's bands: ten faces shared by the counts, in grid column order
+        const bands = tenFaces(itRow.map(([word, count]) => ({ word, count })));
         const dstrip = K.strip(scene, bands, { x: A.cx - 527 - 90, y: 355 });
         K.set(dstrip.el, { opacity: 0 });
-        const tGive = T.word(5, "give");
-        K.appear(tl, dstrip.el, tGive - 0.3, { y: 20 });
-        // each mark flies to its face, as a pencil stroke
-        const flyer = K.svg("svg", { width: S.W, height: S.H, viewBox: `0 0 ${S.W} ${S.H}`, style: "position: absolute; left: 0; top: 0; overflow: visible" }, scene);
-        let fi = 0;
-        const tFaces = T.word(5, "face");
-        itRow.forEach(([, count], c) => {
-          tl.to(R5.marks[c].g, { opacity: 0.2 }, tGive + 0.2 + c * 0.15, { dur: 0.3 });
-          for (let k = 0; k < count; k++) {
-            const from = R5.markPos(c, k), to = dstrip.faceAt(fi);
+        K.appear(tl, dstrip.el, T.word(5, "faces") - 0.15, { y: 20 });
+        // "a ten-sided die": the ten faces flick gold in turn
+        const tTen = T.word(5, "ten-sided");
+        dstrip.faces.forEach((f, i) => {
+          tl.fromTo(f, { stroke: "rgb(0 0 0 / 30%)" }, { stroke: GOLD }, tTen + i * 0.05, { dur: 0.12 });
+          tl.to(f, { stroke: "rgb(0 0 0 / 30%)" }, tTen + i * 0.05 + 0.3, { dur: 0.3 });
+        });
+        // "rounding as we go": one follower at a time, its marks fly to its
+        // band, spread across the faces it gets, and the band fills in
+        const flyer = K.svg("svg", { width: S.W, height: A.y + A.h, viewBox: `0 0 ${S.W} ${A.y + A.h}`, style: "position: absolute; left: 0; top: 0; overflow: visible" }, scene);
+        const tRound = T.word(5, "rounding");
+        const halfFace = (dstrip.faceAt(1).x - dstrip.faceAt(0).x) / 2;
+        bands.forEach((b, c) => {
+          const tb = tRound + c * 0.5;
+          tl.to(R5.marks[c].g, { opacity: 0.2 }, tb, { dur: 0.3 });
+          const left = dstrip.faceAt(b.from).x - halfFace, right = dstrip.faceAt(b.to).x + halfFace;
+          const lines = [];
+          for (let k = 0; k < b.count; k++) {
+            const from = R5.markPos(c, k), to = { x: left + ((right - left) * (k + 0.5)) / b.count, y: dstrip.faceAt(b.from).y };
             const ln = K.svg("line", { x1: 0, y1: -23, x2: 0, y2: 23, stroke: "var(--pencil)", "stroke-width": 3, "stroke-linecap": "round" }, flyer);
             K.set(ln, { x: from.x, y: from.y, opacity: 0 });
-            const t = tGive + 0.2 + fi * 0.09;
+            const t = tb + k * 0.06;
             tl.to(ln, { opacity: 1 }, t, { dur: 0.05 });
-            tl.to(ln, { x: to.x, y: to.y }, t, { dur: 0.6, ease: "in-out-cubic" });
-            tl.fromTo(ln, { stroke: "#3a3a3a" }, { stroke: GOLD }, t, { dur: 0.6 });
-            tl.to(ln, { opacity: 0 }, Math.max(t + 0.6, tFaces - 0.1), { dur: 0.2 });
-            tl.fromTo(dstrip.faces[fi], { stroke: "rgb(0 0 0 / 30%)" }, { stroke: GOLD }, t + 0.5, { dur: 0.15 });
-            tl.to(dstrip.faces[fi], { stroke: "rgb(0 0 0 / 30%)" }, t + 0.8, { dur: 0.3 });
-            fi++;
+            tl.to(ln, { x: to.x, y: to.y }, t, { dur: 0.55, ease: "in-out-cubic" });
+            tl.fromTo(ln, { stroke: "#3a3a3a" }, { stroke: GOLD }, t, { dur: 0.55 });
+            lines.push(ln);
           }
+          const tFill = tb + 0.5 + (b.count - 1) * 0.06;
+          tl.set(dstrip.blocks[c], { opacity: 1 }, tFill);
+          tl.fromTo(dstrip.blocks[c], { scaleX: 0, transformOrigin: "0 50%" }, { scaleX: 1 }, tFill, { dur: 0.4, ease: "out-cubic" });
+          tl.to(dstrip.labels[c], { opacity: 1 }, tFill + 0.1, { dur: 0.3 });
+          tl.to(dstrip.nums.slice(b.from, b.to + 1), { fill: "#ffffff" }, tFill + 0.2, { dur: 0.3 });
+          tl.to(lines, { opacity: 0 }, tFill + 0.25, { dur: 0.3 });
         });
-        dstrip.shade(tl, Math.max(tFaces + 0.1, tGive + 0.2 + 9 * 0.09 + 0.65), 0.45, 0.12);
         // "a ten-sided die": the die, then "Roll a one"
         const die = K.die(scene, { x: A.x + A.w - 240, y: 380, size: 170 });
         K.set(die.el, { opacity: 0 });
@@ -416,7 +434,7 @@
           tl.to(r.el, { opacity: 0 }, tOut, { dur: 0.2 });
           return r;
         };
-        const tOn = T.word(5, "on"), tThe5 = T.word(5, "the", 2);
+        const tOn = T.word(5, "on"), tThe5 = T.word(5, "the", 3);
         K.vanish(tl, [R5.el, dstrip.el, die.el], tOn - 0.45, { dur: 0.3 });
         oneRow("sits", tOn - 0.1, tThe5 - 0.3);
         K.write(tl, strip.words[3], tOn + 0.1);
@@ -424,17 +442,18 @@
         K.write(tl, strip.words[4], tThe5 + 0.1);
 
         // ============================================================ line 6
-        // the row for "the" as nineteen slips; shuffle; one comes out: "the dog"
+        // the row for "the" as eighteen slips; shuffle; one comes out: "the dog"
         const R6 = row(scene, "the", MG.rows.the, { x: 120, y: 30, slipSize: 52, pileStep: 18 });
         jump(tl, R6, "colour", 1);
         const t6 = T.word(6, "row");
         tl.to(R6.el, { opacity: 1 }, t6 - 0.1, { dur: 0.35 });
-        slipsFromMarks(tl, R6, T.word(6, "nineteen") - 0.2, { pace: 1 });
+        slipsFromMarks(tl, R6, T.word(6, "eighteen") - 0.2, { pace: 1 });
         const tShuffle = T.word(6, "Shuffle");
         tl.to(R6.svg, { opacity: 0 }, tShuffle - 0.3, { dur: 0.35 });
         const all6 = R6.slips.flat();
         const PILE = { x: A.cx - R6.x, y: 460 - R6.y };
-        const pulled = R6.slips[3][1]; // a "the dog" slip
+        const pileOf = (R, w) => R.slips[R.followers.findIndex(([f]) => f === w)];
+        const pulled = pileOf(R6, "dog")[1]; // a "the dog" slip
         all6.forEach((o, i) => {
           const t = tShuffle + (i % 7) * 0.02;
           // face down as they gather
@@ -468,12 +487,18 @@
         jump(tl, dogSlips, "slips", 1);
         K.set(dogSlips.svg, { opacity: 0 });
         tl.to(dogSlips.el, { opacity: 1 }, T.word(6, "four"), { dur: 0.4 });
+        // "three have a full stop, one says and": each pile lifts as it's named
+        [[".", T.word(6, "full")], ["and", T.word(6, "and")]].forEach(([f, t]) =>
+          pileOf(dogSlips, f).forEach((o) => {
+            tl.to(o.el, { scale: 1.12 }, t, { dur: 0.22, ease: "out-quad" });
+            tl.to(o.el, { scale: 1 }, t + 0.22, { dur: 0.25, ease: "in-out-quad" });
+          }));
         const dogPool = dogSlips.slips.flat();
         dogPool.forEach((o, i) => {
           const t = T.word(6, "Shuffle", 2);
           tl.to(o.el, { x: 400 + i * 12, y: 300 + i * 6, rotation: (i - 1.5) * 8 }, t, { dur: 0.45 });
         });
-        const dotSlip = dogSlips.slips[0][0];
+        const dotSlip = pileOf(dogSlips, ".")[0];
         K.raise(tl, dotSlip.el, T.word(6, "draw"));
         tl.to(dotSlip.el, { x: 850, y: 350, rotation: 0 }, T.word(6, "draw"), { dur: 0.5 });
         K.write(tl, strip.words[6], T.word(6, "full", 2));
@@ -524,17 +549,19 @@
         // "the same draw": each form's counts as shares, the same kind of bar
         const tSame7 = T.word(7, "same");
         K.appear(tl, [bar7a.el, bar7c.el], tSame7, { y: 12, stagger: 0.15 });
-        // "More counts, more chances": each one's biggest lifts
+        // "the same counts": each form's most likely word lifts, the rest dim
         const tMore = T.word(7, "counts");
-        tl.to(bar7a.parts.slice(1), { opacity: 0.35 }, tMore, { dur: 0.3 });
-        tl.to(bar7a.parts[0], { y: -10 }, tMore, { dur: 0.3, ease: "out-cubic" });
-        tl.to(cup7.counters.slice(7), { opacity: 0.35 }, tMore, { dur: 0.3 });
-        const isBand = itRow.findIndex(([w]) => w === "is");
-        tl.to([strip7.blocks[isBand], strip7.labels[isBand]], { opacity: 0.3 }, tMore + 0.15, { dur: 0.3 });
-        tl.to(bar7c.parts.filter((_, i) => i !== 1), { opacity: 0.35 }, tMore + 0.3, { dur: 0.3 });
-        tl.to(bar7c.parts[1], { y: -10 }, tMore + 0.3, { dur: 0.3, ease: "out-cubic" });
-        tl.to(R7.slips.filter((_, i) => i !== 1).flat().map((o) => o.el), { opacity: 0.35 }, tMore + 0.3, { dur: 0.3 });
-        tl.to(R7.slips[1].map((o) => o.el), { y: "-=16" }, tMore + 0.3, { dur: 0.3, ease: "out-cubic" });
+        const topOf = (rw) => rw.reduce((best, [, n], i) => (n > rw[best][1] ? i : best), 0);
+        const topDot = topOf(MG.rows["."]), topIt = topOf(itRow), topThe = topOf(MG.rows.the);
+        const dotOwner = MG.rows["."].flatMap(([, n], c) => Array(n).fill(c)); // cup7's counters, in the order they went in
+        tl.to(bar7a.parts.filter((_, i) => i !== topDot), { opacity: 0.35 }, tMore, { dur: 0.3 });
+        tl.to(bar7a.parts[topDot], { y: -10 }, tMore, { dur: 0.3, ease: "out-cubic" });
+        tl.to(cup7.counters.filter((_, i) => dotOwner[i] !== topDot), { opacity: 0.35 }, tMore, { dur: 0.3 });
+        tl.to(bands.flatMap((_, i) => (i === topIt ? [] : [strip7.blocks[i], strip7.labels[i]])), { opacity: 0.3 }, tMore + 0.15, { dur: 0.3 });
+        tl.to(bar7c.parts.filter((_, i) => i !== topThe), { opacity: 0.35 }, tMore + 0.3, { dur: 0.3 });
+        tl.to(bar7c.parts[topThe], { y: -10 }, tMore + 0.3, { dur: 0.3, ease: "out-cubic" });
+        tl.to(R7.slips.filter((_, i) => i !== topThe).flat().map((o) => o.el), { opacity: 0.35 }, tMore + 0.3, { dur: 0.3 });
+        tl.to(R7.slips[topThe].map((o) => o.el), { y: "-=16" }, tMore + 0.3, { dur: 0.3, ease: "out-cubic" });
         // "The sentence can't tell": the forms step back, the strip steps up
         const tSent = T.word(7, "rounding");
         const forms7 = [cup7.el, strip7.el, die7.el, R7.el, bar7a.el, bar7c.el];
@@ -556,8 +583,8 @@
         const tTwo = T.word(8, "Two");
         tl.to(Object.values(QUARTERS), { opacity: 1 }, tTwo - 0.2, { dur: 0.35 });
         // two rooms' stories, from the CLI: `llms_unplugged sample -i data/originals/the-magpie.txt
-        // -p . -t 9 --seed 15` (the grid room) and `--seed 17` (the ledger room), lowercased
-        const storyA = writtenStrip(scene, [".", "swoop", "!", "the", "dog", "runs", ",", "and", "back", "."], { x: 0, y: 0, w: 900, h: 100, size: 48 });
+        // -p . -t 9 --seed 7` (the grid room) and `--seed 17` (the ledger room), lowercased
+        const storyA = writtenStrip(scene, [".", "back", "goes", "the", "dog", ".", "it", "is", "spring", "."], { x: 0, y: 0, w: 900, h: 100, size: 48 });
         const storyB = writtenStrip(scene, [".", "it", "watches", ".", "it", "sits", "on", "the", "magpie", "."], { x: 0, y: 0, w: 900, h: 100, size: 48 });
         [storyA, storyB].forEach((s) => {
           writeAll(s, 0);

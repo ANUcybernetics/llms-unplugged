@@ -1,8 +1,8 @@
-// The magpie's cutouts on the desk: one slip per pair of the book (132 of
-// them), each drawn by morph.js's slip() to match the printed set (the
-// previous word boxed in its token colour, the next word bold in its own), with
-// a gold outline to light it and the layouts that move them around: a spread
-// across the desk, a loose row, piles by next word, a chain end to end.
+// The magpie's cutouts on the desk: one slip per pair of the book, each drawn
+// by morph.js's slip() to match the printed set (the previous word boxed in
+// its token colour, the next word bold in its own), with a gold outline to
+// light it and the layouts that move them around: a spread across the desk, a
+// loose row, piles by next word, a chain end to end.
 //
 // Used by generation-cutouts (the walk, the domino chain and the hand-off).
 //
