@@ -1,6 +1,7 @@
 import { defineSiteConfig } from "astro-theme-university/types";
 import logo from "./assets/favicon.svg";
 import ogImage from "./assets/og-image.jpg";
+import { SITE_CARD_ALT } from "./lib/hero-image-alts";
 import { sourceLinkHtml } from "./lib/source-link";
 
 export const siteConfig = defineSiteConfig({
@@ -18,10 +19,10 @@ export const siteConfig = defineSiteConfig({
   licence: "CC-BY-SA-4.0",
 
   // Site-wide link-preview card. Pages with artwork of their own override it
-  // with a `socialImage` prop; the theme re-encodes both to JPEG, since the
+  // with `socialImage` and `socialImageAlt` props; the theme re-encodes both to JPEG, since the
   // major scrapers still don't decode the AVIF the site serves to browsers.
   socialImage: ogImage,
-  socialImageAlt: "LLMs Unplugged",
+  socialImageAlt: SITE_CARD_ALT,
 });
 
 export const themeLogo = logo;

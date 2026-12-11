@@ -13,6 +13,8 @@ interface Props {
   title: string;
   description?: string;
   ogImage?: ImageMetadata | string;
+  /** Alt text for `ogImage`; required with it. */
+  ogImageAlt?: string;
   keyIdea?: string;
   audience: string;
   duration: string;
@@ -22,12 +24,13 @@ interface Props {
   noindex?: boolean;
 }
 
-// Page artwork comes from a glob with no alt text of its own, so the
-// site-wide `socialImageAlt` applies only to the site-wide card.
+// A page card carries its own alt (see hero-image-alts.ts); the site-wide
+// `socialImageAlt` applies only to the site-wide card.
 const {
   title,
   description,
   ogImage,
+  ogImageAlt,
   keyIdea,
   audience,
   duration,
@@ -36,6 +39,9 @@ const {
   replacedBy,
   noindex,
 } = Astro.props;
+if (ogImage && !ogImageAlt) {
+  throw new Error(`${Astro.url.pathname}: ogImage needs an ogImageAlt`);
+}
 const currentPath = Astro.url.pathname.replace(/\/$/, "") + "/";
 const sidebar = await getModuleSidebar();
 
@@ -55,7 +61,7 @@ const usedInHtml = new Intl.ListFormat("en-AU", { type: "conjunction" }).format(
   logo={themeLogo}
   logoDark={themeLogo}
   {...siteConfig}
-  {...(ogImage && { socialImage: ogImage, socialImageAlt: undefined })}
+  {...(ogImage && { socialImage: ogImage, socialImageAlt: ogImageAlt })}
   meta={footerMeta(Astro.url.pathname)}
   socialType="article"
 >

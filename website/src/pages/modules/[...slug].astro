@@ -1,7 +1,7 @@
 ---
 import { getCollection, render } from "astro:content";
 import ModuleLayout from "../../layouts/ModuleLayout.astro";
-import { moduleHeroImage } from "../../lib/hero-images";
+import { moduleHeroImage, moduleHeroImageAlt } from "../../lib/hero-images";
 
 export async function getStaticPaths() {
   const modules = await getCollection("modules");
@@ -17,6 +17,7 @@ const { Content } = await render(module);
 // Resolve through the asset pipeline so og:image points at the real
 // (hashed) URL rather than a source path that 404s in production.
 const ogImage = moduleHeroImage(module.id);
+const ogImageAlt = moduleHeroImageAlt(module.id);
 
 // Listed lessons that run this module, for the "Used in" box.
 const usedIn = (await getCollection("lessons"))
@@ -40,6 +41,7 @@ const replacedBy = replacement && {
   title={module.data.title}
   description={module.data.description}
   ogImage={ogImage}
+  ogImageAlt={ogImageAlt}
   keyIdea={module.data.keyIdea}
   audience={module.data.audience}
   duration={module.data.duration}

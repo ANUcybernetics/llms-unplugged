@@ -13,19 +13,26 @@ interface Props {
   description?: string;
   /** Link-preview card for this page; falls back to the site-wide default. */
   ogImage?: ImageMetadata | string;
+  /** Alt text for `ogImage`; required with it. */
+  ogImageAlt?: string;
   ogType?: "website" | "article";
   noindex?: boolean;
 }
 
-// Page artwork comes from a glob with no alt text of its own, so the
-// site-wide `socialImageAlt` applies only to the site-wide card.
+// A page card carries its own alt (see hero-image-alts.ts); the site-wide
+// `socialImageAlt` applies only to the site-wide card.
 const {
   title,
   description = "Hands-on teaching resources that show how large language models work. No computers or coding required.",
   ogImage,
+  ogImageAlt,
   ogType,
   noindex,
 } = Astro.props;
+
+if (ogImage && !ogImageAlt) {
+  throw new Error(`${Astro.url.pathname}: ogImage needs an ogImageAlt`);
+}
 
 const fullTitle = title === "LLMs Unplugged" ? title : `${title} | LLMs Unplugged`;
 ---
@@ -44,7 +51,7 @@ const fullTitle = title === "LLMs Unplugged" ? title : `${title} | LLMs Unplugge
   logoDark={themeLogo}
   mainAttrs={noindex ? {} : { "data-pagefind-body": "" }}
   {...siteConfig}
-  {...(ogImage && { socialImage: ogImage, socialImageAlt: undefined })}
+  {...(ogImage && { socialImage: ogImage, socialImageAlt: ogImageAlt })}
   meta={footerMeta(Astro.url.pathname)}
   socialType={ogType}
 >

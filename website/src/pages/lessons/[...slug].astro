@@ -1,7 +1,7 @@
 ---
 import { getCollection, render } from "astro:content";
 import LessonLayout from "../../layouts/LessonLayout.astro";
-import { findHeroImage } from "../../lib/hero-images";
+import { findHeroImage, heroImageAlt } from "../../lib/hero-images";
 import { packUrl } from "../../lib/pdfs";
 
 export async function getStaticPaths() {
@@ -15,13 +15,16 @@ export async function getStaticPaths() {
 const { lesson } = Astro.props;
 const { Content } = await render(lesson);
 
-const ogImage = lesson.data.heroImage ? findHeroImage(`hero-${lesson.data.heroImage}`) : undefined;
+const heroSlug = lesson.data.heroImage && `hero-${lesson.data.heroImage}`;
+const ogImage = heroSlug ? findHeroImage(heroSlug) : undefined;
+const ogImageAlt = heroSlug ? heroImageAlt(heroSlug) : undefined;
 ---
 
 <LessonLayout
   title={lesson.data.title}
   description={lesson.data.description}
   ogImage={ogImage}
+  ogImageAlt={ogImageAlt}
   audience={lesson.data.audience}
   duration={lesson.data.duration}
   flavour={lesson.data.flavour}

@@ -8,11 +8,12 @@ interface Props {
   title: string;
   description?: string;
   ogImage?: ImageMetadata | string;
+  ogImageAlt?: string;
   author?: string;
   date?: Date;
 }
 
-const { title, description, ogImage, author, date } = Astro.props;
+const { title, description, ogImage, ogImageAlt, author, date } = Astro.props;
 
 const formattedDate = date
   ? date.toLocaleDateString("en-AU", {
@@ -26,7 +27,13 @@ const slug = Astro.url.pathname.split("/").filter(Boolean).pop() ?? "";
 const hero = findHeroImage(`hero-news-${slug}`);
 ---
 
-<BaseLayout title={title} description={description} ogImage={ogImage} ogType="article">
+<BaseLayout
+  title={title}
+  description={description}
+  ogImage={ogImage}
+  ogImageAlt={ogImageAlt}
+  ogType="article"
+>
   <div class="content-container">
     <article class="prose">
       <header class="news-header">

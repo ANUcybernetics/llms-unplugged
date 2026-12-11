@@ -8,6 +8,7 @@ interface Props {
   title: string;
   description?: string;
   ogImage?: ImageMetadata | string;
+  ogImageAlt?: string;
   kind?: "workshop" | "talk";
   audience: string;
   duration: string;
@@ -23,6 +24,7 @@ const {
   title,
   description,
   ogImage,
+  ogImageAlt,
   kind = "workshop",
   audience,
   duration,
@@ -73,6 +75,7 @@ const pdfHtml =
   title={title}
   description={description}
   ogImage={ogImage}
+  ogImageAlt={ogImageAlt}
   ogType="article"
   noindex={noindex}
 >
