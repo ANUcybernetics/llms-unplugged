@@ -14,5 +14,5 @@ so siblings stay siblings. A composition reaches it through its
   `data/` via the CLI, for data the kit's `build-data.py` doesn't make. Each
   file's header says which videos use it.
 
-A part is for this series' beats; anything every video (and `v1/`) should have
+A part is for this series' beats; anything every video should have
 belongs in `../_kit`.

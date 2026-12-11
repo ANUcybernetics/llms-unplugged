@@ -3,8 +3,7 @@
 The project half of the `styled-video` skill (in Ben's `ben` plugin): the skill
 carries the method and the craft, this file carries what's particular to LLMs
 Unplugged. `README.md` next to it is the series plan (the videos, tone, visual
-grammar, captions, formats) and wins on anything editorial. `v1/` holds the
-first series, which shares this file and the kit.
+grammar, captions, formats) and wins on anything editorial.
 
 ## Where things live
 
@@ -31,7 +30,6 @@ first series, which shares this file and the kit.
   `render-frames.mjs`, `overlay-template.html` (a page it renders, with the crop
   and placement helpers) and `title-card.html` (the deck's hero grammar as a
   still).
-- `v1/`: the first series (`v1/README.md`); its slugs are `v1/<slug>`.
 - `out/video/<slug>/`: renders, stills and staged inputs (gitignored). Finished
   renders, VO takes and footage go to the bucket under `video/<slug>/`, never
   git.

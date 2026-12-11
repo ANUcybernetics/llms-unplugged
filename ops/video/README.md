@@ -52,9 +52,6 @@ running time, and its concrete examples are the materials, so it survives the
 lessons changing. Its licence line says "a Creative Commons licence" and names
 no clause, so a licence change doesn't date it.
 
-The first series, eight videos bound to the slides' own walkthroughs (TASK-154),
-is in `v1/` (see `v1/README.md`).
-
 ## One example
 
 The worked example throughout is _The magpie_ (`data/originals/the-magpie.txt`:
