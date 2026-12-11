@@ -1,7 +1,7 @@
 {
   "slug": "agentic-ai-ledger",
   "audio": "assets/voice.wav",
-  "duration": 141.308,
+  "duration": 141.572,
   "lines": [
     {
       "i": 0,
@@ -413,7 +413,7 @@
         },
         {
           "w": "the",
-          "start": 28.6,
+          "start": 28.58,
           "end": 28.94
         },
         {
@@ -453,12 +453,12 @@
         },
         {
           "w": "Some",
-          "start": 32.26,
-          "end": 32.86
+          "start": 32.28,
+          "end": 32.84
         },
         {
           "w": "rows",
-          "start": 32.86,
+          "start": 32.84,
           "end": 33.06
         },
         {
@@ -483,12 +483,12 @@
         },
         {
           "w": "Some",
-          "start": 34.92,
-          "end": 35.52
+          "start": 34.94,
+          "end": 35.5
         },
         {
           "w": "always",
-          "start": 35.52,
+          "start": 35.5,
           "end": 35.96
         },
         {
@@ -502,9 +502,9 @@
       "i": 3,
       "speaker": "BEN",
       "tc": false,
-      "caption": "Say you've written \"here comes the dog\". The row for \"dog\": two red for a full stop, two blue for \"runs\". Draw one. Red. Full stop. So pause.",
+      "caption": "Say you've written \"here comes the dog\". The row for \"dog\": three red for a full stop, one blue for \"and\". Draw one. Red. Full stop. So pause.",
       "start": 38.01,
-      "end": 51.42,
+      "end": 51.66,
       "words": [
         {
           "w": "Say",
@@ -519,7 +519,7 @@
         {
           "w": "written",
           "start": 38.68,
-          "end": 38.92
+          "end": 38.94
         },
         {
           "w": "\"here",
@@ -543,108 +543,108 @@
         },
         {
           "w": "The",
-          "start": 40.86,
+          "start": 40.6,
           "end": 41.16
         },
         {
           "w": "row",
           "start": 41.16,
-          "end": 41.28
+          "end": 41.26
         },
         {
           "w": "for",
-          "start": 41.28,
-          "end": 41.48
+          "start": 41.26,
+          "end": 41.5
         },
         {
           "w": "\"dog\":",
-          "start": 41.48,
-          "end": 41.82
+          "start": 41.5,
+          "end": 41.78
         },
         {
-          "w": "two",
-          "start": 42.02,
-          "end": 42.44
+          "w": "three",
+          "start": 41.98,
+          "end": 42.6
         },
         {
           "w": "red",
-          "start": 42.44,
-          "end": 42.72
+          "start": 42.6,
+          "end": 42.82
         },
         {
           "w": "for",
-          "start": 42.72,
-          "end": 42.9
+          "start": 42.82,
+          "end": 43.02
         },
         {
           "w": "a",
-          "start": 42.9,
-          "end": 43.04
+          "start": 43.02,
+          "end": 43.14
         },
         {
           "w": "full",
-          "start": 43.04,
-          "end": 43.18
+          "start": 43.14,
+          "end": 43.3
         },
         {
           "w": "stop,",
-          "start": 43.18,
-          "end": 43.42
+          "start": 43.3,
+          "end": 43.54
         },
         {
-          "w": "two",
-          "start": 43.58,
-          "end": 43.98
+          "w": "one",
+          "start": 43.72,
+          "end": 44.12
         },
         {
           "w": "blue",
-          "start": 43.98,
-          "end": 44.26
+          "start": 44.12,
+          "end": 44.4
         },
         {
           "w": "for",
-          "start": 44.26,
-          "end": 44.48
+          "start": 44.4,
+          "end": 44.62
         },
         {
-          "w": "\"runs\".",
-          "start": 44.48,
-          "end": 44.72
+          "w": "\"and\".",
+          "start": 45.48,
+          "end": 45.87
         },
         {
           "w": "Draw",
-          "start": 46.24,
-          "end": 46.84
+          "start": 46.56,
+          "end": 47.12
         },
         {
           "w": "one.",
-          "start": 46.84,
-          "end": 47.08
+          "start": 47.12,
+          "end": 47.34
         },
         {
           "w": "Red.",
-          "start": 47.44,
-          "end": 48.04
+          "start": 47.74,
+          "end": 48.3
         },
         {
           "w": "Full",
-          "start": 48.28,
-          "end": 48.88
+          "start": 48.58,
+          "end": 49.14
         },
         {
           "w": "stop.",
-          "start": 48.88,
-          "end": 49.18
+          "start": 49.14,
+          "end": 49.44
         },
         {
           "w": "So",
-          "start": 50.32,
-          "end": 50.92
+          "start": 50.64,
+          "end": 51.2
         },
         {
           "w": "pause.",
-          "start": 50.92,
-          "end": 51.22
+          "start": 51.2,
+          "end": 51.46
         }
       ]
     },
@@ -653,113 +653,113 @@
       "speaker": "USHINI",
       "tc": false,
       "caption": "The tool is a text message. Send \"What comes next?\", and the sentence so far, to three friends or group chats.",
-      "start": 52.97,
-      "end": 60.78,
+      "start": 53.25,
+      "end": 61.06,
       "words": [
         {
           "w": "The",
-          "start": 53.12,
-          "end": 53.42
+          "start": 53.4,
+          "end": 53.7
         },
         {
           "w": "tool",
-          "start": 53.42,
-          "end": 53.66
+          "start": 53.7,
+          "end": 53.94
         },
         {
           "w": "is",
-          "start": 53.66,
-          "end": 53.96
+          "start": 53.94,
+          "end": 54.22
         },
         {
           "w": "a",
-          "start": 53.96,
-          "end": 54.08
+          "start": 54.22,
+          "end": 54.34
         },
         {
           "w": "text",
-          "start": 54.08,
-          "end": 54.36
+          "start": 54.34,
+          "end": 54.62
         },
         {
           "w": "message.",
-          "start": 54.36,
-          "end": 54.76
+          "start": 54.62,
+          "end": 55.0
         },
         {
           "w": "Send",
-          "start": 55.64,
-          "end": 56.16
-        },
-        {
-          "w": "\"What",
-          "start": 56.16,
+          "start": 56.02,
           "end": 56.52
         },
         {
-          "w": "comes",
+          "w": "\"What",
           "start": 56.52,
-          "end": 56.82
+          "end": 56.78
+        },
+        {
+          "w": "comes",
+          "start": 56.78,
+          "end": 57.1
         },
         {
           "w": "next?\",",
-          "start": 56.82,
-          "end": 57.24
+          "start": 57.1,
+          "end": 57.48
         },
         {
           "w": "and",
-          "start": 57.34,
-          "end": 57.58
+          "start": 57.48,
+          "end": 57.82
         },
         {
           "w": "the",
-          "start": 57.58,
-          "end": 57.68
+          "start": 57.82,
+          "end": 57.96
         },
         {
           "w": "sentence",
-          "start": 57.68,
-          "end": 58.02
+          "start": 57.96,
+          "end": 58.28
         },
         {
           "w": "so",
-          "start": 58.02,
-          "end": 58.24
+          "start": 58.28,
+          "end": 58.5
         },
         {
           "w": "far,",
-          "start": 58.24,
-          "end": 58.52
+          "start": 58.5,
+          "end": 58.78
         },
         {
           "w": "to",
-          "start": 58.74,
-          "end": 59.12
+          "start": 58.78,
+          "end": 59.36
         },
         {
           "w": "three",
-          "start": 59.12,
-          "end": 59.38
+          "start": 59.36,
+          "end": 59.64
         },
         {
           "w": "friends",
-          "start": 59.38,
-          "end": 59.74
+          "start": 59.64,
+          "end": 60.02
         },
         {
           "w": "or",
-          "start": 59.74,
-          "end": 59.98
+          "start": 60.02,
+          "end": 60.24
         },
         {
           "w": "group",
-          "start": 59.98,
-          "end": 60.22
+          "start": 60.24,
+          "end": 60.5
         },
         {
           "w": "chats.",
-          "start": 60.22,
-          "end": 60.58
+          "start": 60.5,
+          "end": 60.86
         }
       ]
     },
@@ -768,163 +768,163 @@
       "speaker": "BEN",
       "tc": false,
       "caption": "The first reply back, \"and it wants my sandwich\", is your tool result. Write the whole thing down, then the full stop you drew. Then carry on, from the full stop.",
-      "start": 62.23,
-      "end": 73.04,
+      "start": 62.51,
+      "end": 73.3,
       "words": [
         {
           "w": "The",
-          "start": 62.38,
-          "end": 62.68
+          "start": 62.66,
+          "end": 62.96
         },
         {
           "w": "first",
-          "start": 62.68,
-          "end": 62.92
+          "start": 62.96,
+          "end": 63.18
         },
         {
           "w": "reply",
-          "start": 62.92,
-          "end": 63.2
+          "start": 63.18,
+          "end": 63.46
         },
         {
           "w": "back,",
-          "start": 63.2,
-          "end": 63.5
+          "start": 63.46,
+          "end": 63.78
         },
         {
           "w": "\"and",
-          "start": 63.72,
-          "end": 64.12
+          "start": 63.98,
+          "end": 64.38
         },
         {
           "w": "it",
-          "start": 64.12,
-          "end": 64.2
+          "start": 64.38,
+          "end": 64.46
         },
         {
           "w": "wants",
-          "start": 64.2,
-          "end": 64.4
+          "start": 64.46,
+          "end": 64.68
         },
         {
           "w": "my",
-          "start": 64.4,
-          "end": 64.54
+          "start": 64.68,
+          "end": 64.8
         },
         {
           "w": "sandwich\",",
-          "start": 64.54,
-          "end": 64.9
+          "start": 64.8,
+          "end": 65.18
         },
         {
           "w": "is",
-          "start": 65.14,
-          "end": 65.58
+          "start": 65.4,
+          "end": 65.86
         },
         {
           "w": "your",
-          "start": 65.58,
-          "end": 65.74
+          "start": 65.86,
+          "end": 66.0
         },
         {
           "w": "tool",
-          "start": 65.74,
-          "end": 65.98
-        },
-        {
-          "w": "result.",
-          "start": 65.98,
+          "start": 66.0,
           "end": 66.24
         },
         {
+          "w": "result.",
+          "start": 66.24,
+          "end": 66.52
+        },
+        {
           "w": "Write",
-          "start": 66.6,
-          "end": 67.12
+          "start": 67.08,
+          "end": 67.36
         },
         {
           "w": "the",
-          "start": 67.12,
-          "end": 67.3
+          "start": 67.36,
+          "end": 67.56
         },
         {
           "w": "whole",
-          "start": 67.3,
-          "end": 67.46
+          "start": 67.56,
+          "end": 67.72
         },
         {
           "w": "thing",
-          "start": 67.46,
-          "end": 67.64
+          "start": 67.72,
+          "end": 67.9
         },
         {
           "w": "down,",
-          "start": 67.64,
-          "end": 67.94
+          "start": 67.9,
+          "end": 68.24
         },
         {
           "w": "then",
-          "start": 68.12,
-          "end": 68.52
+          "start": 68.36,
+          "end": 68.78
         },
         {
           "w": "the",
-          "start": 68.52,
-          "end": 68.66
+          "start": 68.78,
+          "end": 68.94
         },
         {
           "w": "full",
-          "start": 68.66,
-          "end": 68.88
-        },
-        {
-          "w": "stop",
-          "start": 68.88,
+          "start": 68.94,
           "end": 69.14
         },
         {
-          "w": "you",
+          "w": "stop",
           "start": 69.14,
-          "end": 69.34
+          "end": 69.4
+        },
+        {
+          "w": "you",
+          "start": 69.4,
+          "end": 69.6
         },
         {
           "w": "drew.",
-          "start": 69.34,
-          "end": 69.52
+          "start": 69.6,
+          "end": 69.78
         },
         {
           "w": "Then",
-          "start": 70.68,
-          "end": 71.2
+          "start": 70.92,
+          "end": 71.48
         },
         {
           "w": "carry",
-          "start": 71.2,
-          "end": 71.52
+          "start": 71.48,
+          "end": 71.78
         },
         {
           "w": "on,",
-          "start": 71.52,
-          "end": 71.76
+          "start": 71.78,
+          "end": 72.02
         },
         {
           "w": "from",
-          "start": 71.86,
-          "end": 72.26
+          "start": 72.02,
+          "end": 72.5
         },
         {
           "w": "the",
-          "start": 72.26,
-          "end": 72.4
+          "start": 72.5,
+          "end": 72.66
         },
         {
           "w": "full",
-          "start": 72.4,
-          "end": 72.58
+          "start": 72.66,
+          "end": 72.84
         },
         {
           "w": "stop.",
-          "start": 72.58,
-          "end": 72.84
+          "start": 72.84,
+          "end": 73.1
         }
       ]
     },
@@ -933,163 +933,163 @@
       "speaker": "USHINI",
       "tc": false,
       "caption": "Our sheets have no row for \"sandwich\". We restart from the full stop so we have a row to use. That also means the reply cannot change our model's next choice.",
-      "start": 73.91,
-      "end": 85.54,
+      "start": 74.17,
+      "end": 85.8,
       "words": [
         {
           "w": "Our",
-          "start": 74.06,
-          "end": 74.36
+          "start": 74.32,
+          "end": 74.62
         },
         {
           "w": "sheets",
-          "start": 74.36,
-          "end": 74.66
+          "start": 74.62,
+          "end": 74.94
         },
         {
           "w": "have",
-          "start": 74.66,
-          "end": 74.98
+          "start": 74.94,
+          "end": 75.26
         },
         {
           "w": "no",
-          "start": 74.98,
-          "end": 75.2
+          "start": 75.26,
+          "end": 75.46
         },
         {
           "w": "row",
-          "start": 75.2,
-          "end": 75.48
+          "start": 75.46,
+          "end": 75.74
         },
         {
           "w": "for",
-          "start": 75.48,
-          "end": 75.72
+          "start": 75.74,
+          "end": 75.98
         },
         {
           "w": "\"sandwich\".",
-          "start": 75.72,
-          "end": 76.28
+          "start": 75.98,
+          "end": 76.52
         },
         {
           "w": "We",
-          "start": 77.22,
-          "end": 77.74
+          "start": 77.44,
+          "end": 78.0
         },
         {
           "w": "restart",
-          "start": 77.74,
-          "end": 78.02
+          "start": 78.0,
+          "end": 78.28
         },
         {
           "w": "from",
-          "start": 78.02,
-          "end": 78.4
+          "start": 78.28,
+          "end": 78.68
         },
         {
           "w": "the",
-          "start": 78.4,
-          "end": 78.54
+          "start": 78.68,
+          "end": 78.8
         },
         {
           "w": "full",
-          "start": 78.54,
-          "end": 78.76
+          "start": 78.8,
+          "end": 79.02
         },
         {
           "w": "stop",
-          "start": 78.76,
-          "end": 79.16
+          "start": 79.02,
+          "end": 79.36
         },
         {
           "w": "so",
-          "start": 79.24,
-          "end": 79.48
+          "start": 79.36,
+          "end": 79.7
         },
         {
           "w": "we",
-          "start": 79.48,
-          "end": 79.66
+          "start": 79.7,
+          "end": 79.92
         },
         {
           "w": "have",
-          "start": 79.66,
-          "end": 79.84
+          "start": 79.92,
+          "end": 80.12
         },
         {
           "w": "a",
-          "start": 79.84,
-          "end": 80.0
+          "start": 80.12,
+          "end": 80.26
         },
         {
           "w": "row",
-          "start": 80.0,
-          "end": 80.14
+          "start": 80.26,
+          "end": 80.42
         },
         {
           "w": "to",
-          "start": 80.14,
-          "end": 80.32
+          "start": 80.42,
+          "end": 80.58
         },
         {
           "w": "use.",
-          "start": 80.32,
-          "end": 80.64
+          "start": 80.58,
+          "end": 80.9
         },
         {
           "w": "That",
-          "start": 81.42,
-          "end": 81.94
+          "start": 81.64,
+          "end": 82.2
         },
         {
           "w": "also",
-          "start": 81.94,
-          "end": 82.22
+          "start": 82.2,
+          "end": 82.5
         },
         {
           "w": "means",
-          "start": 82.22,
-          "end": 82.56
+          "start": 82.5,
+          "end": 82.84
         },
         {
           "w": "the",
-          "start": 82.56,
-          "end": 82.76
+          "start": 82.84,
+          "end": 83.04
         },
         {
           "w": "reply",
-          "start": 82.76,
-          "end": 82.98
+          "start": 83.04,
+          "end": 83.26
         },
         {
           "w": "cannot",
-          "start": 82.98,
-          "end": 83.46
+          "start": 83.26,
+          "end": 83.72
         },
         {
           "w": "change",
-          "start": 83.46,
-          "end": 83.92
+          "start": 83.72,
+          "end": 84.2
         },
         {
           "w": "our",
-          "start": 83.92,
-          "end": 84.3
+          "start": 84.2,
+          "end": 84.54
         },
         {
           "w": "model's",
-          "start": 84.3,
-          "end": 84.72
+          "start": 84.54,
+          "end": 85.04
         },
         {
           "w": "next",
-          "start": 84.76,
-          "end": 84.92
+          "start": 85.04,
+          "end": 85.18
         },
         {
           "w": "choice.",
-          "start": 84.92,
-          "end": 85.34
+          "start": 85.18,
+          "end": 85.6
         }
       ]
     },
@@ -1098,158 +1098,158 @@
       "speaker": "BEN",
       "tc": false,
       "caption": "Replies take time. If nothing's back, leave a gap before the punctuation mark. Write the mark and keep going from its row. Fill the gap when the first reply arrives.",
-      "start": 87.13,
-      "end": 98.32,
+      "start": 86.49,
+      "end": 98.62,
       "words": [
         {
           "w": "Replies",
-          "start": 87.28,
-          "end": 87.84
+          "start": 86.64,
+          "end": 86.94
         },
         {
           "w": "take",
-          "start": 87.84,
-          "end": 88.02
+          "start": 88.1,
+          "end": 88.28
         },
         {
           "w": "time.",
-          "start": 88.02,
-          "end": 88.42
+          "start": 88.28,
+          "end": 88.68
         },
         {
           "w": "If",
-          "start": 88.84,
-          "end": 89.12
+          "start": 88.86,
+          "end": 89.38
         },
         {
           "w": "nothing's",
-          "start": 89.12,
-          "end": 89.54
+          "start": 89.38,
+          "end": 89.82
         },
         {
           "w": "back,",
-          "start": 89.54,
-          "end": 89.74
+          "start": 89.82,
+          "end": 90.02
         },
         {
           "w": "leave",
-          "start": 89.92,
-          "end": 90.4
+          "start": 90.18,
+          "end": 90.66
         },
         {
           "w": "a",
-          "start": 90.4,
-          "end": 90.54
+          "start": 90.66,
+          "end": 90.8
         },
         {
           "w": "gap",
-          "start": 90.54,
-          "end": 90.78
+          "start": 90.8,
+          "end": 91.04
         },
         {
           "w": "before",
-          "start": 90.78,
-          "end": 91.06
+          "start": 91.04,
+          "end": 91.34
         },
         {
           "w": "the",
-          "start": 91.06,
-          "end": 91.3
+          "start": 91.34,
+          "end": 91.56
         },
         {
           "w": "punctuation",
-          "start": 91.3,
-          "end": 91.76
+          "start": 91.56,
+          "end": 92.0
         },
         {
           "w": "mark.",
-          "start": 91.76,
-          "end": 92.08
+          "start": 92.0,
+          "end": 92.36
         },
         {
           "w": "Write",
-          "start": 92.36,
-          "end": 92.92
+          "start": 92.64,
+          "end": 93.16
         },
         {
           "w": "the",
-          "start": 92.92,
-          "end": 93.06
+          "start": 93.16,
+          "end": 93.34
         },
         {
           "w": "mark",
-          "start": 93.06,
-          "end": 93.32
-        },
-        {
-          "w": "and",
-          "start": 93.32,
+          "start": 93.34,
           "end": 93.58
         },
         {
-          "w": "keep",
+          "w": "and",
           "start": 93.58,
-          "end": 93.78
+          "end": 93.84
+        },
+        {
+          "w": "keep",
+          "start": 93.84,
+          "end": 94.04
         },
         {
           "w": "going",
-          "start": 93.78,
-          "end": 94.1
-        },
-        {
-          "w": "from",
-          "start": 94.1,
+          "start": 94.04,
           "end": 94.36
         },
         {
-          "w": "its",
+          "w": "from",
           "start": 94.36,
-          "end": 94.48
+          "end": 94.62
+        },
+        {
+          "w": "its",
+          "start": 94.62,
+          "end": 94.76
         },
         {
           "w": "row.",
-          "start": 94.48,
-          "end": 94.68
+          "start": 94.76,
+          "end": 94.94
         },
         {
           "w": "Fill",
-          "start": 95.82,
-          "end": 96.38
+          "start": 96.12,
+          "end": 96.64
         },
         {
           "w": "the",
-          "start": 96.38,
-          "end": 96.56
+          "start": 96.64,
+          "end": 96.82
         },
         {
           "w": "gap",
-          "start": 96.56,
-          "end": 96.76
-        },
-        {
-          "w": "when",
-          "start": 96.76,
+          "start": 96.82,
           "end": 97.04
         },
         {
-          "w": "the",
+          "w": "when",
           "start": 97.04,
-          "end": 97.18
+          "end": 97.3
+        },
+        {
+          "w": "the",
+          "start": 97.3,
+          "end": 97.44
         },
         {
           "w": "first",
-          "start": 97.18,
-          "end": 97.42
+          "start": 97.44,
+          "end": 97.68
         },
         {
           "w": "reply",
-          "start": 97.42,
-          "end": 97.72
+          "start": 97.68,
+          "end": 98.0
         },
         {
           "w": "arrives.",
-          "start": 97.72,
-          "end": 98.12
+          "start": 98.0,
+          "end": 98.42
         }
       ]
     },
@@ -1258,188 +1258,188 @@
       "speaker": "USHINI",
       "tc": false,
       "caption": "The model drew a full stop after \"dog\". You paused it, sent the message, and added the reply before carrying on. Those jobs make you the harness: the part that connects the model to its tools.",
-      "start": 99.27,
-      "end": 112.42,
+      "start": 99.55,
+      "end": 112.7,
       "words": [
         {
           "w": "The",
-          "start": 99.42,
-          "end": 99.72
-        },
-        {
-          "w": "model",
-          "start": 99.72,
+          "start": 99.7,
           "end": 100.0
         },
         {
-          "w": "drew",
+          "w": "model",
           "start": 100.0,
-          "end": 100.22
+          "end": 100.26
+        },
+        {
+          "w": "drew",
+          "start": 100.26,
+          "end": 100.44
         },
         {
           "w": "a",
-          "start": 100.22,
-          "end": 100.42
+          "start": 100.44,
+          "end": 100.7
         },
         {
           "w": "full",
-          "start": 100.42,
-          "end": 100.6
+          "start": 100.7,
+          "end": 100.88
         },
         {
           "w": "stop",
-          "start": 100.6,
-          "end": 100.92
+          "start": 100.88,
+          "end": 101.2
         },
         {
           "w": "after",
-          "start": 100.92,
-          "end": 101.34
+          "start": 101.31,
+          "end": 101.58
         },
         {
           "w": "\"dog\".",
-          "start": 101.34,
-          "end": 101.66
+          "start": 101.74,
+          "end": 101.96
         },
         {
           "w": "You",
-          "start": 102.38,
-          "end": 102.94
+          "start": 102.7,
+          "end": 103.22
         },
         {
           "w": "paused",
-          "start": 102.94,
-          "end": 103.28
+          "start": 103.22,
+          "end": 103.54
         },
         {
           "w": "it,",
-          "start": 103.28,
-          "end": 103.44
+          "start": 103.54,
+          "end": 103.7
         },
         {
           "w": "sent",
-          "start": 103.54,
-          "end": 103.88
+          "start": 103.8,
+          "end": 104.14
         },
         {
           "w": "the",
-          "start": 103.88,
-          "end": 104.1
+          "start": 104.14,
+          "end": 104.38
         },
         {
           "w": "message,",
-          "start": 104.1,
-          "end": 104.42
+          "start": 104.38,
+          "end": 104.68
         },
         {
           "w": "and",
-          "start": 104.66,
-          "end": 105.1
+          "start": 104.94,
+          "end": 105.38
         },
         {
           "w": "added",
-          "start": 105.1,
-          "end": 105.42
+          "start": 105.38,
+          "end": 105.68
         },
         {
           "w": "the",
-          "start": 105.42,
-          "end": 105.56
-        },
-        {
-          "w": "reply",
-          "start": 105.56,
+          "start": 105.68,
           "end": 105.8
         },
         {
-          "w": "before",
+          "w": "reply",
           "start": 105.8,
-          "end": 106.16
+          "end": 106.06
+        },
+        {
+          "w": "before",
+          "start": 106.06,
+          "end": 106.44
         },
         {
           "w": "carrying",
-          "start": 106.16,
-          "end": 106.68
+          "start": 106.44,
+          "end": 106.94
         },
         {
           "w": "on.",
-          "start": 106.68,
-          "end": 106.96
+          "start": 106.94,
+          "end": 107.24
         },
         {
           "w": "Those",
-          "start": 107.68,
-          "end": 108.24
+          "start": 107.98,
+          "end": 108.5
         },
         {
           "w": "jobs",
-          "start": 108.24,
-          "end": 108.54
+          "start": 108.5,
+          "end": 108.78
         },
         {
           "w": "make",
-          "start": 108.54,
-          "end": 108.86
+          "start": 108.78,
+          "end": 109.14
         },
         {
           "w": "you",
-          "start": 108.86,
-          "end": 109.04
+          "start": 109.14,
+          "end": 109.3
         },
         {
           "w": "the",
-          "start": 109.04,
-          "end": 109.16
+          "start": 109.3,
+          "end": 109.42
         },
         {
           "w": "harness:",
-          "start": 109.16,
-          "end": 109.48
+          "start": 109.42,
+          "end": 109.74
         },
         {
           "w": "the",
-          "start": 109.72,
-          "end": 110.2
-        },
-        {
-          "w": "part",
-          "start": 110.2,
+          "start": 110.0,
           "end": 110.46
         },
         {
-          "w": "that",
+          "w": "part",
           "start": 110.46,
-          "end": 110.7
+          "end": 110.72
+        },
+        {
+          "w": "that",
+          "start": 110.72,
+          "end": 110.96
         },
         {
           "w": "connects",
-          "start": 110.7,
-          "end": 111.0
+          "start": 110.96,
+          "end": 111.26
         },
         {
           "w": "the",
-          "start": 111.0,
-          "end": 111.24
+          "start": 111.26,
+          "end": 111.52
         },
         {
           "w": "model",
-          "start": 111.24,
-          "end": 111.5
+          "start": 111.52,
+          "end": 111.78
         },
         {
           "w": "to",
-          "start": 111.5,
-          "end": 111.68
+          "start": 111.78,
+          "end": 111.94
         },
         {
           "w": "its",
-          "start": 111.68,
-          "end": 111.86
+          "start": 111.94,
+          "end": 112.12
         },
         {
           "w": "tools.",
-          "start": 111.86,
-          "end": 112.22
+          "start": 112.12,
+          "end": 112.5
         }
       ]
     },
@@ -1448,183 +1448,183 @@
       "speaker": "BEN",
       "tc": false,
       "caption": "Software can do those jobs too. In a larger model, the reply can inform what happens next: a search result might lead to another search. Our paper model always carries on from the punctuation row.",
-      "start": 113.89,
-      "end": 125.56,
+      "start": 114.15,
+      "end": 125.82,
       "words": [
         {
           "w": "Software",
-          "start": 114.04,
-          "end": 114.6
+          "start": 114.3,
+          "end": 114.82
         },
         {
           "w": "can",
           "start": 114.82,
-          "end": 114.82
+          "end": 115.06
         },
         {
           "w": "do",
-          "start": 114.82,
-          "end": 115.0
-        },
-        {
-          "w": "those",
-          "start": 115.0,
+          "start": 115.06,
           "end": 115.26
         },
         {
-          "w": "jobs",
+          "w": "those",
           "start": 115.26,
-          "end": 115.56
+          "end": 115.52
+        },
+        {
+          "w": "jobs",
+          "start": 115.52,
+          "end": 115.84
         },
         {
           "w": "too.",
-          "start": 115.56,
-          "end": 115.86
+          "start": 116.02,
+          "end": 116.14
         },
         {
           "w": "In",
           "start": 116.3,
-          "end": 116.58
+          "end": 116.86
         },
         {
           "w": "a",
-          "start": 116.58,
-          "end": 116.68
-        },
-        {
-          "w": "larger",
-          "start": 116.68,
+          "start": 116.86,
           "end": 116.94
         },
         {
-          "w": "model,",
+          "w": "larger",
           "start": 116.94,
-          "end": 117.18
+          "end": 117.22
+        },
+        {
+          "w": "model,",
+          "start": 117.22,
+          "end": 117.44
         },
         {
           "w": "the",
-          "start": 117.32,
-          "end": 117.66
+          "start": 117.58,
+          "end": 117.94
         },
         {
           "w": "reply",
-          "start": 117.66,
-          "end": 117.92
+          "start": 117.94,
+          "end": 118.18
         },
         {
           "w": "can",
-          "start": 117.92,
-          "end": 118.2
-        },
-        {
-          "w": "inform",
-          "start": 118.2,
+          "start": 118.18,
           "end": 118.46
         },
         {
-          "w": "what",
+          "w": "inform",
           "start": 118.46,
-          "end": 118.78
+          "end": 118.72
+        },
+        {
+          "w": "what",
+          "start": 118.72,
+          "end": 119.04
         },
         {
           "w": "happens",
-          "start": 118.78,
-          "end": 119.06
+          "start": 119.04,
+          "end": 119.32
         },
         {
           "w": "next:",
-          "start": 119.06,
-          "end": 119.38
+          "start": 119.32,
+          "end": 119.62
         },
         {
           "w": "a",
-          "start": 119.54,
-          "end": 119.98
+          "start": 119.76,
+          "end": 120.24
         },
         {
           "w": "search",
-          "start": 119.98,
-          "end": 120.26
-        },
-        {
-          "w": "result",
-          "start": 120.26,
+          "start": 120.24,
           "end": 120.52
         },
         {
-          "w": "might",
+          "w": "result",
           "start": 120.52,
-          "end": 120.82
+          "end": 120.78
         },
         {
-          "w": "lead",
-          "start": 120.82,
+          "w": "might",
+          "start": 120.78,
           "end": 121.08
         },
         {
-          "w": "to",
+          "w": "lead",
           "start": 121.08,
-          "end": 121.3
+          "end": 121.34
+        },
+        {
+          "w": "to",
+          "start": 121.34,
+          "end": 121.56
         },
         {
           "w": "another",
-          "start": 121.3,
-          "end": 121.48
+          "start": 121.56,
+          "end": 121.74
         },
         {
           "w": "search.",
-          "start": 121.48,
-          "end": 121.84
+          "start": 121.74,
+          "end": 122.14
         },
         {
           "w": "Our",
-          "start": 122.02,
-          "end": 122.58
+          "start": 122.28,
+          "end": 122.84
         },
         {
           "w": "paper",
-          "start": 122.58,
-          "end": 122.88
+          "start": 122.84,
+          "end": 123.12
         },
         {
           "w": "model",
-          "start": 122.88,
-          "end": 123.14
+          "start": 123.12,
+          "end": 123.38
         },
         {
           "w": "always",
-          "start": 123.14,
-          "end": 123.58
+          "start": 123.38,
+          "end": 123.84
         },
         {
           "w": "carries",
-          "start": 123.58,
-          "end": 123.98
-        },
-        {
-          "w": "on",
-          "start": 123.98,
+          "start": 123.84,
           "end": 124.26
         },
         {
-          "w": "from",
+          "w": "on",
           "start": 124.26,
-          "end": 124.46
+          "end": 124.52
+        },
+        {
+          "w": "from",
+          "start": 124.52,
+          "end": 124.72
         },
         {
           "w": "the",
-          "start": 124.46,
-          "end": 124.6
+          "start": 124.72,
+          "end": 124.84
         },
         {
           "w": "punctuation",
-          "start": 124.6,
-          "end": 125.04
+          "start": 124.84,
+          "end": 125.32
         },
         {
           "w": "row.",
-          "start": 125.04,
-          "end": 125.36
+          "start": 125.32,
+          "end": 125.62
         }
       ]
     },
@@ -1633,158 +1633,158 @@
       "speaker": "USHINI",
       "tc": true,
       "caption": "What would you let an agent do without asking you first? Pause here and discuss that with your group. Then try the activity, with your group doing the harness's jobs.",
-      "start": 126.41,
-      "end": 139.28,
+      "start": 126.69,
+      "end": 139.54,
       "words": [
         {
           "w": "What",
-          "start": 126.56,
-          "end": 126.92
+          "start": 126.84,
+          "end": 127.2
         },
         {
           "w": "would",
-          "start": 126.92,
-          "end": 127.12
+          "start": 127.2,
+          "end": 127.38
         },
         {
           "w": "you",
-          "start": 127.12,
-          "end": 127.26
+          "start": 127.38,
+          "end": 127.54
         },
         {
           "w": "let",
-          "start": 127.26,
-          "end": 127.44
+          "start": 127.54,
+          "end": 127.7
         },
         {
           "w": "an",
-          "start": 127.44,
-          "end": 127.56
+          "start": 127.7,
+          "end": 127.84
         },
         {
           "w": "agent",
-          "start": 127.56,
-          "end": 127.9
+          "start": 127.84,
+          "end": 128.18
         },
         {
           "w": "do",
-          "start": 127.9,
-          "end": 128.14
+          "start": 128.18,
+          "end": 128.4
         },
         {
           "w": "without",
-          "start": 128.14,
-          "end": 128.42
+          "start": 128.4,
+          "end": 128.68
         },
         {
           "w": "asking",
-          "start": 128.42,
-          "end": 128.9
+          "start": 128.68,
+          "end": 129.16
         },
         {
           "w": "you",
-          "start": 128.9,
-          "end": 129.1
+          "start": 129.16,
+          "end": 129.36
         },
         {
           "w": "first?",
-          "start": 129.1,
-          "end": 129.42
+          "start": 129.36,
+          "end": 129.7
         },
         {
           "w": "Pause",
-          "start": 130.3,
-          "end": 130.86
+          "start": 130.56,
+          "end": 131.12
         },
         {
           "w": "here",
-          "start": 130.86,
-          "end": 131.06
+          "start": 131.12,
+          "end": 131.34
         },
         {
           "w": "and",
-          "start": 131.06,
-          "end": 131.36
+          "start": 131.34,
+          "end": 131.62
         },
         {
           "w": "discuss",
-          "start": 131.36,
-          "end": 131.7
+          "start": 131.62,
+          "end": 131.98
         },
         {
           "w": "that",
-          "start": 131.7,
-          "end": 132.02
+          "start": 131.98,
+          "end": 132.3
         },
         {
           "w": "with",
-          "start": 132.02,
-          "end": 132.2
+          "start": 132.3,
+          "end": 132.46
         },
         {
           "w": "your",
-          "start": 132.2,
-          "end": 132.36
+          "start": 132.46,
+          "end": 132.62
         },
         {
           "w": "group.",
-          "start": 132.36,
-          "end": 132.66
+          "start": 132.62,
+          "end": 132.94
         },
         {
           "w": "Then",
-          "start": 135.36,
-          "end": 135.92
+          "start": 135.62,
+          "end": 136.18
         },
         {
           "w": "try",
-          "start": 135.92,
-          "end": 136.2
+          "start": 136.18,
+          "end": 136.48
         },
         {
           "w": "the",
-          "start": 136.2,
-          "end": 136.42
+          "start": 136.48,
+          "end": 136.7
         },
         {
           "w": "activity,",
-          "start": 136.42,
-          "end": 136.82
+          "start": 136.7,
+          "end": 137.1
         },
         {
           "w": "with",
-          "start": 136.82,
-          "end": 137.48
+          "start": 137.1,
+          "end": 137.74
         },
         {
           "w": "your",
-          "start": 137.48,
-          "end": 137.62
+          "start": 137.74,
+          "end": 137.88
         },
         {
           "w": "group",
-          "start": 137.62,
-          "end": 137.9
+          "start": 137.88,
+          "end": 138.16
         },
         {
           "w": "doing",
-          "start": 137.9,
-          "end": 138.14
+          "start": 138.16,
+          "end": 138.44
         },
         {
           "w": "the",
-          "start": 138.14,
-          "end": 138.36
+          "start": 138.44,
+          "end": 138.62
         },
         {
           "w": "harness's",
-          "start": 138.36,
-          "end": 138.8
+          "start": 138.62,
+          "end": 139.08
         },
         {
           "w": "jobs.",
-          "start": 138.8,
-          "end": 139.08
+          "start": 139.08,
+          "end": 139.34
         }
       ]
     }

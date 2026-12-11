@@ -139,15 +139,24 @@ function bubble(parent, words, { x, y, size, gold = false, box, fontSize = 24 })
 // The phone and the people it texts, in line: a phone outline, the message
 // in a bubble above it, three friends beside it, and the reply in a gold
 // bubble. All in one layer at G (its top left), parked off the right edge
-// until it slides in. The bubbles' tails point at the phone.
-function phone(scene, S, G = PHONE) {
+// until it slides in. The bubbles' tails point at the phone. The message is
+// "What comes next?" then the sentence so far in quotes, or with `textFirst`
+// the sentence so far followed by "What comes next?".
+function phone(scene, S, G = PHONE, textFirst = false) {
   const k = K();
   const el = k.layer(scene, S.W + 140, G.y);
   // the phone: iconoir's 24-unit box, its body 10 x 16 units at (7, 4)
   const PS = 336;
-  const ph = k.icon(el, "smartphone-device", { x: 10 - (7 / 24) * PS, y: 300 - (4 / 24) * PS, size: PS });
-  // the message: "What comes next?" and the sentence so far
-  const out = bubble(el, ["What", "comes", "next?", "\u201chere", "comes", "the", "dog\u2026\u201d"], {
+  const ph = k.icon(el, "smartphone-device", {
+    x: 10 - (7 / 24) * PS,
+    y: 300 - (4 / 24) * PS,
+    size: PS,
+  });
+  const ASK = ["What", "comes", "next?"];
+  const words = textFirst
+    ? ["here", "comes", "the", "dog\u2026", ...ASK]
+    : [...ASK, "\u201chere", "comes", "the", "dog\u2026\u201d"];
+  const out = bubble(el, words, {
     x: 59,
     y: 21,
     size: 300,
@@ -166,7 +175,12 @@ function phone(scene, S, G = PHONE) {
   const RB = { x: 150, y: 290, size: 250 };
   // (in a wrapper at the layer's origin, so the callers' y tweens stay relative)
   const replyW = k.layer(el, 0, 0);
-  const reply = bubble(replyW, REPLY.join(" ").split(" "), { ...RB, gold: true, box: 140, fontSize: 25 });
+  const reply = bubble(replyW, REPLY.join(" ").split(" "), {
+    ...RB,
+    gold: true,
+    box: 140,
+    fontSize: 25,
+  });
   k.set(replyW, { opacity: 0, transformOrigin: `${RB.x + reply.c}px ${RB.y + reply.c}px` });
   const typing = k.icon(el, "chat-bubble", { ...RB, gold: true });
   typing.paths[0].setAttribute("visibility", "hidden");
@@ -185,6 +199,8 @@ function phone(scene, S, G = PHONE) {
     screen: out.el,
     msg: out.text,
     msgWords: out.spans,
+    msgAsk: textFirst ? out.spans.slice(4) : out.spans.slice(0, 3),
+    msgSoFar: textFirst ? out.spans.slice(0, 4) : out.spans.slice(3),
     contacts,
     reply: replyW,
     typing: typing.el,
@@ -198,13 +214,14 @@ function phone(scene, S, G = PHONE) {
   };
 }
 
-// the right-hand side of the desk, shared by both videos
-export function desk(scene, S) {
+// the right-hand side of the desk, shared by both videos; `textFirst` orders
+// the message as the video's line 4 says it (see phone())
+export function desk(scene, S, { textFirst = false } = {}) {
   style();
   const k = K();
   const note = notebook(scene, [[...WALK, "."], ROW2]);
   const pen = pencil(scene);
-  const ph = phone(scene, S);
+  const ph = phone(scene, S, PHONE, textFirst);
   // the rolled (or drawn) punctuation mark: a tile that waits, gold, while the
   // tool runs, then drops into its place after the reply
   const stop = k.el(
@@ -290,25 +307,25 @@ export function phoneIn(tl, d, t) {
 }
 
 // ------------------------------------------------------------------ line 4
-// "The tool is a text message. Send "What comes next?", and the sentence so
-// far, to three friends or group chats." A beat of nothing, then one reply.
-export function toolCall(tl, T, d, L) {
+// "The tool is a text message": the message types in as its parts are named
+// ("What comes next?" and the sentence so far, in desk()'s order), a copy goes
+// to three friends, a beat of nothing, then one reply. `soFar` is the T.word
+// arguments of the word that names the sentence so far.
+export function toolCall(tl, T, d, L, { soFar = ["sentence"] } = {}) {
   const p = d.phone;
   // "a text message": the message bubble, words typing in as they're said
   tl.to(p.screen, { opacity: 1 }, T.word(L, "text"), { dur: 0.35 });
   const q = [T.word(L, "What"), T.word(L, "comes"), T.word(L, "next")];
-  q.forEach((t, i) => tl.to(p.msgWords[i], { opacity: 1 }, t, { dur: 0.15 }));
+  q.forEach((t, i) => tl.to(p.msgAsk[i], { opacity: 1 }, t, { dur: 0.15 }));
   // the sentence so far, copied off the paper as it's named
-  const tSoFar = T.word(L, "sentence");
+  const tSoFar = T.word(L, ...soFar);
   tl.to(d.note.lines[0].words.slice(1, WALK.length), { color: "#9a6a0b" }, tSoFar - 0.1, {
     dur: 0.25,
   });
   tl.to(d.note.lines[0].words.slice(1, WALK.length), { color: "var(--pencil)" }, tSoFar + 1.4, {
     dur: 0.4,
   });
-  p.msgWords
-    .slice(3)
-    .forEach((s, i) => tl.to(s, { opacity: 1 }, tSoFar + 0.1 + i * 0.12, { dur: 0.15 }));
+  p.msgSoFar.forEach((s, i) => tl.to(s, { opacity: 1 }, tSoFar + 0.1 + i * 0.12, { dur: 0.15 }));
   // three friends; a copy of the message flies from the phone to each
   const tThree = T.word(L, "three");
   const k = K();
@@ -636,17 +653,52 @@ export function takeOut(tl, T, loop, L, tEnd) {
   const k = K();
   const tSoftware = T.word(L, "Software");
   const panel = k.svg("g", {}, loop.svg);
-  k.svg("rect", { x: loop.cx - 130, y: loop.cy - 55, width: 260, height: 110, class: "line" }, panel);
-  k.svg("text", { x: loop.cx, y: loop.cy + 12, "text-anchor": "middle", "font-size": 38, class: "ui", fill: "var(--text)", text: "software" }, panel);
+  k.svg(
+    "rect",
+    { x: loop.cx - 130, y: loop.cy - 55, width: 260, height: 110, class: "line" },
+    panel,
+  );
+  k.svg(
+    "text",
+    {
+      x: loop.cx,
+      y: loop.cy + 12,
+      "text-anchor": "middle",
+      "font-size": 38,
+      class: "ui",
+      fill: "var(--text)",
+      text: "software",
+    },
+    panel,
+  );
   k.set(panel, { opacity: 0 });
   tl.to(loop.person, { opacity: 0 }, tSoftware, { dur: 0.4 });
   tl.to(panel, { opacity: 1 }, tSoftware + 0.25, { dur: 0.4 });
   // Keep the connections: removing a person does not remove the harness.
   dimStations(tl, loop, tSoftware);
-  const reply = loop.stations[4], choice = loop.stations[0];
+  const reply = loop.stations[4],
+    choice = loop.stations[0];
   const feedback = k.svg("g", {}, loop.svg);
-  k.svg("path", { d: `M${reply.x - 15} ${reply.y} Q20 ${reply.y} 20 ${choice.y + 30} L${choice.x - 30} ${choice.y + 30} m-14 -8 l14 8 l-14 8`, class: "line gold" }, feedback);
-  k.svg("text", { x: 36, y: loop.cy - 65, "font-size": 26, class: "ui", fill: "var(--gold-2)", text: "larger model" }, feedback);
+  k.svg(
+    "path",
+    {
+      d: `M${reply.x - 15} ${reply.y} Q20 ${reply.y} 20 ${choice.y + 30} L${choice.x - 30} ${choice.y + 30} m-14 -8 l14 8 l-14 8`,
+      class: "line gold",
+    },
+    feedback,
+  );
+  k.svg(
+    "text",
+    {
+      x: 36,
+      y: loop.cy - 65,
+      "font-size": 26,
+      class: "ui",
+      fill: "var(--gold-2)",
+      text: "larger model",
+    },
+    feedback,
+  );
   k.set(feedback, { opacity: 0 });
   tl.to(feedback, { opacity: 1 }, T.word(L, "reply"), { dur: 0.5 });
   lightStation(tl, loop, 4, T.word(L, "reply"));

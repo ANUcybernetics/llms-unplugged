@@ -3,8 +3,8 @@
     "i": 0,
     "speaker": "USHINI",
     "tc": true,
-    "caption": "An AI agent can use tools, such as a web browser, while it works on a task. We'll add a tool to our paper model: sending a text message. It's a way to see who does what when a model asks for help.",
-    "tts": "An AI agent can use tools, such as a web browser, while it works on a task. We'll add a tool to our paper model: sending a text message. It's a way to see who does what when a model asks for help."
+    "caption": "An AI agent can use tools, such as a web browser, while it works on a task. To understand the difference between the model and a tool, we will add a tool to our paper model: sending a text message.",
+    "tts": "An AI agent can use tools, such as a web browser, while it works on a task. To understand the difference between the model and a tool, we will add a tool to our paper model: sending a text message."
   },
   {
     "i": 1,
@@ -17,17 +17,17 @@
     "i": 2,
     "speaker": "USHINI",
     "tc": false,
-    "caption": "In our activity, the model rolls punctuation like any other word. Some rows never call the tool. Some always do.",
-    "tts": "In our activity, the model rolls punctuation like any other word. Some rows never call the tool. Some always do."
+    "caption": "In our activity, the model can generate punctuation the same way it generates any other word. Some rows in the grid don't correspond to any punctuation and therefore they don't trigger a tool call. This model has a lot more words to choose from, but each choice still depends on only the last word.",
+    "tts": "In our activity, the model can generate punctuation the same way it generates any other word. Some rows in the grid don't correspond to any punctuation and therefore they don't trigger a tool call. This model has a lot more words to choose from, but each choice still depends on only the last word."
   },
   {
     "i": 3,
     "speaker": "BEN",
     "tc": false,
-    "caption": "Say you've written \"here comes the dog\". The row for \"dog\": nought to four is a full stop, five to nine is \"runs\". Roll a three. Full stop. So pause.",
-    "tts": "Say you've written \"here comes the dog\". The row for \"dog\": nought to four is a full stop, five to nine is \"runs\". Roll a three. Full stop. So pause.",
+    "caption": "Say you've written \"here comes the dog\". The row for \"dog\": nought to seven is a full stop, eight or nine is \"and\". Roll a three. Full stop. So pause.",
+    "tts": "Say you've written \"here comes the dog\". The row for \"dog\": nought to seven is a full stop, eight or nine is \"and\". Roll a three. Full stop. So pause.",
     "parts": [
-      "Say you've written \"here comes the dog\". The row for \"dog\": nought to four is a full stop, five to nine is \"runs\".",
+      "Say you've written \"here comes the dog\". The row for \"dog\": nought to seven is a full stop, eight or nine is \"and\".",
       "Roll a three. Full stop.",
       "So pause."
     ],
@@ -40,8 +40,8 @@
     "i": 4,
     "speaker": "USHINI",
     "tc": false,
-    "caption": "The tool is a text message. Send \"What comes next?\", and the sentence so far, to three friends or group chats.",
-    "tts": "The tool is a text message. Send \"What comes next?\", and the sentence so far, to three friends or group chats."
+    "caption": "The tool is a text message. Send the text you've generated so far followed by \"What comes next?\", to three friends or group chats.",
+    "tts": "The tool is a text message. Send the text you've generated so far followed by \"What comes next?\", to three friends or group chats."
   },
   {
     "i": 5,
@@ -61,8 +61,8 @@
     "i": 6,
     "speaker": "USHINI",
     "tc": false,
-    "caption": "Our grid has no row for \"sandwich\". We restart from the full stop so we have a row to use. That also means the reply cannot change our model's next choice.",
-    "tts": "Our grid has no row for \"sandwich\". We restart from the full stop so we have a row to use. That also means the reply cannot change our model's next choice."
+    "caption": "Our grid has no row for the word \"sandwich\". We restart the generation process from the full stop so we have a valid row to find in our grid. That means the reply cannot change our model's next choice.",
+    "tts": "Our grid has no row for the word \"sandwich\". We restart the generation process from the full stop so we have a valid row to find in our grid. That means the reply cannot change our model's next choice."
   },
   {
     "i": 7,

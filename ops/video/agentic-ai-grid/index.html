@@ -20,9 +20,9 @@
          with agentic-ai-ledger in parts/agentic.js. Every beat lands on a word
          of the voice track (timing.json from align.py). -->
     <div id="stage" class="stage" data-tail="7" data-aspect="landscape" data-composition-id="agentic-ai-grid"
-         data-start="0" data-duration="147.81" data-width="1920" data-height="1080" data-fps="50">
-      <div id="scene" class="clip layer scene" data-start="0" data-duration="147.81" data-track-index="0"></div>
-      <audio id="voice" class="clip" src="assets/voice.wav" data-start="0" data-duration="140.81" data-track-index="1"></audio>
+         data-start="0" data-duration="160.05" data-width="1920" data-height="1080" data-fps="50">
+      <div id="scene" class="clip layer scene" data-start="0" data-duration="160.05" data-track-index="0"></div>
+      <audio id="voice" class="clip" src="assets/voice.wav" data-start="0" data-duration="153.05" data-track-index="1"></audio>
     </div>
     <script type="module">
       import * as AG from "./parts/agentic.js";
@@ -47,10 +47,16 @@
         // headers set larger than the kit's default, the column words turned
         // upright so twenty-four of them fit
         grid.rowHead.forEach((h, r) => { if (!K.isPunct(bg.vocab[r])) h.setAttribute("font-size", 50); });
-        grid.colHead.forEach((h, c) => {
-          if (K.isPunct(bg.vocab[c])) return;
+        // (each in a group, which takes the tweens: a tween on the text itself
+        // would measure its rotation from its own box)
+        const colWord = grid.colHead.map((h, c) => {
+          if (K.isPunct(bg.vocab[c])) return h;
           const x = HEAD + c * CELL + CELL / 2 + 16, y = HEAD - 16;
           Object.entries({ x, y, "font-size": 46, "text-anchor": "start", transform: `rotate(-90 ${x} ${y})` }).forEach(([k, v]) => h.setAttribute(k, v));
+          const g = K.svg("g", {});
+          h.replaceWith(g);
+          g.append(h);
+          return g;
         });
         for (const b of [...grid.rowBands, ...grid.colBands]) b.setAttribute("fill-opacity", "0.45");
         // a cell's box in scene coordinates
@@ -83,6 +89,10 @@
           const tot = bg.counts[r].reduce((s, n) => s + n, 0);
           return tot ? PUNCT.reduce((s, c) => s + bg.counts[r][c], 0) / tot : 0;
         });
+        // a band that runs down the rows, looking for one
+        const scan = K.svg("rect", { x: 0, y: HEAD, width: GW, height: CELL, fill: "var(--gold)", "fill-opacity": 0.45 });
+        grid.svg.insertBefore(scan, grid.dimmer);
+        K.set(scan, { opacity: 0 });
         // where "sandwich" would go: a row after the last, which the grid hasn't got
         const slotEl = K.el("div", { class: "ag-slot", style: { width: `${GW * GS}px`, height: `${CELL * GS}px` } }, scene);
         K.set(slotEl, { x: GX, y: GY + (GW + 10) * GS, opacity: 0 });
@@ -93,7 +103,7 @@
         const ring2 = K.ring(scene, { w: 100, h: 100 });
 
         // ---- the right of the desk: a d10, the paper strip, the phone (shared)
-        const d = AG.desk(scene, S);
+        const d = AG.desk(scene, S, { textFirst: true });
         const die = K.die(scene, { x: 965, y: 30, size: 130, face: 3 });
         // d10 faces shared across a row by its tallies (the grid lesson rolls
         // one d10 for every row; the rounding is the booklet's)
@@ -111,8 +121,8 @@
         };
         const faceFor = (r, word, k = 0) => { const b = d10(r).find((b) => b.word === word); return Math.min(b.to, b.from + k); };
 
-        // the dice strip for the row for "dog": full stop 0-4, runs 5-9
-        const DOG = V("dog"), STOP = V(".");
+        // the dice strip for the row for "dog": full stop 0-7, "and" 8-9
+        const DOG = V("dog"), STOP = V("."), AND = V("and");
         const dogBands = d10(DOG);
         const strip = K.strip(scene, dogBands, { x: 1120, y: 24, face: 64, labelSize: 40 });
         K.set(strip.el, { opacity: 0 });
@@ -132,10 +142,11 @@
         };
 
         // ============================================================ line 0 (TC)
-        // the desk, held; then "the loop you've already run": ". here comes
-        // the dog", each word found in its row
+        // the desk, held; then "our paper model" runs: ". here comes the dog",
+        // each word found in its row
         AG.fadeIn(tl, [grid.el, die.el, d.note.el, d.pen], 0.2, { stagger: 0.12 });
-        const tRun = T.word(0, "It's");
+        const tRun = T.word(0, "paper");
+        const WALK_DOG = AG.WALK.indexOf("dog");
         AG.write(tl, d, 0, 0, tRun);
         const steps = [["." , "here"], ["here", "comes"], ["comes", "the"], ["the", "dog"]];
         steps.forEach(([a, b], k) => {
@@ -163,32 +174,45 @@
         pulse(PUNCT.map((c) => grid.colHead[c]), T.word(1, "tool"));
 
         // ============================================================ line 2
-        // "It rolls one, like any other word": the punctuation tallies light
-        // among all the others. "Some rows almost never call it. Some always
-        // do.": each row lights by its share of punctuation.
-        const tRolls = T.word(2, "rolls");
+        // "the model can generate punctuation the same way it generates any
+        // other word": the punctuation tallies light among all the others.
+        // "Some rows ... don't correspond to any punctuation": each row lights
+        // by its share of punctuation, and the rows with none mute. "a lot
+        // more words to choose from": a gold wave along the columns; "each
+        // choice still depends on only the last word": the strip's last word,
+        // and only its row.
+        const tGen = T.word(2, "punctuation");
         const punctFills = bg.vocab.flatMap((_, r) => PUNCT.map((c) => fills[r][c]).filter(Boolean));
         const otherFills = fills.flat().filter((f) => f && !punctFills.includes(f));
-        tl.to(PUNCT.map((c) => grid.colBands[c]), { opacity: 0 }, tRolls - 0.2, { dur: 0.4 });
-        tl.to(punctFills, { opacity: 0.85 }, tRolls, { dur: 0.35 });
-        const tLike = T.word(2, "like");
-        tl.to(otherFills, { opacity: 0.4 }, tLike, { dur: 0.35 });
+        tl.to(PUNCT.map((c) => grid.colBands[c]), { opacity: 0 }, tGen - 0.2, { dur: 0.4 });
+        tl.to(punctFills, { opacity: 0.85 }, tGen, { dur: 0.35 });
+        tl.to(otherFills, { opacity: 0.4 }, T.word(2, "generates"), { dur: 0.35 });
         tl.to(otherFills, { opacity: 0 }, T.word(2, "word") + 0.6, { dur: 0.4 });
         const tRows = T.word(2, "rows");
         tl.to(punctFills, { opacity: 0 }, tRows, { dur: 0.4 });
         bg.vocab.forEach((_, r) => {
           if (share[r]) tl.to(grid.rowBands[r], { opacity: share[r] }, tRows + 0.1 + r * 0.04, { dur: 0.3 });
-          else tl.to(mutes[r], { opacity: 0.6 }, T.word(2, "never"), { dur: 0.4 });
+          else tl.to(mutes[r], { opacity: 0.6 }, T.word(2, "don't"), { dur: 0.4 });
         });
-        const always = bg.vocab.map((_, r) => r).filter((r) => share[r] === 1);
-        tl.to(always.map((r) => outlines[r]), { opacity: 1 }, T.word(2, "always"), { dur: 0.25, stagger: 0.08 });
+        tl.to([...grid.rowBands, ...mutes], { opacity: 0 }, T.word(2, "This") - 0.2, { dur: 0.4 });
+        const tWords = T.word(2, "words");
+        bg.vocab.forEach((_, c) => {
+          const t = tWords + c * 0.05;
+          tl.to(grid.colBands[c], { opacity: 1 }, t, { dur: 0.12 });
+          tl.to(grid.colBands[c], { opacity: 0 }, t + 0.3, { dur: 0.3 });
+          pulse(colWord[c], t);
+        });
+        const tLast = T.word(2, "last");
+        AG.ringWords(tl, d, 0, WALK_DOG, WALK_DOG, tLast, T.start(3) - 0.3);
+        tl.to(grid.rowBands[DOG], { opacity: 1 }, tLast + 0.1, { dur: 0.3 });
+        tl.to(mutes.filter((_, r) => r !== DOG), { opacity: 0.45 }, tLast + 0.1, { dur: 0.4 });
         const t3 = T.start(3);
-        tl.to([...grid.rowBands, ...outlines, ...mutes], { opacity: 0 }, t3 - 0.3, { dur: 0.4 });
+        tl.to([...grid.rowBands, ...mutes], { opacity: 0 }, t3 - 0.3, { dur: 0.4 });
 
         // ============================================================ line 3
         // "Say you've written 'here comes the dog'. The row for 'dog': nought
-        // to four is a full stop, five to nine is 'runs'. Roll a three. Full
-        // stop. Stop."
+        // to seven is a full stop, eight or nine is 'and'. Roll a three. Full
+        // stop. So pause."
         AG.ringWords(tl, d, 0, 1, 4, T.word(3, "written"), T.word(3, "row") - 0.2);
         const tRow = T.word(3, "row");
         tl.to(grid.rowBands[DOG], { opacity: 1 }, tRow, { dur: 0.3 });
@@ -198,9 +222,9 @@
         shadeBand(stopBand, tNought);
         tl.set(ring.el, { x: cellBox(DOG, STOP).x - 4, y: cellBox(DOG, STOP).y - 4, scaleX: (cellBox(DOG, STOP).w + 8) / 100, scaleY: (cellBox(DOG, STOP).h + 8) / 100 }, tNought);
         tl.to(ring.el, { opacity: 1 }, tNought, { dur: 0.25 });
-        const tFive = T.word(3, "five");
-        shadeBand(1 - stopBand, tFive);
-        ringAt(cellBox(DOG, V("runs")), tFive, 0.35);
+        const tEight = T.word(3, "eight");
+        shadeBand(1 - stopBand, tEight);
+        ringAt(cellBox(DOG, AND), tEight, 0.35);
         // the roll lands on 3, in the full stop's band
         const tThree = T.word(3, "three");
         K.land(tl, die, 3, tThree - 0.2);
@@ -220,7 +244,8 @@
         tl.to([ring.el, grid.rowBands[DOG], ...mutes], { opacity: 0 }, T.end(3) + 0.2, { dur: 0.4 });
 
         // ============================================================ line 4
-        AG.toolCall(tl, T, d, 4);
+        // "Send the text you've generated so far followed by 'What comes next?'"
+        AG.toolCall(tl, T, d, 4, { soFar: ["text", 2] });
 
         // ============================================================ line 5
         // the reply written whole, then the full stop; carry on from the full
@@ -234,13 +259,21 @@
         AG.writeAfterStop(tl, d, tIt + 0.2);
         tl.to([ring.el, grid.rowBands[STOP]], { opacity: 0 }, T.start(6) + 0.2, { dur: 0.35 });
 
-        // The missing reply word explains the punctuation restart. The
-        // reply is not part of the context used for the next paper-model draw.
+        // ============================================================ line 6
+        // "Our grid has no row for the word 'sandwich'": a gold band runs down
+        // the rows, and where "sandwich" would go after them there's nothing.
+        // "We restart ... from the full stop so we have a valid row": the full
+        // stop's row lights and is outlined.
         AG.ringWords(tl, d, 1, 5, 5, T.word(6, "sandwich"), T.word(6, "restart"));
-        tl.to(slotEl, { opacity: 1 }, T.word(6, "sandwich"), { dur: 0.3 });
+        const tScan = T.word(6, "has"), tSlot = T.word(6, "sandwich");
+        tl.to(scan, { opacity: 1 }, tScan, { dur: 0.15 });
+        tl.to(scan, { y: (N - 1) * CELL }, tScan, { dur: tSlot - 0.15 - tScan, ease: "in-out-quad" });
+        tl.to(scan, { opacity: 0 }, tSlot - 0.1, { dur: 0.25 });
+        tl.to(slotEl, { opacity: 1 }, tSlot, { dur: 0.3 });
         tl.to(slotEl, { opacity: 0 }, T.word(6, "restart"), { dur: 0.3 });
         tl.to(grid.rowBands[STOP], { opacity: 1 }, T.word(6, "full"), { dur: 0.3 });
-        tl.to(grid.rowBands[STOP], { opacity: 0 }, T.start(7), { dur: 0.35 });
+        tl.to(outlines[STOP], { opacity: 1 }, T.word(6, "valid"), { dur: 0.25 });
+        tl.to([grid.rowBands[STOP], outlines[STOP]], { opacity: 0 }, T.start(7), { dur: 0.35 });
 
         // ============================================================ line 7
         AG.backfill(tl, T, d, 7);
@@ -251,14 +284,13 @@
         K.vanish(tl, [die.el, d.note.el, d.pen, d.phone.el], t8 - 0.1, { dur: 0.4 });
         const loop = AG.harnessLoop(scene, { x: 950, y: 20, w: 920, h: 850, labels: ["roll", "punctuation", "pause", "message out", "reply in", "carry on"] });
         AG.drawLoop(tl, loop, t8 + 0.4, 1.8);
-        // The row for "dog"
-        // holds a full stop and "runs", and nothing else
+        // "The model rolled a full stop after 'dog'": the row for "dog" and
+        // the full stop in it
         const tAfter = T.word(8, "after");
         tl.to(grid.rowBands[DOG], { opacity: 1 }, tAfter, { dur: 0.3 });
         tl.to(mutes.filter((_, r) => r !== DOG), { opacity: 0.5 }, tAfter, { dur: 0.4 });
-        tl.to([fills[DOG][STOP], fills[DOG][V("runs")]], { opacity: 0.8 }, T.word(8, "dog") + 0.1, { dur: 0.3 });
-        const tAsk = AG.harness(tl, T, loop, 8, "rolled");
-        tl.to(fills[DOG][V("runs")], { opacity: 0 }, tAsk, { dur: 0.3 });
+        tl.to(fills[DOG][STOP], { opacity: 0.8 }, T.word(8, "dog") + 0.1, { dur: 0.3 });
+        AG.harness(tl, T, loop, 8, "rolled");
         tl.to([grid.rowBands[DOG], fills[DOG][STOP], ...mutes], { opacity: 0 }, T.word(8, "You"), { dur: 0.5 });
 
         // ============================================================ line 9

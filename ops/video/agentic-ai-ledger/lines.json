@@ -24,10 +24,10 @@
     "i": 3,
     "speaker": "BEN",
     "tc": false,
-    "caption": "Say you've written \"here comes the dog\". The row for \"dog\": two red for a full stop, two blue for \"runs\". Draw one. Red. Full stop. So pause.",
-    "tts": "Say you've written \"here comes the dog\". The row for \"dog\": two red for a full stop, two blue for \"runs\". Draw one. Red. Full stop. So pause.",
+    "caption": "Say you've written \"here comes the dog\". The row for \"dog\": three red for a full stop, one blue for \"and\". Draw one. Red. Full stop. So pause.",
+    "tts": "Say you've written \"here comes the dog\". The row for \"dog\": three red for a full stop, one blue for \"and\". Draw one. Red. Full stop. So pause.",
     "parts": [
-      "Say you've written \"here comes the dog\". The row for \"dog\": two red for a full stop, two blue for \"runs\".",
+      "Say you've written \"here comes the dog\". The row for \"dog\": three red for a full stop, one blue for \"and\".",
       "Draw one. Red. Full stop.",
       "So pause."
     ],
