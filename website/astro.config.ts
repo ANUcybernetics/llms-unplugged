@@ -1,5 +1,4 @@
 import fs from "node:fs";
-import path from "node:path";
 import { defineConfig, fontProviders } from "astro/config";
 import sitemap from "@astrojs/sitemap";
 import svelte from "@astrojs/svelte";
@@ -12,20 +11,15 @@ import plausible from "./src/plausible";
 // skip them. The config runs before the content layer exists, so this scans
 // the frontmatter directly.
 function unlistedContentPaths(): string[] {
-  const collections = [
-    ["src/content/modules", "modules"],
-    ["src/content/lessons", "lessons"],
-    ["src/content/talks", "talks"],
-  ] as const;
-  return collections.flatMap(([dir, route]) =>
+  const collections = ["modules", "lessons", "talks"];
+  return collections.flatMap((collection) =>
     fs
-      .readdirSync(dir)
-      .filter(
-        (f) =>
-          f.endsWith(".mdx") &&
-          /^listed:\s*false/m.test(fs.readFileSync(path.join(dir, f), "utf-8")),
+      .globSync(`**/*.mdx`, { cwd: `src/content/${collection}` })
+      .filter((file) =>
+        /^listed:\s*false/m.test(fs.readFileSync(`src/content/${collection}/${file}`, "utf-8")),
       )
-      .map((f) => `/${route}/${f.replace(/\.mdx$/, "")}/`),
+      .toSorted()
+      .map((file) => `/${collection}/${file.replace(/\.mdx$/, "")}/`),
   );
 }
 
