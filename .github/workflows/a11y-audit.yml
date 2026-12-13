@@ -28,9 +28,7 @@ jobs:
         uses: actions/cache@v6.1.0
         with:
           path: ~/.local/share/pnpm/store
-          key: ${{ runner.os }}-pnpm-${{ hashFiles('website/pnpm-lock.yaml') }}
-          restore-keys: |
-            ${{ runner.os }}-pnpm-
+          key: ${{ runner.os }}-pnpm-v2-${{ hashFiles('website/pnpm-lock.yaml', 'mise.lock') }}
 
       - name: Install dependencies
         working-directory: website

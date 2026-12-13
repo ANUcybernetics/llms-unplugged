@@ -17,8 +17,6 @@ on:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 concurrency:
   group: pages
@@ -41,9 +39,7 @@ jobs:
         uses: actions/cache@v6.1.0
         with:
           path: ~/.local/share/pnpm/store
-          key: ${{ runner.os }}-pnpm-${{ hashFiles('website/pnpm-lock.yaml') }}
-          restore-keys: |
-            ${{ runner.os }}-pnpm-
+          key: ${{ runner.os }}-pnpm-v2-${{ hashFiles('website/pnpm-lock.yaml', 'mise.lock') }}
 
       - name: Install dependencies
         working-directory: website
@@ -51,6 +47,10 @@ jobs:
 
       # Static checks first, so a type, lint or format error fails before the
       # build's image encoding.
+      - name: Format check
+        working-directory: website
+        run: pnpm run format:check
+
       - name: Typecheck
         working-directory: website
         run: pnpm run typecheck
@@ -58,10 +58,6 @@ jobs:
       - name: Lint
         working-directory: website
         run: pnpm run lint
-
-      - name: Format check
-        working-directory: website
-        run: pnpm run format:check
 
       # Image transforms (avif encodes especially) dominate cold build time;
       # the cache keeps rebuilds warm so only changed images re-encode.
@@ -94,6 +90,9 @@ jobs:
           path: website/dist
 
   deploy:
+    permissions:
+      pages: write
+      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
