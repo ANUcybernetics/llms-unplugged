@@ -57,23 +57,18 @@ describe("committed wasm bundle matches the booklet dice scaling", () => {
   });
 });
 
+const palette = (...names: string[]) =>
+  JSON.stringify(names.map((name, i) => ({ name, hex: `#00000${i}` })));
+
 describe("committed wasm bundle builds ledger sets like the CLI", () => {
   const text = "a b. a c. a d.";
 
-  it("deals the prefixes and takes the first so many default colours", () => {
-    const set = JSON.parse(process_text_for_ledger(text, "T", "A", 2, 8, undefined));
-    expect(set.columns).toBe(4);
+  it("deals the prefixes and prints in the colours it is given", () => {
+    const colours = palette("plum", "mint", "sky");
+    const set = JSON.parse(process_text_for_ledger(text, "T", "A", 2, colours, 3, undefined));
+    expect(set.columns).toBe(3);
     expect(set.rows_per_page).toBe(12);
-    expect(set.palette.map((c: { name: string }) => c.name)).toEqual([
-      "red",
-      "blue",
-      "green",
-      "yellow",
-      "pink",
-      "purple",
-      "black",
-      "orange",
-    ]);
+    expect(set.palette).toEqual(JSON.parse(colours));
     // Four prefixes (".", "a", "b", "c" ... "d" only ends the text) in one
     // sheet, since the count follows the text.
     expect(set.sheets).toHaveLength(1);
@@ -87,12 +82,16 @@ describe("committed wasm bundle builds ledger sets like the CLI", () => {
   });
 
   it("pins the sheet count and trims the palette to whole rows", () => {
-    const set = JSON.parse(process_text_for_ledger(text, "T", "A", 2, 6, 3));
+    const set = JSON.parse(
+      process_text_for_ledger(text, "T", "A", 2, palette("a", "b", "c", "d", "e", "f"), 4, 3),
+    );
     expect(set.sheets).toHaveLength(3);
     expect(set.palette).toHaveLength(4);
   });
 
   it("rejects fewer colours than columns", () => {
-    expect(() => process_text_for_ledger(text, "T", "A", 2, 3, undefined)).toThrow(/colour/);
+    expect(() =>
+      process_text_for_ledger(text, "T", "A", 2, palette("a", "b", "c"), 4, undefined),
+    ).toThrow(/colour/);
   });
 });

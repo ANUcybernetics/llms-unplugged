@@ -76,22 +76,22 @@ export function process_text_for_cutouts(content, title, author, n) {
 /**
  * The `ledger.json` for a ledger set, as a JSON string for the in-browser
  * Typst compiler: the sheets, the counters page and the text page all read
- * it. `colours` is how many of the default palette the room's counters come
- * in, taken from the front of the list and cut back to whole rows of the
- * default columns, exactly as the CLI's `--palette` would be. `sheets` pins
- * the group size; absent, the count follows the corpus at the default rows a
- * page.
+ * it. `palette` is the room's counter colours as the CLI's `--palette` takes
+ * them (a JSON array of `{name, hex}`), cut back to whole rows of `columns`
+ * just as the CLI does. `sheets` pins the group size; absent, the count
+ * follows the corpus at the default rows a page.
  * @param {string} content
  * @param {string} title
  * @param {string} author
  * @param {number} n
- * @param {number} colours
+ * @param {string} palette
+ * @param {number} columns
  * @param {number | null} [sheets]
  * @returns {string}
  */
-export function process_text_for_ledger(content, title, author, n, colours, sheets) {
-    let deferred5_0;
-    let deferred5_1;
+export function process_text_for_ledger(content, title, author, n, palette, columns, sheets) {
+    let deferred6_0;
+    let deferred6_1;
     try {
         const ptr0 = passStringToWasm0(content, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
         const len0 = WASM_VECTOR_LEN;
@@ -99,18 +99,20 @@ export function process_text_for_ledger(content, title, author, n, colours, shee
         const len1 = WASM_VECTOR_LEN;
         const ptr2 = passStringToWasm0(author, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
         const len2 = WASM_VECTOR_LEN;
-        const ret = wasm.process_text_for_ledger(ptr0, len0, ptr1, len1, ptr2, len2, n, colours, isLikeNone(sheets) ? Number.MAX_SAFE_INTEGER : (sheets) >>> 0);
-        var ptr4 = ret[0];
-        var len4 = ret[1];
+        const ptr3 = passStringToWasm0(palette, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
+        const len3 = WASM_VECTOR_LEN;
+        const ret = wasm.process_text_for_ledger(ptr0, len0, ptr1, len1, ptr2, len2, n, ptr3, len3, columns, isLikeNone(sheets) ? Number.MAX_SAFE_INTEGER : (sheets) >>> 0);
+        var ptr5 = ret[0];
+        var len5 = ret[1];
         if (ret[3]) {
-            ptr4 = 0; len4 = 0;
+            ptr5 = 0; len5 = 0;
             throw takeFromExternrefTable0(ret[2]);
         }
-        deferred5_0 = ptr4;
-        deferred5_1 = len4;
-        return getStringFromWasm0(ptr4, len4);
+        deferred6_0 = ptr5;
+        deferred6_1 = len5;
+        return getStringFromWasm0(ptr5, len5);
     } finally {
-        wasm.__wbindgen_free(deferred5_0, deferred5_1, 1);
+        wasm.__wbindgen_free(deferred6_0, deferred6_1, 1);
     }
 }
 

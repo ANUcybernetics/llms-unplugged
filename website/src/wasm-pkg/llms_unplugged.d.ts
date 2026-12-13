@@ -18,13 +18,12 @@ export function process_text_for_cutouts(content: string, title: string, author:
 /**
  * The `ledger.json` for a ledger set, as a JSON string for the in-browser
  * Typst compiler: the sheets, the counters page and the text page all read
- * it. `colours` is how many of the default palette the room's counters come
- * in, taken from the front of the list and cut back to whole rows of the
- * default columns, exactly as the CLI's `--palette` would be. `sheets` pins
- * the group size; absent, the count follows the corpus at the default rows a
- * page.
+ * it. `palette` is the room's counter colours as the CLI's `--palette` takes
+ * them (a JSON array of `{name, hex}`), cut back to whole rows of `columns`
+ * just as the CLI does. `sheets` pins the group size; absent, the count
+ * follows the corpus at the default rows a page.
  */
-export function process_text_for_ledger(content: string, title: string, author: string, n: number, colours: number, sheets?: number | null): string;
+export function process_text_for_ledger(content: string, title: string, author: string, n: number, palette: string, columns: number, sheets?: number | null): string;
 
 /**
  * Tokenise arbitrary text into a flat list, using the same normaliser the
@@ -42,7 +41,7 @@ export interface InitOutput {
     readonly memory: WebAssembly.Memory;
     readonly process_text_for_booklet: (a: number, b: number, c: number, d: number, e: number, f: number, g: number) => [number, number, number, number];
     readonly process_text_for_cutouts: (a: number, b: number, c: number, d: number, e: number, f: number, g: number) => [number, number, number, number];
-    readonly process_text_for_ledger: (a: number, b: number, c: number, d: number, e: number, f: number, g: number, h: number, i: number) => [number, number, number, number];
+    readonly process_text_for_ledger: (a: number, b: number, c: number, d: number, e: number, f: number, g: number, h: number, i: number, j: number, k: number) => [number, number, number, number];
     readonly tokenize: (a: number, b: number, c: number) => [number, number];
     readonly init_panic_hook: () => void;
     readonly rust_zstd_wasm_shim_calloc: (a: number, b: number) => number;

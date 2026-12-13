@@ -7,13 +7,22 @@
     type CompilerState,
     createInitialState,
     initCompiler,
-    LEDGER_COLOUR_CHOICES,
     type LedgerDocument,
     type LedgerPrefill,
+    setError,
     type Status,
     type Workflow,
   } from "../lib/typstCompiler";
-  import { isPale, LEDGER_COLUMNS, LEDGER_PALETTE } from "../lib/ledger";
+  import {
+    columnsFor,
+    KNOWN_COLOURS,
+    knownColour,
+    LEDGER_PRESETS,
+    MAX_COLOURS,
+    MIN_COLOURS,
+    paletteProblem,
+    resizePalette,
+  } from "../lib/ledger";
 
   let compilerState = $state<CompilerState>(createInitialState());
   let inputText = $state("");
@@ -22,13 +31,20 @@
   let ngramSize = $state(2);
   let workflow = $state<Workflow>("booklet");
   let fileName = $state("");
-  // The ledger's own knobs: the room's counter colours (the default palette's
-  // first so many), what the rows come printed with, and the group size.
-  let ledgerColours = $state(LEDGER_COLOUR_CHOICES.at(-1)!);
+  // The ledger's own knobs: the room's counter colours (a preset's, or the
+  // visitor's own), what the rows come printed with, and the group size.
+  const OWN = "own";
+  let ledgerPreset = $state(LEDGER_PRESETS[0].id);
+  let ownPalette = $state(resizePalette(LEDGER_PRESETS[0].palette, 4));
   let ledgerPrefill = $state<LedgerPrefill>("prefixes");
   let ledgerSheets = $state<number | null>(null);
 
-  let ledgerPalette = $derived(LEDGER_PALETTE.slice(0, ledgerColours));
+  let ledgerPalette = $derived(
+    LEDGER_PRESETS.find((p) => p.id === ledgerPreset)?.palette ?? ownPalette,
+  );
+  let ledgerColumns = $derived(columnsFor(ledgerPalette.length));
+  let ledgerCycles = $derived(Math.floor(ledgerPalette.length / ledgerColumns));
+  let ledgerUnused = $derived(ledgerPalette.slice(ledgerCycles * ledgerColumns));
 
   let hasInput = $derived(inputText.trim().length > 0 && inputTitle.trim().length > 0);
   let isReady = $derived(compilerState.status === "ready");
@@ -118,6 +134,11 @@
 
   function handleCompile(outputType: "svg" | "pdf", document: LedgerDocument = "sheets") {
     if (!isReady || !hasInput) return;
+    const problem = workflow === "ledger" ? paletteProblem(ledgerPalette) : null;
+    if (problem) {
+      updateState((s) => ({ ...setError(s, problem), warning: "" }));
+      return;
+    }
     compileDocument(
       {
         text: inputText,
@@ -127,7 +148,7 @@
         workflow,
         outputType,
         ledger: {
-          colours: ledgerColours,
+          palette: ledgerPalette,
           prefill: ledgerPrefill,
           // An empty box binds to null, and the min= on a number input is
           // advisory: anything under one means "as many as the text fills".
@@ -147,9 +168,15 @@
     tallies: "the whole trained model, printed: a worked example or an answer key",
   };
 
-  function rowsWord(colours: number): string {
-    const rows = colours / LEDGER_COLUMNS;
-    return rows === 1 ? "one row of strips" : `${rows} rows of strips`;
+  const COLOUR_COUNTS = Array.from(
+    { length: MAX_COLOURS - MIN_COLOURS + 1 },
+    (_, i) => MIN_COLOURS + i,
+  );
+
+  // A name we know brings its colour with it; the picker then adjusts the shade.
+  function renameColour(index: number, name: string) {
+    const hex = knownColour(name)?.hex ?? ownPalette[index].hex;
+    ownPalette[index] = { name, hex };
   }
 
   function statusLabel(status: Status): string {
@@ -257,26 +284,6 @@
     {#if workflow === "ledger"}
       <div class="option-row ledger-options">
         <div class="option-group">
-          <label for="typst-ledger-colours-select">Counter colours</label>
-          <select id="typst-ledger-colours-select" bind:value={ledgerColours} disabled={!isReady}>
-            {#each LEDGER_COLOUR_CHOICES as colours (colours)}
-              <option value={colours}>{colours} colours ({rowsWord(colours)})</option>
-            {/each}
-          </select>
-          <ul class="swatches" aria-label="The counter colours in use">
-            {#each ledgerPalette as colour (colour.name)}
-              <li
-                class="swatch"
-                class:pale={isPale(colour.hex)}
-                style:background={colour.hex}
-                title={colour.name}
-              >
-                <span class="sr-only">{colour.name}</span>
-              </li>
-            {/each}
-          </ul>
-        </div>
-        <div class="option-group">
           <label for="typst-ledger-prefill-select">Printed on the sheets</label>
           <select id="typst-ledger-prefill-select" bind:value={ledgerPrefill} disabled={!isReady}>
             <option value="prefixes">Prefixes only</option>
@@ -298,6 +305,84 @@
           />
         </div>
       </div>
+
+      <fieldset class="palette" disabled={!isReady}>
+        <legend>Counter colours</legend>
+        <div class="presets">
+          {#each LEDGER_PRESETS as { id, label, palette } (id)}
+            <label class="preset">
+              <input type="radio" name="typst-ledger-preset" value={id} bind:group={ledgerPreset} />
+              <span>{label}</span>
+              <span class="swatches" aria-hidden="true">
+                {#each palette as colour (colour.name)}
+                  <span class="swatch" style:background={colour.hex}></span>
+                {/each}
+              </span>
+            </label>
+          {/each}
+          <label class="preset">
+            <input type="radio" name="typst-ledger-preset" value={OWN} bind:group={ledgerPreset} />
+            <span>Build your own</span>
+          </label>
+        </div>
+
+        {#if ledgerPreset === OWN}
+          <p class="hint" id="typst-ledger-palette-hint">
+            Type each colour's name, and click its swatch to set the shade. The names are printed on
+            the sheets.
+          </p>
+          <div class="option-group palette-count">
+            <label for="typst-ledger-colours-select">Number of colours</label>
+            <select
+              id="typst-ledger-colours-select"
+              bind:value={
+                () => ownPalette.length, (count) => (ownPalette = resizePalette(ownPalette, count))
+              }
+            >
+              {#each COLOUR_COUNTS as count (count)}
+                <option value={count}>{count}</option>
+              {/each}
+            </select>
+          </div>
+          <ol class="palette-colours">
+            {#each ownPalette as colour, i (i)}
+              <li>
+                <input
+                  type="color"
+                  aria-label={`Shade of colour ${i + 1}`}
+                  bind:value={ownPalette[i].hex}
+                />
+                <input
+                  type="text"
+                  aria-label={`Name of colour ${i + 1}`}
+                  aria-describedby="typst-ledger-palette-hint"
+                  list="typst-ledger-colour-names"
+                  maxlength="14"
+                  autocomplete="off"
+                  autocapitalize="none"
+                  required
+                  value={colour.name}
+                  oninput={(event) => renameColour(i, event.currentTarget.value)}
+                />
+              </li>
+            {/each}
+          </ol>
+          <datalist id="typst-ledger-colour-names">
+            {#each KNOWN_COLOURS as { name } (name)}
+              <option value={name}></option>
+            {/each}
+          </datalist>
+        {/if}
+        <p class="hint" aria-live="polite">
+          Each row gets {ledgerColumns} boxes{ledgerCycles === 1
+            ? ", in the same colours all the way down."
+            : `, and the colours repeat every ${ledgerCycles} rows.`}
+          {#if ledgerUnused.length > 0}
+            {ledgerPalette.length} colours don't divide into equal rows, so
+            {ledgerUnused.map((c) => c.name).join(" and ")} won't be used.
+          {/if}
+        </p>
+      </fieldset>
     {/if}
   </div>
 
@@ -332,6 +417,10 @@
         aria-label="Dismiss error">&times;</button
       >
     </div>
+  {/if}
+
+  {#if compilerState.warning}
+    <p class="warning-banner" role="status">{compilerState.warning}</p>
   {/if}
 
   <div class="status-indicator {compilerState.status}">
@@ -376,6 +465,15 @@
     background: var(--at-error-soft);
     border: 1px solid color-mix(in srgb, var(--at-error) 50%, transparent);
     color: var(--at-error);
+    font-size: 0.9rem;
+  }
+
+  .warning-banner {
+    padding: 0.75rem 1rem;
+    border-radius: var(--at-border-radius);
+    margin: 0 0 1rem;
+    background: var(--at-warning-soft);
+    border: 1px solid color-mix(in srgb, var(--at-warning) 50%, transparent);
     font-size: 0.9rem;
   }
 
@@ -577,7 +675,6 @@
   }
 
   .ledger-options {
-    grid-template-columns: repeat(3, 1fr);
     margin-top: 1rem;
   }
 
@@ -595,25 +692,109 @@
     cursor: not-allowed;
   }
 
-  /* The colours the strips will print in, so the count reads as a palette. */
+  .palette {
+    /* A fieldset won't shrink below its content without this. */
+    min-inline-size: 0;
+    margin: 1rem 0 0;
+    padding: 0.75rem 1rem 1rem;
+    border: 1px solid var(--at-border);
+    border-radius: var(--at-border-radius);
+  }
+
+  .palette legend {
+    padding: 0 0.35rem;
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--at-text-secondary);
+  }
+
+  .presets {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .preset {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 0.75rem;
+    border: 1px solid var(--at-border);
+    border-radius: var(--at-border-radius);
+    font-size: 0.9rem;
+    cursor: pointer;
+  }
+
+  .preset:has(input:checked) {
+    border-color: var(--at-accent);
+    background: var(--at-bg-alt);
+  }
+
+  .preset input {
+    flex: none;
+    margin: 0;
+    accent-color: var(--at-accent);
+  }
+
   .swatches {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.3rem;
-    margin: 0.35rem 0 0;
-    padding: 0;
-    list-style: none;
+    gap: 0.2rem;
   }
 
   .swatch {
-    width: 1rem;
-    height: 1rem;
+    inline-size: 0.8rem;
+    block-size: 0.8rem;
     border-radius: 50%;
     border: 1px solid color-mix(in srgb, var(--at-text) 25%, transparent);
   }
 
-  .swatch.pale {
-    border-style: dashed;
+  .palette-count {
+    max-width: 10rem;
+    margin-top: 0.75rem;
+  }
+
+  .palette-colours {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(10.5rem, 1fr));
+    gap: 0.5rem 1rem;
+    margin: 0.75rem 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .palette-colours li {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin: 0;
+  }
+
+  .palette-colours input[type="color"] {
+    flex: none;
+    inline-size: 2.5rem;
+    block-size: 2.5rem;
+    padding: 0.15rem;
+    border: 1px solid var(--at-border);
+    border-radius: var(--at-border-radius);
+    background: var(--at-bg);
+    cursor: pointer;
+  }
+
+  .palette-colours input[type="text"] {
+    flex: 1;
+    min-inline-size: 0;
+    padding: 0.5rem 0.75rem;
+    border: 1px solid var(--at-border);
+    border-radius: var(--at-border-radius);
+    font-size: 0.9rem;
+    background: var(--at-bg);
+    color: var(--at-text);
+  }
+
+  .palette-colours input[type="text"]:user-invalid {
+    border-color: var(--at-error);
   }
 
   .hint {
@@ -693,8 +874,7 @@
 
   @media (width <= 640px) {
     .metadata-inputs,
-    .option-row,
-    .ledger-options {
+    .option-row {
       grid-template-columns: 1fr;
     }
   }

@@ -5,13 +5,14 @@ import {
   type CompileRequest,
   type CompilerState,
   createInitialState,
-  LEDGER_COLOUR_CHOICES,
   type LedgerDocument,
+  ledgerWarning,
   outputFilename,
   sanitiseFilename,
   setError,
   templateFor,
 } from "../src/lib/typstCompiler";
+import { LEDGER_PALETTE } from "../src/lib/ledger";
 
 describe("createInitialState", () => {
   it("returns idle status with empty log, no preview, and no error", () => {
@@ -58,6 +59,7 @@ describe("clearError", () => {
       log: ["something"],
       previewHtml: "",
       errorMessage: "File too large",
+      warning: "",
     };
     const updated = clearError(state);
     expect(updated.errorMessage).toBe("");
@@ -99,7 +101,7 @@ const request: CompileRequest = {
   ngramSize: 2,
   workflow: "booklet",
   outputType: "pdf",
-  ledger: { colours: 8, prefill: "prefixes", document: "sheets" },
+  ledger: { palette: LEDGER_PALETTE, prefill: "prefixes", document: "sheets" },
 };
 
 describe("templateFor", () => {
@@ -148,8 +150,18 @@ describe("outputFilename", () => {
   });
 });
 
-describe("LEDGER_COLOUR_CHOICES", () => {
-  it("offers whole rows of strips out of the default palette", () => {
-    expect(LEDGER_COLOUR_CHOICES).toEqual([4, 8, 12]);
+const setWithFollowers = (count: number) =>
+  JSON.stringify({
+    palette: LEDGER_PALETTE.slice(0, 4),
+    sheets: [{ pages: [[{ prefix: ["the"], followers: Array.from({ length: count }) }]] }],
+  });
+
+describe("ledgerWarning", () => {
+  it("names the rows with more next words than there are colours", () => {
+    expect(ledgerWarning(setWithFollowers(5))).toContain('"the" (5)');
+  });
+
+  it("says nothing when every row fits the colours", () => {
+    expect(ledgerWarning(setWithFollowers(4))).toBe("");
   });
 });

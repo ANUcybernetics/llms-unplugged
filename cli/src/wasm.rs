@@ -7,9 +7,7 @@ use wasm_bindgen::prelude::*;
 
 use crate::corpus::Frontmatter;
 use crate::cutouts::CutoutSet;
-use crate::ledger::{
-    DEFAULT_COLUMNS, DEFAULT_ROWS, LedgerSet, check_palette, default_palette, trim_palette,
-};
+use crate::ledger::{DEFAULT_ROWS, LedgerSet, PaletteEntry, check_palette, trim_palette};
 use crate::model::Model;
 use crate::output::{BookletJson, Metadata};
 use crate::text::{CjkMode, Normalizer, NormalizerConfig};
@@ -109,28 +107,30 @@ pub fn process_text_for_cutouts(
 
 /// The `ledger.json` for a ledger set, as a JSON string for the in-browser
 /// Typst compiler: the sheets, the counters page and the text page all read
-/// it. `colours` is how many of the default palette the room's counters come
-/// in, taken from the front of the list and cut back to whole rows of the
-/// default columns, exactly as the CLI's `--palette` would be. `sheets` pins
-/// the group size; absent, the count follows the corpus at the default rows a
-/// page.
+/// it. `palette` is the room's counter colours as the CLI's `--palette` takes
+/// them (a JSON array of `{name, hex}`), cut back to whole rows of `columns`
+/// just as the CLI does. `sheets` pins the group size; absent, the count
+/// follows the corpus at the default rows a page.
 #[wasm_bindgen]
 pub fn process_text_for_ledger(
     content: &str,
     title: &str,
     author: &str,
     n: usize,
-    colours: usize,
+    palette: &str,
+    columns: usize,
     sheets: Option<usize>,
 ) -> Result<String, JsValue> {
     check_n(n)?;
     if sheets == Some(0) {
         return Err(JsValue::from_str("sheets must be at least 1"));
     }
-    let mut palette = default_palette();
-    palette.truncate(colours);
-    check_palette(&palette, DEFAULT_COLUMNS).map_err(js_error)?;
-    trim_palette(&mut palette, DEFAULT_COLUMNS);
+    if columns == 0 {
+        return Err(JsValue::from_str("columns must be at least 1"));
+    }
+    let mut palette: Vec<PaletteEntry> = serde_json::from_str(palette).map_err(js_error)?;
+    check_palette(&palette, columns).map_err(js_error)?;
+    trim_palette(&mut palette, columns);
 
     let lines: Vec<&str> = content.lines().collect();
     let set = CutoutSet::from_text(
@@ -142,8 +142,7 @@ pub fn process_text_for_ledger(
     );
     // The browser generator prints whole rows: no --max-followers, so a wide
     // prefix continues onto the row below as it always has.
-    let (ledger, _cut) =
-        LedgerSet::from_cutouts(set, sheets, DEFAULT_COLUMNS, DEFAULT_ROWS, palette, None)
-            .map_err(js_error)?;
+    let (ledger, _cut) = LedgerSet::from_cutouts(set, sheets, columns, DEFAULT_ROWS, palette, None)
+        .map_err(js_error)?;
     to_json(&ledger)
 }

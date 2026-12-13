@@ -9,7 +9,7 @@ import {
   ledgerTextTemplate,
 } from "../templates";
 import { trackEvent } from "./analytics";
-import { LEDGER_COLUMNS, LEDGER_PALETTE, paletteCycles } from "./ledger";
+import { columnsFor, type PaletteEntry, repeatedColoursWarning } from "./ledger";
 // Fonts the templates reference, all bundled locally. The subset faces come from
 // the system fonts via scripts/subset-booklet-fonts.py; the full faces are the
 // upstream typst-assets v0.13.1 files, vendored verbatim so rendering matches
@@ -64,26 +64,13 @@ export type LedgerPrefill = "prefixes" | "followers" | "tallies";
 export type LedgerDocument = "sheets" | "counters" | "text";
 
 export interface LedgerOptions {
-  /**
-   * How many colours the room's counters come in: the first that many of the
-   * default palette. The strips cycle the colours a row at a time, so only
-   * whole rows of LEDGER_COLUMNS are ever reached (see LEDGER_COLOUR_CHOICES).
-   */
-  colours: number;
+  /** The room's counter colours, in the order the strips take them. */
+  palette: readonly PaletteEntry[];
   prefill: LedgerPrefill;
   /** The group size. Absent, the sheet count follows the text. */
   sheets?: number;
   document: LedgerDocument;
 }
-
-/**
- * The colour counts worth offering: whole rows of strips out of the default
- * palette, since a colour past the last whole row never reaches a strip.
- */
-export const LEDGER_COLOUR_CHOICES: readonly number[] = Array.from(
-  { length: paletteCycles(LEDGER_PALETTE, LEDGER_COLUMNS) },
-  (_, k) => (k + 1) * LEDGER_COLUMNS,
-);
 
 export interface CompileRequest {
   text: string;
@@ -101,6 +88,8 @@ export interface CompilerState {
   log: string[];
   previewHtml: string;
   errorMessage: string;
+  /** Something to know about a set that did compile; empty when there's nothing. */
+  warning: string;
 }
 
 const SOCY_LOGO_SVG = `<?xml version="1.0" encoding="iso-8859-1"?>
@@ -133,7 +122,15 @@ export function createInitialState(): CompilerState {
     log: [],
     previewHtml: "",
     errorMessage: "",
+    warning: "",
   };
+}
+
+/** The warning a ledger.json deserves, read off the set as it was dealt. */
+export function ledgerWarning(json: string): string {
+  const { sheets, palette } = JSON.parse(json);
+  const entries = sheets.flatMap((sheet: { pages: unknown[][] }) => sheet.pages.flat());
+  return repeatedColoursWarning(entries, palette.length) ?? "";
 }
 
 export async function initCompiler(
@@ -256,7 +253,7 @@ function describe(request: CompileRequest): string {
   if (workflow !== "ledger") return `${workflow} (n=${ngramSize})`;
   const sheets =
     ledger.sheets === undefined ? "sheets to suit the text" : `${ledger.sheets} sheets`;
-  return `ledger ${ledger.document} (n=${ngramSize}, ${ledger.colours} colours, ${sheets}, ${ledger.prefill} printed)`;
+  return `ledger ${ledger.document} (n=${ngramSize}, ${ledger.palette.length} colours, ${sheets}, ${ledger.prefill} printed)`;
 }
 
 export async function compileDocument(
@@ -269,6 +266,7 @@ export async function compileDocument(
   onUpdate((s) => ({
     ...appendLog(clearError(s), `Processing text for ${describe(request)}...`),
     status: "compiling",
+    warning: "",
   }));
 
   try {
@@ -288,13 +286,15 @@ export async function compileDocument(
           safeTitle,
           safeAuthor,
           ngramSize,
-          ledger.colours,
+          JSON.stringify(ledger.palette.map(({ name, hex }) => ({ name: name.trim(), hex }))),
+          columnsFor(ledger.palette.length),
           ledger.sheets,
         );
         break;
     }
 
-    onUpdate((s) => appendLog(s, "Text processed, updating model data..."));
+    const warning = workflow === "ledger" ? ledgerWarning(jsonString) : "";
+    onUpdate((s) => ({ ...appendLog(s, "Text processed, updating model data..."), warning }));
     const { path, inputs } = templateFor(request);
     await typst.addSource(inputs.json_path, jsonString);
 

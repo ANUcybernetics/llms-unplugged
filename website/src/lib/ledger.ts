@@ -42,6 +42,132 @@ export const LEDGER_PALETTE: readonly PaletteEntry[] = [
 export const LEDGER_COLUMNS = 4;
 
 /**
+ * Colour names the generator can fill in a value for: the default palette,
+ * then other colours counters are commonly sold in.
+ */
+export const KNOWN_COLOURS: readonly PaletteEntry[] = [
+  ...LEDGER_PALETTE,
+  { name: "white", hex: "#ffffff" },
+  { name: "light blue", hex: "#7cc4f5" },
+  { name: "light green", hex: "#90d98c" },
+  { name: "turquoise", hex: "#2ec4b6" },
+  { name: "gold", hex: "#c99a2e" },
+  { name: "silver", hex: "#b8bcc2" },
+];
+
+export interface LedgerPreset {
+  id: string;
+  label: string;
+  palette: readonly PaletteEntry[];
+}
+
+/**
+ * Counters a room is likely to have, for the generator to start from. The
+ * lollies' values are by eye: near enough to match one to its strip, and the
+ * yellows dark enough to print as a colour rather than as pale (see isPale).
+ */
+export const LEDGER_PRESETS: readonly LedgerPreset[] = [
+  { id: "four", label: "Four colours", palette: LEDGER_PALETTE.slice(0, 4) },
+  { id: "twelve", label: "Twelve colours", palette: LEDGER_PALETTE },
+  {
+    id: "skittles",
+    label: "Skittles",
+    palette: [
+      { name: "red", hex: "#c0043f" },
+      { name: "orange", hex: "#e9620c" },
+      { name: "yellow", hex: "#edc01c" },
+      { name: "green", hex: "#3f9b16" },
+      { name: "purple", hex: "#5b1f69" },
+    ],
+  },
+  {
+    id: "mms",
+    label: "M&M's",
+    palette: [
+      { name: "red", hex: "#b11224" },
+      { name: "orange", hex: "#f26f22" },
+      { name: "yellow", hex: "#f3cb0f" },
+      { name: "green", hex: "#31ac55" },
+      { name: "blue", hex: "#2f9fd7" },
+      { name: "brown", hex: "#603a34" },
+    ],
+  },
+];
+
+/** How many counter colours the generator takes. */
+export const MIN_COLOURS = 3;
+export const MAX_COLOURS = LEDGER_PALETTE.length;
+
+/** Any wider than this and there is no room on the sheet to write a word. */
+const MAX_COLUMNS = 7;
+
+/**
+ * Boxes across a row for a room with `colours` counter colours: the count
+ * that puts the most of them to use, since the colours past the last whole
+ * row never reach a strip, and of those the nearest to the usual four.
+ */
+export function columnsFor(colours: number): number {
+  const used = (columns: number) => Math.floor(colours / columns) * columns;
+  const widths = Array.from({ length: MAX_COLUMNS - MIN_COLOURS + 1 }, (_, i) => MIN_COLOURS + i);
+  return widths.reduce((best, columns) => {
+    const gain = used(columns) - used(best);
+    const nearer = Math.abs(columns - LEDGER_COLUMNS) < Math.abs(best - LEDGER_COLUMNS);
+    return gain > 0 || (gain === 0 && nearer) ? columns : best;
+  });
+}
+
+const sameName = (a: string, b: string) => a.trim().toLowerCase() === b.trim().toLowerCase();
+
+/** The known colour of that name, however it is capitalised. */
+export function knownColour(name: string): PaletteEntry | undefined {
+  return KNOWN_COLOURS.find((c) => sameName(c.name, name));
+}
+
+/** The palette cut back or topped up to `count`, from known colours not yet in it. */
+export function resizePalette(palette: readonly PaletteEntry[], count: number): PaletteEntry[] {
+  const kept = palette.slice(0, count);
+  const spare = KNOWN_COLOURS.filter((c) => !kept.some((k) => sameName(k.name, c.name)));
+  return [...kept, ...spare.slice(0, count - kept.length)].map((c) => ({ ...c }));
+}
+
+/**
+ * A warning for a set where some word has more followers than the room has
+ * colours, so that one drawn counter could mean two different words; null if
+ * every word is safe. The CLI prints the same warning (tall_entries in
+ * cli/src/ledger.rs).
+ */
+export function repeatedColoursWarning(
+  entries: readonly { prefix: readonly string[]; followers: readonly unknown[] }[],
+  colours: number,
+): string | null {
+  const tall = entries
+    .filter((e) => e.followers.length > colours)
+    .toSorted((a, b) => b.followers.length - a.followers.length);
+  if (tall.length === 0) return null;
+  const named = tall
+    .slice(0, 3)
+    .map((e) => `"${e.prefix.join(" ")}" (${e.followers.length})`)
+    .join(", ");
+  const more = tall.length > 3 ? ` and ${tall.length - 3} more` : "";
+  return (
+    `Some rows have more next words than your ${colours} colours, so a colour stands for ` +
+    `more than one word on them: ${named}${more}. Use a shorter text or more colours to avoid it.`
+  );
+}
+
+/** Why a palette can't be printed, in words for whoever typed it; null if it can. */
+export function paletteProblem(palette: readonly PaletteEntry[]): string | null {
+  if (palette.some((c) => c.name.trim() === "")) {
+    return "Give every counter colour a name: it's printed on the sheets and the counters.";
+  }
+  const twice = palette.find((c, i) => palette.slice(0, i).some((p) => sameName(p.name, c.name)));
+  if (twice) {
+    return `Two counter colours are called "${twice.name.trim()}". Each needs its own name.`;
+  }
+  return null;
+}
+
+/**
  * Whole palettes of `columns` colours the list holds: the rows cycle through
  * it a palette at a time, so a prefix can run this many rows before its
  * strips repeat a colour.

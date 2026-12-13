@@ -16,7 +16,7 @@ import { join, resolve } from "node:path";
 import { beforeAll, describe, expect, it } from "vitest";
 import { createTypstCompiler, loadFonts } from "@myriaddreamin/typst.ts";
 import init, { process_text_for_ledger } from "../src/wasm-pkg/llms_unplugged";
-import { LEDGER_COLUMNS } from "../src/lib/ledger";
+import { columnsFor, LEDGER_PALETTE, resizePalette } from "../src/lib/ledger";
 
 const require = createRequire(import.meta.url);
 const cliDir = resolve(process.cwd(), "..", "cli");
@@ -28,6 +28,17 @@ const TEXT = [
   "the cat sat on the mat and the cat ate the rat then the cat sat again",
   "while the dog watched the cat and the rat ran past the mat .",
 ].join(" ");
+
+const ledgerJson = (n: number, colours: number, sheets?: number) =>
+  process_text_for_ledger(
+    TEXT,
+    "A Ledger",
+    "A Tester",
+    n,
+    JSON.stringify(resizePalette(LEDGER_PALETTE, colours)),
+    columnsFor(colours),
+    sheets,
+  );
 
 let compiler: Awaited<ReturnType<typeof createTypstCompiler>>;
 
@@ -66,12 +77,12 @@ async function compile(mainFilePath: string, inputs: Record<string, string>) {
 }
 
 describe("the browser's ledger set compiles", () => {
-  for (const colours of [4, 8, 12]) {
+  for (const colours of [3, 5, 7, 8, 12]) {
     it(`compiles all three documents with ${colours} counter colours`, async () => {
-      const json = process_text_for_ledger(TEXT, "A Ledger", "A Tester", 2, colours, 3);
+      const json = ledgerJson(2, colours, 3);
       const set = JSON.parse(json);
       expect(set.palette).toHaveLength(colours);
-      expect(set.columns).toBe(LEDGER_COLUMNS);
+      expect(set.columns).toBe(columnsFor(colours));
       compiler.addSource("/model.json", json);
 
       await compile("/ledger.typ", { json_path: "/model.json", prefill: "prefixes" });
@@ -82,19 +93,13 @@ describe("the browser's ledger set compiles", () => {
 
   for (const prefill of ["prefixes", "followers", "tallies"]) {
     it(`compiles sheets printed with ${prefill}`, async () => {
-      compiler.addSource(
-        "/model.json",
-        process_text_for_ledger(TEXT, "A Ledger", "A Tester", 2, 8, undefined),
-      );
+      compiler.addSource("/model.json", ledgerJson(2, 8));
       await compile("/ledger.typ", { json_path: "/model.json", prefill });
     }, 120_000);
   }
 
   it("compiles a trigram set", async () => {
-    compiler.addSource(
-      "/model.json",
-      process_text_for_ledger(TEXT, "A Ledger", "A Tester", 3, 8, 2),
-    );
+    compiler.addSource("/model.json", ledgerJson(3, 8, 2));
     await compile("/ledger.typ", { json_path: "/model.json", prefill: "followers" });
   }, 120_000);
 });
