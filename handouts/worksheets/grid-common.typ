@@ -88,7 +88,11 @@
 
       // Vertical lines
       for i in range(size + 2) {
-        let x = if i == 0 { 0mm } else if i == 1 { first_cell_width } else {
+        let x = if i == 0 {
+          0mm
+        } else if i == 1 {
+          first_cell_width
+        } else {
           first_cell_width + cell_width * (i - 1)
         }
         place(
@@ -103,7 +107,11 @@
 
       // Horizontal lines
       for i in range(size + 2) {
-        let y = if i == 0 { 0mm } else if i == 1 { first_cell_height } else {
+        let y = if i == 0 {
+          0mm
+        } else if i == 1 {
+          first_cell_height
+        } else {
           first_cell_height + cell_height * (i - 1)
         }
         place(

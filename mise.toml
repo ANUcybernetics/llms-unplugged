@@ -5,7 +5,7 @@ pnpm = "latest"
 # everything cli.yml needs; a bare version string installs neither
 rust = { version = "1.97.0", components = "rustfmt,clippy", targets = "wasm32-unknown-unknown" }
 typst = "0.15.1" # with typst-wasm/Cargo.toml: see "Updating Typst" in AGENTS.md
-typstyle = "0.14.4"
+typstyle = "0.15.4"
 jq = "1.8.1"
 # the cutouts-print task also needs qpdf (not in the mise registry):
 # apt install qpdf

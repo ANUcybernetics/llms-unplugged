@@ -20,7 +20,9 @@
           height: 100%,
           fit: "contain",
         )
-      } else { [] },
+      } else {
+        []
+      },
     )
   ]
 }

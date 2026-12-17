@@ -78,14 +78,18 @@
 // A pale colour has no tint to give: its strip is the page, and a dashed
 // outline is what gives it an area to write in, closed along the bottom by
 // the rule.
-#let strip-fill(entry) = if pale(entry) { white } else {
+#let strip-fill(entry) = if pale(entry) {
+  white
+} else {
   let (_, chroma, hue, ..) = oklch(entry.color).components()
   oklch(94%, chroma * 0.15, hue)
 }
 
 #let strip-stroke(entry) = if pale(entry) {
   (rest: (paint: luma(140), thickness: 0.5pt, dash: "dashed"), bottom: none)
-} else { none }
+} else {
+  none
+}
 
 // The rule under a follower's word and its strip, in the full colour. It is
 // the colour cue --- what a counter drawn from the cup is matched against ---
@@ -100,7 +104,9 @@
     thickness: 0.5pt,
     dash: "dashed",
   ))
-} else { rect(width: 100%, height: 100%, fill: entry.color, stroke: none) }
+} else {
+  rect(width: 100%, height: 100%, fill: entry.color, stroke: none)
+}
 
 // The counter itself, drawn: a dot in the full colour with a hairline so the
 // white one is visible. This is what a participant matches a counter against.

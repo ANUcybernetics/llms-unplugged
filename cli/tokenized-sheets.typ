@@ -62,7 +62,9 @@
 // "Token", not "word": a corpus tokenises punctuation separately, so plenty of
 // the dealt pairs are boxed on a full stop or a comma and "the last word called
 // out" would be describing something that isn't on the page.
-#let previous-words-noun = if previous-words-count == 1 { "token" } else {
+#let previous-words-noun = if previous-words-count == 1 {
+  "token"
+} else {
   "tokens"
 }
 // Phrase like "token" / "2 tokens", so the prose reads correctly for any n.
@@ -74,7 +76,9 @@
 // the boxed one and the one that follows it --- and is the term the talk and
 // the workshop use. A trigram deals three tokens at a time, so anything past
 // bigrams falls back to the generic noun rather than lying about the count.
-#let pair-noun = if previous-words-count == 1 { "token pair" } else {
+#let pair-noun = if previous-words-count == 1 {
+  "token pair"
+} else {
   "token group"
 }
 #let pair-noun-plural = pair-noun + "s"
@@ -236,7 +240,9 @@
       t.text.find(regex("[A-Za-z]")) != none
         and t.previous_words.all(p => p.find(regex("[A-Za-z]")) != none)
     ))
-    #let sample = if alphabetic != none { alphabetic } else {
+    #let sample = if alphabetic != none {
+      alphabetic
+    } else {
       all_tokens.first()
     }
 

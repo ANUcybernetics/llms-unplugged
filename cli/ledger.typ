@@ -119,7 +119,9 @@
           + h(0.5em)
           + prefix-text(last, size: 14pt)
       )
-    } else { [] },
+    } else {
+      []
+    },
   )
   v(header_gap)
   line(length: 100%, stroke: 0.8pt + brand-gold)
@@ -262,7 +264,9 @@
       weight: "regular",
     )),
   )
-} else { [] }
+} else {
+  []
+}
 
 // The word cell against its strip. A strip comes out about as tall as a row,
 // so this ratio is what sets its shape: 1.6 to 1 leaves it a golden rectangle
@@ -303,7 +307,9 @@
 // Its rule is fainter under a row the prefix continues from, so the
 // continuation reads as part of that row.
 #let prefix-cell(row, continued) = {
-  let content = if row.entry == none { [] } else if row.k == 0 {
+  let content = if row.entry == none {
+    []
+  } else if row.k == 0 {
     prefix-text(row.entry.prefix, size: 15pt)
   } else {
     prefix-text(row.entry.prefix, size: 13pt, fill: luma(140))
@@ -333,7 +339,9 @@
   for (y, row) in rows.enumerate() {
     let strips = palette-for(palette, y, columns)
     // The tallies on all of an entry's rows are drawn to its largest count.
-    let budget = if row.entry == none { 1 } else {
+    let budget = if row.entry == none {
+      1
+    } else {
       calc.max(1, ..row.entry.followers.map(f => f.count))
     }
     let next = rows.at(y + 1, default: none)
@@ -343,7 +351,9 @@
     let inset = (top: 1.8mm)
     cells.push(grid.cell(x: 0, y: y, inset: inset, prefix-cell(row, continued)))
     for c in range(columns) {
-      let follower = if row.entry == none { none } else {
+      let follower = if row.entry == none {
+        none
+      } else {
         row.entry.followers.at(row.k * columns + c, default: none)
       }
       cells.push(grid.cell(

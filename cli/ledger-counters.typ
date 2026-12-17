@@ -34,7 +34,9 @@
 // where the two choices trade places on contrast.
 #let label-fill(entry) = if oklab(entry.color).components().first() > 60% {
   luma(0)
-} else { white }
+} else {
+  white
+}
 
 // Once a square is cut out its name is the only thing on it, and it is read
 // across a table, so size the name to the square rather than fixing a point
@@ -57,7 +59,9 @@
   fill: entry.color,
   stroke: if pale(entry) {
     (paint: luma(150), thickness: 0.5pt, dash: "dashed")
-  } else { none },
+  } else {
+    none
+  },
   align(center + horizon, text(
     size: size,
     fill: label-fill(entry),
@@ -72,7 +76,9 @@
 // end: 0 1 2 0 1 2 ... in the top half, mirrored in the bottom half.
 #let palette-index(i, rows) = if i < rows / 2 {
   calc.rem(i, cycles)
-} else { calc.rem(rows - 1 - i, cycles) }
+} else {
+  calc.rem(rows - 1 - i, cycles)
+}
 
 #let page-of-counters() = context {
   let rows = counter-rows(columns, cycles)

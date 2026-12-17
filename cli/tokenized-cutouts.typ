@@ -74,7 +74,9 @@
 // Derive n from the first token that has previous words recorded
 #let n = derive-n(tokens)
 #let previous-words-count = n - 1
-#let previous-words-noun = if previous-words-count == 1 { "word" } else {
+#let previous-words-noun = if previous-words-count == 1 {
+  "word"
+} else {
   "words"
 }
 
