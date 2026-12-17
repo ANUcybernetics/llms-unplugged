@@ -260,14 +260,7 @@ cutouts: $(CUTOUTS_TARGETS)
 sheets: $(SHEETS_TARGETS)
 	@echo "Pre-prepared search-sheet PDFs complete!"
 
-# Generate summary PDF from all models
-.PHONY: summary
-summary: $(OUT_DIR)/summary.pdf
-
-$(OUT_DIR)/summary.pdf: summary.typ $(OUT_DIR)/summary.json
-	$(TYPST_BIN) compile summary.typ $@
-
-# Generate summary.json from all JSON models
+# Collect every model's statistics into summary.json
 .PHONY: summary.json
 summary.json: $(OUT_DIR)/summary.json
 
