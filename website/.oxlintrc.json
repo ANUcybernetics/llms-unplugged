@@ -73,6 +73,7 @@
     "dist/",
     ".astro/",
     "**/*.astro",
+    "src/typst-pkg/**", // repo-specific: wasm build output
     "src/wasm-pkg/**" // repo-specific: vendored wasm build output
   ]
 }

@@ -6,19 +6,18 @@
 """Subset the fonts the in-browser Typst export bundles.
 
 The browser Typst compiler (typstCompiler.ts) renders booklets and cutouts, and
-it can only use fonts we hand it: typst.ts ships a handful of default faces
-(Libertinus Serif, New Computer Modern) and nothing else. So every other family
-the templates reference has to be bundled and preloaded. This script produces
-those subsets from the local system fonts:
+it can only use fonts we hand it. Libertinus Serif and DejaVu Sans Mono are
+Typst's own faces, bundled whole; this script produces subsets of the rest from
+the local system fonts:
 
-    font: ("Libertinus Serif", "Noto Serif CJK SC")   <- Serif is a default;
-    font: ("Libertinus Sans", "Noto Sans CJK SC")        Sans + CJK bundled
+    font: ("Libertinus Serif", "Noto Serif CJK SC")   <- CJK subset here
+    font: ("Libertinus Sans", "Noto Sans CJK SC")     <- both subset here
     font: "Monaspace Argon"                              <- wordmark, bundled
     font: "Public Sans"                                  <- brand face, bundled
 
 Two constraints shape the output:
 
-- Typst (and typst.ts's wasm build) parses only uncompressed sfnt fonts --- it
+- Typst parses only uncompressed sfnt fonts --- it
   silently ignores woff2 --- so every face ships as plain OTF. The Noto CJK
   faces are CID-keyed CFF; those outlines render fine uncompressed, so no glyf
   conversion is needed.

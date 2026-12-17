@@ -32,19 +32,6 @@ export default defineConfig({
   // so a hardcoded "/lessons/training" can't quietly reintroduce the 301 hop
   // that GitHub Pages serves for it.
   trailingSlash: "always",
-  vite: {
-    // The typst.ts runtime loads its own wasm and pulls in many internal ESM
-    // modules; letting Vite's dev dep-optimizer pre-bundle it stalls the tools
-    // page at "Loading compiler...". Serving it unbundled in dev sidesteps that
-    // (production builds don't use the optimizer and bundle it normally).
-    optimizeDeps: {
-      exclude: [
-        "@myriaddreamin/typst.ts",
-        "@myriaddreamin/typst-ts-web-compiler",
-        "@myriaddreamin/typst-ts-renderer",
-      ],
-    },
-  },
   compressHTML: true,
   redirects: {
     // The July 2026 restructure renamed the per-activity pages from "lessons"

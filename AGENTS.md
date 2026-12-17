@@ -9,6 +9,8 @@ manual (pen-and-paper) and automated tools.
 
 - `cli/` --- Rust CLI tool for generating N-gram models and PDF booklets
 - `handouts/` --- Typst standalone materials (worksheets, designer references)
+- `typst-wasm/` --- the Typst compiler as a WebAssembly module, for the
+  website's tools page
 - `website/` --- project website (Astro), including all lessons
 - `data/` --- input text corpora (`*.txt` with YAML frontmatter). Gitignored
   apart from `frankenstein.txt` (the docs example) and `data/originals/`, the
@@ -33,6 +35,7 @@ guessing flags.
 cd cli && cargo build --release   # build the CLI
 cd cli && cargo test              # CLI tests
 cd handouts && make               # build handout PDFs
+mise run typst-wasm               # once per clone, before any website command
 cd website && pnpm run dev        # website dev server
 # website tests --- build first: test/build.test.ts reads dist/
 cd website && pnpm run build && pnpm test
@@ -42,6 +45,22 @@ cd website && pnpm run build && pnpm test
 
 - Use the `backlog` CLI for task management; never edit task files directly
 - Format Typst files with `typstyle --wrap-text`
+
+## Updating Typst
+
+`mise.toml` (the CLI's and handouts' Typst) and `typst-wasm/Cargo.toml` (the
+browser's) pin the same version, and `website/test/typst.test.ts` fails if they
+differ. To update, set the new version in both, then:
+
+```bash
+mise lock typst && mise install typst
+mise run typst-wasm
+cd cli && cargo test
+cd website && pnpm test
+```
+
+A new Typst minor version can change the crates' API; `typst-wasm/src/lib.rs` is
+the only code that uses it.
 
 ## House styles
 

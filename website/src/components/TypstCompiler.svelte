@@ -1,5 +1,4 @@
 <script lang="ts">
-  import { onMount } from "svelte";
   import { extractTextFromDocx, extractTextFromPdf, getFileType } from "../lib/fileExtract";
   import {
     clearError,
@@ -47,15 +46,23 @@
   let ledgerUnused = $derived(ledgerPalette.slice(ledgerCycles * ledgerColumns));
 
   let hasInput = $derived(inputText.trim().length > 0 && inputTitle.trim().length > 0);
-  let isReady = $derived(compilerState.status === "ready");
+  // From a click until its document is done, loading the compiler included.
+  let isBusy = $state(false);
 
   function updateState(updater: (s: CompilerState) => CompilerState) {
     compilerState = updater(compilerState);
   }
 
-  onMount(() => {
-    initCompiler(updateState);
-  });
+  // The compiler and its fonts are a 13 MB download, so they wait until the
+  // visitor starts on the form. A failed load is dropped, so the next click
+  // tries again.
+  let loading: Promise<boolean> | undefined;
+  async function loadCompiler(): Promise<boolean> {
+    loading ??= initCompiler(updateState);
+    const loaded = await loading;
+    if (!loaded) loading = undefined;
+    return loaded;
+  }
 
   const MAX_FILE_SIZE = 10 * 1024 * 1024;
   const EXTRACTION_TIMEOUT = 30000;
@@ -132,32 +139,36 @@
     }
   }
 
-  function handleCompile(outputType: "svg" | "pdf", document: LedgerDocument = "sheets") {
-    if (!isReady || !hasInput) return;
+  async function handleCompile(outputType: "svg" | "pdf", document: LedgerDocument = "sheets") {
+    if (isBusy || !hasInput) return;
     const problem = workflow === "ledger" ? paletteProblem(ledgerPalette) : null;
     if (problem) {
       updateState((s) => ({ ...setError(s, problem), warning: "" }));
       return;
     }
-    compileDocument(
-      {
-        text: inputText,
-        title: inputTitle,
-        author: inputAuthor,
-        ngramSize,
-        workflow,
-        outputType,
-        ledger: {
-          palette: ledgerPalette,
-          prefill: ledgerPrefill,
-          // An empty box binds to null, and the min= on a number input is
-          // advisory: anything under one means "as many as the text fills".
-          sheets: ledgerSheets !== null && ledgerSheets >= 1 ? ledgerSheets : undefined,
-          document,
+    isBusy = true;
+    if (await loadCompiler()) {
+      await compileDocument(
+        {
+          text: inputText,
+          title: inputTitle,
+          author: inputAuthor,
+          ngramSize,
+          workflow,
+          outputType,
+          ledger: {
+            palette: ledgerPalette,
+            prefill: ledgerPrefill,
+            // An empty box binds to null, and the min= on a number input is
+            // advisory: anything under one means "as many as the text fills".
+            sheets: ledgerSheets !== null && ledgerSheets >= 1 ? ledgerSheets : undefined,
+            document,
+          },
         },
-      },
-      updateState,
-    );
+        updateState,
+      );
+    }
+    isBusy = false;
   }
 
   // What each choice leaves the room to do; the labels are too short to say it
@@ -182,6 +193,7 @@
   function statusLabel(status: Status): string {
     switch (status) {
       case "idle":
+        return "The compiler loads when you start (about 13 MB).";
       case "loading":
         return "Loading compiler...";
       case "ready":
@@ -191,12 +203,14 @@
       case "success":
         return "Done";
       case "error":
-        return "Error occurred. Try refreshing the page.";
+        return "Error occurred. Try again, or refresh the page.";
     }
   }
 
   function statusIcon(status: Status): string {
     switch (status) {
+      case "idle":
+        return "none";
       case "ready":
       case "success":
         return "check";
@@ -208,7 +222,7 @@
   }
 </script>
 
-<div class="typst-compiler">
+<div class="typst-compiler" onfocusin={loadCompiler}>
   <div class="input-section">
     <h3>Input text</h3>
 
@@ -230,8 +244,7 @@
         bind:value={inputText}
         placeholder="Or paste your text here..."
         rows="8"
-        aria-label="Training text"
-        disabled={!isReady}></textarea>
+        aria-label="Training text"></textarea>
     </div>
 
     <div class="metadata-inputs">
@@ -242,7 +255,6 @@
           type="text"
           bind:value={inputTitle}
           placeholder="Document title (required)"
-          disabled={!isReady}
         />
       </div>
       <div class="input-group">
@@ -252,7 +264,6 @@
           type="text"
           bind:value={inputAuthor}
           placeholder="Author name (optional)"
-          disabled={!isReady}
         />
       </div>
     </div>
@@ -264,7 +275,7 @@
     <div class="option-row">
       <div class="option-group">
         <label for="typst-ngram-select">N-gram size</label>
-        <select id="typst-ngram-select" bind:value={ngramSize} disabled={!isReady}>
+        <select id="typst-ngram-select" bind:value={ngramSize}>
           <option value={2}>Bigram (n=2)</option>
           <option value={3}>Trigram (n=3)</option>
           <option value={4}>4-gram (n=4)</option>
@@ -273,7 +284,7 @@
 
       <div class="option-group">
         <label for="typst-workflow-select">Output type</label>
-        <select id="typst-workflow-select" bind:value={workflow} disabled={!isReady}>
+        <select id="typst-workflow-select" bind:value={workflow}>
           <option value="booklet">Booklet (dice lookup tables)</option>
           <option value="ledger">Ledger (tally sheets and counters)</option>
           <option value="cutouts">Cutouts (printable token cards)</option>
@@ -285,7 +296,7 @@
       <div class="option-row ledger-options">
         <div class="option-group">
           <label for="typst-ledger-prefill-select">Printed on the sheets</label>
-          <select id="typst-ledger-prefill-select" bind:value={ledgerPrefill} disabled={!isReady}>
+          <select id="typst-ledger-prefill-select" bind:value={ledgerPrefill}>
             <option value="prefixes">Prefixes only</option>
             <option value="followers">Prefixes and followers</option>
             <option value="tallies">Everything</option>
@@ -301,12 +312,11 @@
             step="1"
             bind:value={ledgerSheets}
             placeholder="As many as the text fills"
-            disabled={!isReady}
           />
         </div>
       </div>
 
-      <fieldset class="palette" disabled={!isReady}>
+      <fieldset class="palette">
         <legend>Counter colours</legend>
         <div class="presets">
           {#each LEDGER_PRESETS as { id, label, palette } (id)}
@@ -387,21 +397,21 @@
   </div>
 
   <div class="controls">
-    <button disabled={!isReady || !hasInput} onclick={() => handleCompile("svg")}>
+    <button disabled={isBusy || !hasInput} onclick={() => handleCompile("svg")}>
       {workflow === "ledger" ? "Preview sheets (SVG)" : "Preview (SVG)"}
     </button>
     {#if workflow === "ledger"}
-      <button disabled={!isReady || !hasInput} onclick={() => handleCompile("pdf", "sheets")}>
+      <button disabled={isBusy || !hasInput} onclick={() => handleCompile("pdf", "sheets")}>
         Download sheets PDF
       </button>
-      <button disabled={!isReady || !hasInput} onclick={() => handleCompile("pdf", "counters")}>
+      <button disabled={isBusy || !hasInput} onclick={() => handleCompile("pdf", "counters")}>
         Download counters PDF
       </button>
-      <button disabled={!isReady || !hasInput} onclick={() => handleCompile("pdf", "text")}>
+      <button disabled={isBusy || !hasInput} onclick={() => handleCompile("pdf", "text")}>
         Download text PDF
       </button>
     {:else}
-      <button disabled={!isReady || !hasInput} onclick={() => handleCompile("pdf")}>
+      <button disabled={isBusy || !hasInput} onclick={() => handleCompile("pdf")}>
         Download PDF
       </button>
     {/if}
@@ -424,15 +434,17 @@
   {/if}
 
   <div class="status-indicator {compilerState.status}">
-    <span class="status-icon">
-      {#if statusIcon(compilerState.status) === "spinner"}
-        <span class="spinner"></span>
-      {:else if statusIcon(compilerState.status) === "check"}
-        <span>&#10003;</span>
-      {:else}
-        <span>&#10007;</span>
-      {/if}
-    </span>
+    {#if statusIcon(compilerState.status) !== "none"}
+      <span class="status-icon">
+        {#if statusIcon(compilerState.status) === "spinner"}
+          <span class="spinner"></span>
+        {:else if statusIcon(compilerState.status) === "check"}
+          <span>&#10003;</span>
+        {:else}
+          <span>&#10007;</span>
+        {/if}
+      </span>
+    {/if}
     <span class="status-text">{statusLabel(compilerState.status)}</span>
   </div>
 

@@ -8,8 +8,7 @@ dist/
 # Generated artifacts
 .llms-generated/
 .unlighthouse/
-src/templates/*.typ
-src/templates/*.svg
+src/typst-pkg/
 
 # Logs
 *.log

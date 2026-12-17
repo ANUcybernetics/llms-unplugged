@@ -8,10 +8,6 @@
 // the same thing --- a next word paired with the previous words that preceded
 // it --- so the palette, the hash that assigns colours, and the box/word
 // renderers live here rather than being duplicated and left to drift.
-//
-// The website compiles these templates in the browser too, so this file is
-// copied into website/src/templates/ and mapped into the typst.ts virtual
-// filesystem alongside them (scripts/copy-cli-templates.ts).
 
 // Gap between a cutout's previous-word boxes and its next word. In em so it
 // tracks whatever text size the importing template sets.

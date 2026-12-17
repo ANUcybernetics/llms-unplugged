@@ -4,7 +4,7 @@ pnpm = "latest"
 # components/targets declared so a fresh install (CI's mise-action) gets
 # everything cli.yml needs; a bare version string installs neither
 rust = { version = "1.97.0", components = "rustfmt,clippy", targets = "wasm32-unknown-unknown" }
-typst = "0.15.0"
+typst = "0.15.1" # with typst-wasm/Cargo.toml: see "Updating Typst" in AGENTS.md
 typstyle = "0.14.4"
 jq = "1.8.1"
 # the cutouts-print task also needs qpdf (not in the mise registry):
@@ -48,6 +48,11 @@ GITIGNORE
 
 echo "Rebuilt website/src/wasm-pkg"
 '''
+
+[tasks.typst-wasm]
+description = "Build the website's Typst compiler (website/src/typst-pkg, not committed) from typst-wasm. Needed once per clone, and again after a Typst update."
+dir = "typst-wasm"
+run = "pnpm dlx wasm-pack@0.15.0 build --target web --out-dir ../website/src/typst-pkg"
 
 [tasks.cutouts-print]
 description = "Build a printable duplex cutouts PDF (rotates even pages 180° so long-edge binding works). Usage: mise run cutouts-print <input> [--pages N] [<cli-args>...]"

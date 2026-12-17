@@ -67,10 +67,10 @@ text file → Rust CLI → model.json → Typst → PDF booklet
   templates so the strip on a sheet, the printed counter and the brief's
   per-sheet yield come from one definition. No colour or colour name is written
   down here: a pale colour (white, and anything near it) gets a dashed outline
-  instead of a tint and a solid rule, which is decided by lightness. Copied into
-  the website with the three ledger templates
-  (`website/scripts/copy-cli-templates.ts`) for the browser generator, which
-  builds its `ledger.json` through `process_text_for_ledger` in `src/wasm.rs`
+  instead of a tint and a solid rule, which is decided by lightness. The
+  website's browser generator reads it and the three ledger templates from here,
+  and builds its `ledger.json` through `process_text_for_ledger` in
+  `src/wasm.rs`
 - `ledger-counters.typ` - The counters to cut up and draw from the cup, written
   to `counters.pdf` beside every `ledger.pdf`. Two identical pages laid out as a
   palindrome both ways, so it prints double-sided under either binding with
@@ -97,9 +97,7 @@ text file → Rust CLI → model.json → Typst → PDF booklet
   `renderers()` builds the token renderers against it. Re-tune the hash with
   `find_palette_salt.ts --palette-len <n>` if the palette ever changes length,
   and always re-check with `check_palette_print.py` --- perceptual distance in
-  sRGB says nothing about what survives CMYK. Also copied into the website so
-  the browser compiler resolves it (`website/scripts/copy-cli-templates.ts`),
-  along with `lockup-light.svg`
+  sRGB says nothing about what survives CMYK.
 - `Makefile` - Batch processing for multiple texts/formats
 
 ## Website sync

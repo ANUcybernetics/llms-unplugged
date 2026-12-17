@@ -29,9 +29,6 @@ mise.local.toml
 dogfood-output/
 .remember/
 
-# Typst templates copied from cli/ at build time
-website/src/templates/*.typ
-
 .worktrees/
 
 # project skills are shared, even though the global ignore hides .claude/*

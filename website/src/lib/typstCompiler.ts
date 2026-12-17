@@ -1,59 +1,45 @@
-import {
-  bookletCommon,
-  bookTemplate,
-  cutoutCommon,
-  cutoutsTemplate,
-  ledgerCommon,
-  ledgerCountersTemplate,
-  ledgerTemplate,
-  ledgerTextTemplate,
-} from "../templates";
 import { trackEvent } from "./analytics";
 import { columnsFor, type PaletteEntry, repeatedColoursWarning } from "./ledger";
-// Fonts the templates reference, all bundled locally. The subset faces come from
-// the system fonts via scripts/subset-booklet-fonts.py; the full faces are the
-// upstream typst-assets v0.13.1 files, vendored verbatim so rendering matches
-// what typst.ts's own default pack produced. They are uncompressed OTF/TTF
-// because Typst parses only uncompressed sfnt fonts and silently ignores woff2.
-//
-// Nothing here is a "default asset" any more: typst.ts's defaults are fetched
-// from cdn.jsdelivr.net at init (17 faces, 8.5 MB, including 5.5 MB of maths
-// fonts these templates never use), which made every page view depend on a
-// third-party CDN. disableDefaultFontAssets() below switches that off, so every
-// face the templates can reach has to be listed here.
-import serifCjkFontUrl from "../assets/fonts/NotoSerifCJKsc-Regular-subset.otf?url";
-import sansCjkFontUrl from "../assets/fonts/NotoSansCJKsc-Regular-subset.otf?url";
+import type { Compiler } from "../typst-pkg/typst_wasm.js";
+// Every face the templates use, since the compiler has only the fonts it's
+// handed. They are uncompressed OTF/TTF because Typst can't read woff2. The
+// subsets come from scripts/subset-booklet-fonts.py; the full faces are Typst's
+// own, whole because they set the visitor's text.
 import libertinusSansRegularUrl from "../assets/fonts/LibertinusSans-Regular-subset.otf?url";
 import libertinusSansBoldUrl from "../assets/fonts/LibertinusSans-Bold-subset.otf?url";
 import monaspaceArgonUrl from "../assets/fonts/MonaspaceArgon-Regular-subset.otf?url";
 import publicSansRegularUrl from "../assets/fonts/PublicSans-Regular-subset.otf?url";
 import publicSansBoldUrl from "../assets/fonts/PublicSans-Bold-subset.otf?url";
-// Body text (book.typ, tokenized-cutouts.typ) plus the weights/styles the
-// templates apply over it. Full faces, not subsets: this renders arbitrary
-// user-supplied text, so clipping the glyph coverage would drop characters.
-//
-// This list is exactly the faces both templates actually select, established by
-// rendering each of them against the full 17-face pack and against candidate
-// subsets, then byte-comparing the SVG: these five reproduce the old output
-// exactly, and dropping any one of them changes it. Semibold is the surprise --
-// something in the templates resolves to weight 600, and without this face 33
-// glyphs render from a different weight.
 import libertinusSerifRegularUrl from "../assets/fonts/LibertinusSerif-Regular.otf?url";
 import libertinusSerifBoldUrl from "../assets/fonts/LibertinusSerif-Bold.otf?url";
 import libertinusSerifItalicUrl from "../assets/fonts/LibertinusSerif-Italic.otf?url";
+import libertinusSerifBoldItalicUrl from "../assets/fonts/LibertinusSerif-BoldItalic.otf?url";
 import libertinusSerifSemiboldUrl from "../assets/fonts/LibertinusSerif-Semibold.otf?url";
-// Typst's default face for #raw(), used for the URL and version in book.typ.
 import dejaVuSansMonoUrl from "../assets/fonts/DejaVuSansMono.ttf?url";
-// The typst.ts runtime wasm is bundled from the pinned npm packages rather than
-// fetched from a CDN, so builds are deterministic and work offline. `?url`
-// yields the emitted asset path; the wasm itself is only fetched when the
-// compiler/renderer first initialises (via the getModule hooks below).
-// Copied from cli/ by scripts/copy-cli-templates.ts, like the templates
-// themselves: cutout-common.typ loads it with image("lockup-light.svg"). The
-// title is baked to outlines, so it needs no font at render time.
-import lockupSvg from "../templates/lockup-light.svg?raw";
-import compilerWasmUrl from "@myriaddreamin/typst-ts-web-compiler/pkg/typst_ts_web_compiler_bg.wasm?url";
-import rendererWasmUrl from "@myriaddreamin/typst-ts-renderer/pkg/typst_ts_renderer_bg.wasm?url";
+// The Chinese faces are 3 MB gzipped, so they wait for a text that needs them.
+import serifCjkFontUrl from "../assets/fonts/NotoSerifCJKsc-Regular-subset.otf?url";
+import sansCjkFontUrl from "../assets/fonts/NotoSansCJKsc-Regular-subset.otf?url";
+
+export const FONT_URLS = [
+  libertinusSansRegularUrl,
+  libertinusSansBoldUrl,
+  monaspaceArgonUrl,
+  publicSansRegularUrl,
+  publicSansBoldUrl,
+  libertinusSerifRegularUrl,
+  libertinusSerifBoldUrl,
+  libertinusSerifItalicUrl,
+  libertinusSerifBoldItalicUrl,
+  libertinusSerifSemiboldUrl,
+  dejaVuSansMonoUrl,
+];
+export const CJK_FONT_URLS = [serifCjkFontUrl, sansCjkFontUrl];
+
+// The CLI's own templates, and the images they place, straight from cli/.
+const TEMPLATES = import.meta.glob<string>(
+  ["../../../cli/*.typ", "../../../cli/socy-logo-bw.svg", "../../../cli/lockup-light.svg"],
+  { query: "?raw", import: "default", eager: true },
+);
 
 export type Status = "idle" | "loading" | "ready" | "compiling" | "success" | "error";
 export type Workflow = "booklet" | "cutouts" | "ledger";
@@ -92,16 +78,37 @@ export interface CompilerState {
   warning: string;
 }
 
-const SOCY_LOGO_SVG = `<?xml version="1.0" encoding="iso-8859-1"?>
-<svg version="1.1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600">
-<polygon style="fill:#000000;" points="600.362,274.305 362.804,274.305 530.783,106.326 494.205,69.749 326.227,237.728
-  326.227,0.169 274.498,0.169 274.498,274.305 0.362,274.305 0.362,326.033 237.921,326.033 69.942,494.013 106.519,530.591
-  274.498,362.612 274.498,600.17 326.227,600.17 326.227,326.033 600.362,326.033 "/>
-</svg>`;
-
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
-let typst: any = null;
+let compiler: Compiler | null = null;
 let wasmModule: typeof import("../wasm-pkg/llms_unplugged.js") | null = null;
+let cjkFontsLoaded = false;
+
+const encoder = new TextEncoder();
+
+/**
+ * Whether a text has characters the Latin faces lack: everything from the
+ * arrows up, which takes in all Chinese text and punctuation.
+ */
+export function needsCjkFonts(text: string): boolean {
+  return /[\u2190-\u{10FFFF}]/u.test(text);
+}
+
+/** Give a compiler the templates, at the root so their relative paths resolve. */
+export function addTemplates(target: Compiler): void {
+  for (const [path, source] of Object.entries(TEMPLATES)) {
+    target.add_file(path.split("/").at(-1)!, encoder.encode(source));
+  }
+}
+
+async function addFonts(target: Compiler, urls: readonly string[]): Promise<void> {
+  const fonts = await Promise.all(
+    urls.map(async (url) => {
+      const response = await fetch(url);
+      if (!response.ok) throw new Error(`Could not load ${url} (${response.status})`);
+      return response.bytes();
+    }),
+  );
+  for (const font of fonts) target.add_font(font);
+}
 
 export function appendLog(state: CompilerState, message: string): CompilerState {
   const timestamp = new Date().toLocaleTimeString();
@@ -137,74 +144,30 @@ export async function initCompiler(
   onUpdate: (updater: (state: CompilerState) => CompilerState) => void,
 ): Promise<boolean> {
   onUpdate((s) => ({
-    ...appendLog(s, "Initialising typst.ts compiler..."),
+    ...appendLog(clearError(s), "Loading the Typst compiler and fonts..."),
     status: "loading",
   }));
 
   try {
-    const module = await import("@myriaddreamin/typst.ts/contrib/all-in-one-lite");
-    typst = module.$typst;
-
-    typst.setCompilerInitOptions({ getModule: () => compilerWasmUrl });
-    typst.setRendererInitOptions({ getModule: () => rendererWasmUrl });
-
-    // Preload the bundled faces into the compiler's font book (fonts are
-    // resolved by family name off this book --- mapping them into the shadow
-    // filesystem does not register them). disableDefaultFontAssets() must come
-    // with them: without a loader that states an opinion on `assets`,
-    // TypstCompilerDriver.init appends its own CDN font loader.
-    typst.use(
-      module.TypstSnippet.preloadFonts([
-        serifCjkFontUrl,
-        sansCjkFontUrl,
-        libertinusSansRegularUrl,
-        libertinusSansBoldUrl,
-        monaspaceArgonUrl,
-        publicSansRegularUrl,
-        publicSansBoldUrl,
-        libertinusSerifRegularUrl,
-        libertinusSerifBoldUrl,
-        libertinusSerifItalicUrl,
-        libertinusSerifSemiboldUrl,
-        dejaVuSansMonoUrl,
-      ]),
-      module.TypstSnippet.disableDefaultFontAssets(),
-    );
-
-    onUpdate((s) => appendLog(s, "Compiler options configured"));
-    onUpdate((s) => appendLog(s, "Registering bundled fonts..."));
-
-    onUpdate((s) => appendLog(s, "Adding SVG logo..."));
-    const encoder = new TextEncoder();
-    typst.mapShadow("/socy-logo-bw.svg", encoder.encode(SOCY_LOGO_SVG));
-    typst.mapShadow("/lockup-light.svg", encoder.encode(lockupSvg));
-
-    onUpdate((s) => appendLog(s, "Adding templates..."));
-    await typst.addSource("/book.typ", bookTemplate);
-    await typst.addSource("/cutouts.typ", cutoutsTemplate);
-    await typst.addSource("/ledger.typ", ledgerTemplate);
-    await typst.addSource("/ledger-counters.typ", ledgerCountersTemplate);
-    await typst.addSource("/ledger-text.typ", ledgerTextTemplate);
-    // The entry templates import these by relative path, which resolves to
-    // the VFS root because the importers themselves sit there.
-    await typst.addSource("/booklet-common.typ", bookletCommon);
-    await typst.addSource("/cutout-common.typ", cutoutCommon);
-    await typst.addSource("/ledger-common.typ", ledgerCommon);
+    const typst = await import("../typst-pkg/typst_wasm.js");
+    await typst.default();
+    const loaded = new typst.Compiler();
+    addTemplates(loaded);
+    await addFonts(loaded, FONT_URLS);
 
     onUpdate((s) => appendLog(s, "Loading text processing WASM module..."));
     const wasm = await import("../wasm-pkg/llms_unplugged.js");
     await wasm.default();
     wasmModule = wasm;
+    compiler = loaded;
 
     onUpdate((s) => ({
-      ...appendLog(s, "Ready! Enter text or upload a file to begin."),
+      ...appendLog(s, `Ready (Typst ${typst.typst_version()})`),
       status: "ready",
     }));
     return true;
   } catch (error) {
-    // The wasm entry points reject with a bare string rather than an Error,
-    // so reading .message alone would report "undefined" for the very cases
-    // they are there to catch.
+    // The text-processing wasm rejects with a bare string, not an Error.
     const msg = error instanceof Error ? error.message : String(error);
     onUpdate((s) => ({
       ...setError(s, msg),
@@ -222,17 +185,17 @@ export function templateFor(request: CompileRequest): {
   const inputs = { json_path: "/model.json" };
   switch (request.workflow) {
     case "booklet":
-      return { path: "/book.typ", inputs };
+      return { path: "book.typ", inputs };
     case "cutouts":
-      return { path: "/cutouts.typ", inputs };
+      return { path: "tokenized-cutouts.typ", inputs };
     case "ledger":
       switch (request.ledger.document) {
         case "sheets":
-          return { path: "/ledger.typ", inputs: { ...inputs, prefill: request.ledger.prefill } };
+          return { path: "ledger.typ", inputs: { ...inputs, prefill: request.ledger.prefill } };
         case "counters":
-          return { path: "/ledger-counters.typ", inputs };
+          return { path: "ledger-counters.typ", inputs };
         case "text":
-          return { path: "/ledger-text.typ", inputs };
+          return { path: "ledger-text.typ", inputs };
         default:
           throw new Error("Unknown ledger document");
       }
@@ -260,7 +223,7 @@ export async function compileDocument(
   request: CompileRequest,
   onUpdate: (updater: (state: CompilerState) => CompilerState) => void,
 ): Promise<void> {
-  if (!typst || !wasmModule) return;
+  if (!compiler || !wasmModule) return;
 
   const { text, title, author, ngramSize, workflow, outputType, ledger } = request;
   onUpdate((s) => ({
@@ -296,11 +259,16 @@ export async function compileDocument(
     const warning = workflow === "ledger" ? ledgerWarning(jsonString) : "";
     onUpdate((s) => ({ ...appendLog(s, "Text processed, updating model data..."), warning }));
     const { path, inputs } = templateFor(request);
-    await typst.addSource(inputs.json_path, jsonString);
+    compiler.add_file(inputs.json_path, encoder.encode(jsonString));
+    if (!cjkFontsLoaded && needsCjkFonts(jsonString)) {
+      onUpdate((s) => appendLog(s, "Loading Chinese fonts..."));
+      await addFonts(compiler, CJK_FONT_URLS);
+      cjkFontsLoaded = true;
+    }
 
     if (outputType === "svg") {
       onUpdate((s) => appendLog(s, "Compiling to SVG..."));
-      const svg = await typst.svg({ mainFilePath: path, inputs });
+      const svg = compiler.svg(path, inputs);
       onUpdate((s) => ({
         ...appendLog(s, "SVG compilation successful!"),
         status: "ready",
@@ -308,7 +276,8 @@ export async function compileDocument(
       }));
     } else {
       onUpdate((s) => appendLog(s, "Compiling to PDF..."));
-      const pdfData = await typst.pdf({ mainFilePath: path, inputs });
+      // slice() for its type: Blob won't take a possibly shared buffer.
+      const pdfData = compiler.pdf(path, inputs).slice();
       const blob = new Blob([pdfData], { type: "application/pdf" });
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
@@ -329,9 +298,7 @@ export async function compileDocument(
       }));
     }
   } catch (error) {
-    // The wasm entry points reject with a bare string rather than an Error,
-    // so reading .message alone would report "undefined" for the very cases
-    // they are there to catch.
+    // The text-processing wasm rejects with a bare string, not an Error.
     const msg = error instanceof Error ? error.message : String(error);
     onUpdate((s) => ({
       ...setError(s, msg),

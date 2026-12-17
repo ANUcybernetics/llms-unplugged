@@ -12,8 +12,8 @@ paper, and dice. No computers required.
 - [astromotion](https://github.com/ANUcybernetics/astromotion) --- Reveal.js
   slide decks (`src/decks/`)
 - [Typst](https://typst.app) --- the `/tools/` page compiles the CLI's Typst
-  templates in the browser, against JSON from the committed wasm bundle in
-  `src/wasm-pkg/` (built from `../cli`)
+  templates in the browser, with the compiler built from `../typst-wasm` and
+  JSON from the committed wasm bundle in `src/wasm-pkg/` (built from `../cli`)
 - TypeScript
 - [pnpm](https://pnpm.io) --- package manager
 - oxlint, oxfmt, stylelint and Vitest
@@ -30,7 +30,9 @@ pnpm run check    # typecheck, lint, format check, tests and deck-fit check
 pnpm run decks:check  # check every slide fits the fixed canvas
 ```
 
-Rust changes to `../cli` need `mise run wasm-build` (from the repo root) to
+The site needs its Typst compiler, which isn't committed: run
+`mise run typst-wasm` (from the repo root) once per clone and after a Typst
+update. It takes a few minutes. Rust changes to `../cli` need `mise run wasm-build` (from the repo root) to
 refresh `src/wasm-pkg/`. See `AGENTS.md` for conventions.
 
 ## Project structure
@@ -49,7 +51,7 @@ website/
 │   ├── decks/          # Reveal.js slide decks (astromotion)
 │   ├── lib/            # shared utilities and Svelte stores
 │   ├── styles/         # global CSS
-│   ├── templates/      # Typst templates copied from ../cli at build time
+│   ├── typst-pkg/      # the Typst compiler, built from ../typst-wasm (not committed)
 │   └── wasm-pkg/       # committed wasm-bindgen output built from ../cli
 ├── public/             # static assets (images, PDFs, CNAME)
 ├── scripts/            # build-time and authoring scripts (run with node)

@@ -5,11 +5,12 @@ on:
     branches: [main]
     paths:
       - "website/**"
-      # The website embeds cli/ artefacts (typst templates via the prebuild
-      # copy step, the committed wasm bundle, the shared tokenisation
+      # The website embeds cli/ artefacts (the typst templates, the committed
+      # wasm bundle, the shared tokenisation
       # fixture), and the test suite asserts they agree with cli/src --- so a
       # cli change must rebuild and recheck the website too.
       - "cli/**"
+      - "typst-wasm/**"
       - ".github/workflows/deploy-website.yml"
       - "mise.toml"
       - "mise.lock"
@@ -44,6 +45,22 @@ jobs:
       - name: Install dependencies
         working-directory: website
         run: pnpm install --frozen-lockfile
+
+      # The tools page's Typst compiler, built from typst-wasm/ only when that
+      # or the Rust version changes. No auto-install: the task needs rust, not
+      # every other tool in mise.toml.
+      - name: Cache the Typst compiler
+        id: typst-wasm
+        uses: actions/cache@v6.1.0
+        with:
+          path: website/src/typst-pkg
+          key: typst-wasm-${{ hashFiles('typst-wasm/Cargo.*', 'typst-wasm/src/**', 'mise.toml') }}
+
+      - name: Build the Typst compiler
+        if: steps.typst-wasm.outputs.cache-hit != 'true'
+        env:
+          MISE_TASK_RUN_AUTO_INSTALL: "false"
+        run: mise install rust && mise run typst-wasm
 
       # Static checks first, so a type, lint or format error fails before the
       # build's image encoding.

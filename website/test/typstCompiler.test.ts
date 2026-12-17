@@ -7,6 +7,7 @@ import {
   createInitialState,
   type LedgerDocument,
   ledgerWarning,
+  needsCjkFonts,
   outputFilename,
   sanitiseFilename,
   setError,
@@ -107,19 +108,19 @@ const request: CompileRequest = {
 describe("templateFor", () => {
   it("routes the booklet and cutouts workflows to their templates", () => {
     expect(templateFor(request)).toEqual({
-      path: "/book.typ",
+      path: "book.typ",
       inputs: { json_path: "/model.json" },
     });
-    expect(templateFor({ ...request, workflow: "cutouts" }).path).toBe("/cutouts.typ");
+    expect(templateFor({ ...request, workflow: "cutouts" }).path).toBe("tokenized-cutouts.typ");
   });
 
   it("routes each ledger document to its own template", () => {
     const ledger = { ...request, workflow: "ledger" as const };
     const pathFor = (document: LedgerDocument) =>
       templateFor({ ...ledger, ledger: { ...ledger.ledger, document } }).path;
-    expect(pathFor("sheets")).toBe("/ledger.typ");
-    expect(pathFor("counters")).toBe("/ledger-counters.typ");
-    expect(pathFor("text")).toBe("/ledger-text.typ");
+    expect(pathFor("sheets")).toBe("ledger.typ");
+    expect(pathFor("counters")).toBe("ledger-counters.typ");
+    expect(pathFor("text")).toBe("ledger-text.typ");
   });
 
   it("passes the prefill to the sheets only, since it is all that prints rows", () => {
@@ -163,5 +164,16 @@ describe("ledgerWarning", () => {
 
   it("says nothing when every row fits the colours", () => {
     expect(ledgerWarning(setWithFollowers(4))).toBe("");
+  });
+});
+
+describe("needsCjkFonts", () => {
+  it("leaves the Chinese faces out for text the Latin faces cover", () => {
+    expect(needsCjkFonts("the cat sat — “naïve” café … Žižek, Ελλάδα")).toBe(false);
+  });
+
+  it("asks for them for Chinese text or punctuation", () => {
+    expect(needsCjkFonts("the cat 猫")).toBe(true);
+    expect(needsCjkFonts("one，two")).toBe(true);
   });
 });
