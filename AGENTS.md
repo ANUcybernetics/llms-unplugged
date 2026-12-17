@@ -53,7 +53,7 @@ browser's) pin the same version, and `website/test/typst.test.ts` fails if they
 differ. To update, set the new version in both, then:
 
 ```bash
-mise lock typst && mise install typst
+mise lock typst && mise install --locked typst
 mise run typst-wasm
 cd cli && cargo test
 cd website && pnpm test
