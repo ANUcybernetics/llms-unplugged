@@ -150,6 +150,8 @@ pub fn compile(template: &Path, inputs: &[(String, String)], pdf_path: &Path) ->
             stderr: String::from_utf8_lossy(&output.stderr).into_owned(),
         });
     }
+    // Typst's warnings, such as a deprecation after an update.
+    eprint!("{}", String::from_utf8_lossy(&output.stderr));
 
     let before = fs::metadata(pdf_path).map_or(0, |m| m.len());
     repack_pdf(pdf_path);
