@@ -11,8 +11,6 @@ jq = "1.8.1"
 # apt install qpdf
 # astromotion-pdf's compressor (`pnpm pdf`), pinned so every machine compresses
 # with the same Ghostscript; astromotion needs 10.07 or later.
-# Its macOS build needs macOS 14.5, so lock it off a Mac with
-# `CONDA_OVERRIDE_OSX=14.5 mise lock`, or the solve fails.
 "conda:ghostscript" = "10.08.0"
 
 [tasks]
