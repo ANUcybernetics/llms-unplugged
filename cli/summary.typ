@@ -41,8 +41,8 @@
   if ngram_data == none {
     "N/A"
   } else {
-    let context = ngram_data.context.map(p => raw(p)).join(" ")
-    [#context → #raw(ngram_data.next_word) (#ngram_data.count)]
+    let previous-words = ngram_data.context.map(p => raw(p)).join(" ")
+    [#previous-words → #raw(ngram_data.next_word) (#ngram_data.count)]
   }
 }
 
@@ -50,8 +50,8 @@
   if context_data == none {
     "N/A"
   } else {
-    let context = context_data.context.map(p => raw(p)).join(" ")
-    [#context (#context_data.count)]
+    let previous-words = context_data.context.map(p => raw(p)).join(" ")
+    [#previous-words (#context_data.count)]
   }
 }
 
