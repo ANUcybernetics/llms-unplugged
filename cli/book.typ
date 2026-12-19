@@ -175,8 +175,8 @@
       ) [
         (v#raw(doc_metadata.version)) for the tool used to create this model
       ] is available under an MIT Licence from #link(
-        "https://github.com/ANUcybernetics/llms-unplugged",
-      )[`https://github.com/ANUcybernetics/llms-unplugged`].
+        "https://github.com/unplugged-fellowship/llms-unplugged",
+      )[`https://github.com/unplugged-fellowship/llms-unplugged`].
 
     ]
     #v(0.5cm)

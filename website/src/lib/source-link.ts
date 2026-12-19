@@ -1,7 +1,7 @@
 import { existsSync } from "node:fs";
 import iconoir from "@iconify-json/iconoir/icons.json";
 
-const REPO_BLOB = "https://github.com/ANUcybernetics/llms-unplugged/blob/main/website";
+const REPO_BLOB = "https://github.com/unplugged-fellowship/llms-unplugged/blob/main/website";
 
 // Collections rendered one entry per page at /<collection>/<id>/.
 const COLLECTIONS = new Set(["lessons", "talks", "modules", "news"]);

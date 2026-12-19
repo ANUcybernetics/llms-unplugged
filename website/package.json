@@ -7,7 +7,7 @@
   "author": "ANU School of Cybernetics",
   "repository": {
     "type": "git",
-    "url": "https://github.com/ANUcybernetics/llms-unplugged"
+    "url": "https://github.com/unplugged-fellowship/llms-unplugged"
   },
   "type": "module",
   "scripts": {

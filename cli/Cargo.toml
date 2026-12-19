@@ -6,7 +6,7 @@ rust-version = "1.88"
 license = "MIT"
 authors = ["Ben Swift <ben@benswift.me>"]
 description = "CLI tool for generating N-gram language model booklets"
-repository = "https://github.com/ANUcybernetics/llms-unplugged"
+repository = "https://github.com/unplugged-fellowship/llms-unplugged"
 homepage = "https://www.llmsunplugged.org"
 
 [lib]

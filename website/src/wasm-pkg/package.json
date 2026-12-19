@@ -9,7 +9,7 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/ANUcybernetics/llms-unplugged"
+    "url": "https://github.com/unplugged-fellowship/llms-unplugged"
   },
   "files": [
     "llms_unplugged_bg.wasm",

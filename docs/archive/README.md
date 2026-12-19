@@ -64,7 +64,7 @@ ledgers and search sheets from any text. Unpack the archive for your platform:
 Making PDFs also needs [Typst](https://typst.app/open-source/) on your `PATH`
 (and [qpdf](https://qpdf.sourceforge.io/) for some subcommands). Run
 `llms_unplugged --help` for the subcommands. The
-[repository README](https://github.com/ANUcybernetics/llms-unplugged) documents
+[repository README](https://github.com/unplugged-fellowship/llms-unplugged) documents
 them and the input text format; the source is in the separate
 `llms-unplugged-{{version}}-source.zip` deposited alongside this bundle.
 
